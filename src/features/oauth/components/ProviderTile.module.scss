@@ -1,7 +1,7 @@
 @use '../../../styles/mixins' as *;
 
 /* ============================================================
- * 提供商磁贴 — 凭证卡/额度卡同一配方（14px 圆角 / 1px 边框 / 82% 透感纸面）。
+ * 提供商磁贴 — 凭证卡/额度卡同一配方（实色卡面与 1px 边框）。
  * 品牌身份只由图标承载；状态走副行文字 + 小圆点（颜色只是辅助通道）。
  * ============================================================ */
 
@@ -13,9 +13,9 @@
   gap: 12px;
   min-height: 66px;
   padding: 12px 14px 12px 12px;
-  border-radius: 14px;
+  border-radius: $radius-md;
   border: 1px solid var(--border-color);
-  background: color-mix(in srgb, var(--bg-primary) 82%, transparent);
+  background: var(--bg-primary);
   transition:
     transform var(--dur-press, 160ms) var(--ease-out-strong, ease-out),
     border-color var(--dur-hover, 200ms) var(--ease-out-strong, ease-out),

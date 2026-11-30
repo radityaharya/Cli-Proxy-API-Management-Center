@@ -271,11 +271,11 @@ const THEME_CARDS: Array<{
     key: 'auto',
     labelKey: 'theme.auto',
     colors: {
-      bg: 'linear-gradient(135deg, #ffffff 0 50%, #111111 50% 100%)',
-      card: 'linear-gradient(135deg, #ffffff 0 50%, #1a1a1a 50% 100%)',
-      border: '#bdbdbd',
-      text: '#2d2a26',
-      textMuted: 'linear-gradient(135deg, #c9c9c9 0 50%, #5a5a5a 50% 100%)',
+      bg: 'linear-gradient(135deg, #ffffff 0 50%, #101218 50% 100%)',
+      card: 'linear-gradient(135deg, #ffffff 0 50%, #181b24 50% 100%)',
+      border: '#aab8cd',
+      text: '#181c28',
+      textMuted: 'linear-gradient(135deg, #657187 0 50%, #8794ae 50% 100%)',
     },
   },
   {
@@ -284,31 +284,31 @@ const THEME_CARDS: Array<{
     colors: {
       bg: '#ffffff',
       card: '#ffffff',
-      border: '#e5e5e5',
-      text: '#2d2a26',
-      textMuted: '#a29c95',
+      border: '#dce1eb',
+      text: '#181c28',
+      textMuted: '#657187',
     },
   },
   {
     key: 'light',
     labelKey: 'theme.light',
     colors: {
-      bg: '#faf9f5',
-      card: '#f0eee8',
-      border: '#e3e1db',
-      text: '#2d2a26',
-      textMuted: '#a29c95',
+      bg: '#f6f7fb',
+      card: '#f1f3f8',
+      border: '#dce1eb',
+      text: '#181c28',
+      textMuted: '#657187',
     },
   },
   {
     key: 'dark',
     labelKey: 'theme.dark',
     colors: {
-      bg: '#151412',
-      card: '#1d1b18',
-      border: '#3a3530',
-      text: '#f6f4f1',
-      textMuted: '#9c958d',
+      bg: '#101218',
+      card: '#141720',
+      border: '#2d3445',
+      text: '#f2f4fa',
+      textMuted: '#8794ae',
     },
   },
 ];
@@ -998,15 +998,15 @@ export function MainLayout() {
   return (
     <div
       className={`app-shell ${sidebarCollapsed ? 'sidebar-is-collapsed' : ''} ${
-        isPluginResourcePage ? 'plugin-resource-shell' : ''
-      } ${arrivingFromLogin ? 'app-shell--arriving' : ''}`}
+        arrivingFromLogin ? 'app-shell--arriving' : ''
+      }`}
     >
-      <div className="top-gradient-blur" aria-hidden="true" />
+      <div className="header-surface" aria-hidden="true" />
 
       <header className="main-header" ref={headerRef}>
         <button
           type="button"
-          className="sidebar-toggle-floating"
+          className="sidebar-toggle"
           onClick={() => {
             hideRailTooltip();
             setSidebarCollapsed((prev) => !prev);
