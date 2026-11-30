@@ -1634,6 +1634,15 @@
     "hide_details": "隐藏详情"
   },
   "quota_management": {
+    "pace_ahead": "用量超过均衡进度",
+    "pace_on": "用量符合均衡进度",
+    "pace_behind": "用量低于均衡进度",
+    "pace_quota_left": "剩余 {{percent}}% 额度",
+    "pace_time_left": "窗口时间还剩 {{percent}}%",
+    "pace_budget_day": "接下来每天可用 {{percent}} 个百分点",
+    "pace_budget_hour": "接下来每小时可用 {{percent}} 个百分点",
+    "pace_budget_until_reset": "重置前可用总额度的 {{percent}}%",
+    "pace_reset": "重置时间：{{reset}}",
     "list_layout": "列表",
     "open_verification_link": "打开验证链接",
     "search_label": "搜索账号",

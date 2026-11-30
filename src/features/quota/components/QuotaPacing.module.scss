@@ -1,0 +1,32 @@
+.track {
+  position: relative;
+  margin-block: 2px;
+}
+
+.marker {
+  position: absolute;
+  inset-block: -2px;
+  inset-inline-start: clamp(1px, var(--pace-marker), calc(100% - 1px));
+  width: 1px;
+  background: var(--text-primary);
+  box-shadow: 0 0 0 1px var(--bg-secondary);
+  pointer-events: none;
+}
+
+.meta {
+  display: flex;
+  align-items: center;
+  width: fit-content;
+  color: var(--text-secondary);
+  font-size: 11px;
+  line-height: 1.35;
+
+  &[data-pace-status='ahead'] {
+    color: var(--amber-text);
+  }
+}
+
+.details {
+  display: grid;
+  gap: 4px;
+}

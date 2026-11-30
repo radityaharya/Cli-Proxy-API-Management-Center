@@ -1655,6 +1655,15 @@
     "hide_details": "Скрыть подробности"
   },
   "quota_management": {
+    "pace_ahead": "Расход выше нормы",
+    "pace_on": "Расход по плану",
+    "pace_behind": "Расход ниже нормы",
+    "pace_quota_left": "Осталось {{percent}}% квоты",
+    "pace_time_left": "Осталось {{percent}}% периода",
+    "pace_budget_day": "Бюджет на остаток периода: {{percent}} п. п. в день",
+    "pace_budget_hour": "Бюджет на остаток периода: {{percent}} п. п. в час",
+    "pace_budget_until_reset": "До сброса доступно {{percent}}% полной квоты",
+    "pace_reset": "Сброс {{reset}}",
     "list_layout": "Список",
     "open_verification_link": "Открыть ссылку для подтверждения",
     "search_label": "Поиск аккаунтов",

@@ -1641,6 +1641,15 @@
     "hide_details": "세부 정보 숨기기"
   },
   "quota_management": {
+    "pace_ahead": "사용 속도가 기준보다 빠름",
+    "pace_on": "기준 속도로 사용 중",
+    "pace_behind": "사용 속도가 기준보다 느림",
+    "pace_quota_left": "할당량 {{percent}}% 남음",
+    "pace_time_left": "기간의 {{percent}}% 남음",
+    "pace_budget_day": "앞으로 하루에 {{percent}}%p 사용 가능",
+    "pace_budget_hour": "앞으로 한 시간에 {{percent}}%p 사용 가능",
+    "pace_budget_until_reset": "초기화 전까지 전체 할당량의 {{percent}}% 사용 가능",
+    "pace_reset": "초기화 {{reset}}",
     "list_layout": "목록",
     "open_verification_link": "인증 링크 열기",
     "search_label": "계정 검색",

@@ -7,6 +7,11 @@
  */
 
 import type { CSSProperties } from 'react';
+import { useTranslation } from 'react-i18next';
+import { InfoTip } from '@/components/ui/Tooltip';
+import type { ResetDisplay } from '@/utils/quota';
+import type { QuotaPacing } from '../pacing';
+import styles from './QuotaPacing.module.scss';
 import type { QuotaClassMap } from '../types';
 
 export const QUOTA_PROGRESS_HIGH_THRESHOLD = 70;
@@ -16,9 +21,20 @@ export interface QuotaMeterProps {
   percent: number | null;
   classes: QuotaClassMap;
   index?: number;
+  pacing?: QuotaPacing | null;
+  label?: string;
+  resetDisplay?: ResetDisplay | null;
 }
 
-export function QuotaMeter({ percent, classes, index }: QuotaMeterProps) {
+export function QuotaMeter({
+  percent,
+  classes,
+  index,
+  pacing,
+  label,
+  resetDisplay,
+}: QuotaMeterProps) {
+  const { t, i18n } = useTranslation();
   const clamp = (value: number, min: number, max: number) => Math.min(max, Math.max(min, value));
   const normalized = percent === null ? null : clamp(percent, 0, 100);
   const fillClass =
@@ -35,9 +51,54 @@ export function QuotaMeter({ percent, classes, index }: QuotaMeterProps) {
     style['--meter-index'] = index;
   }
 
-  return (
+  const bar = (
     <div className={classes.quotaBar}>
       <div className={`${classes.quotaBarFill} ${fillClass}`} style={style} />
     </div>
+  );
+
+  if (!pacing || normalized === null) return bar;
+
+  const number = new Intl.NumberFormat(i18n.resolvedLanguage, { maximumFractionDigits: 1 });
+  const status = t(`quota_management.pace_${pacing.status}`);
+  const reset = [resetDisplay?.relative, resetDisplay?.absolute].filter(Boolean).join(' · ');
+
+  return (
+    <>
+      <div className={styles.track}>
+        {bar}
+        <span
+          aria-hidden="true"
+          className={styles.marker}
+          data-quota-pace-marker=""
+          style={{ '--pace-marker': `${pacing.timeLeftPercent}%` } as CSSProperties}
+        />
+      </div>
+      <div className={styles.meta} data-pace-status={pacing.status}>
+        {status}
+        <InfoTip
+          label={label ? `${label} · ${status}` : status}
+          content={
+            <span className={styles.details}>
+              <strong>
+                {t('quota_management.pace_quota_left', { percent: number.format(normalized) })}
+              </strong>
+              <span>
+                {status} ·{' '}
+                {t('quota_management.pace_time_left', {
+                  percent: number.format(pacing.timeLeftPercent),
+                })}
+              </span>
+              <span>
+                {t(`quota_management.pace_budget_${pacing.unit}`, {
+                  percent: number.format(pacing.budget),
+                })}
+              </span>
+              {reset && <span>{t('quota_management.pace_reset', { reset })}</span>}
+            </span>
+          }
+        />
+      </div>
+    </>
   );
 }

@@ -1641,6 +1641,15 @@
     "hide_details": "Hide details"
   },
   "quota_management": {
+    "pace_ahead": "Ahead of pace",
+    "pace_on": "On pace",
+    "pace_behind": "Below pace",
+    "pace_quota_left": "{{percent}}% quota left",
+    "pace_time_left": "{{percent}}% of the window left",
+    "pace_budget_day": "Budget from here: {{percent}} percentage points per day",
+    "pace_budget_hour": "Budget from here: {{percent}} percentage points per hour",
+    "pace_budget_until_reset": "Budget until reset: {{percent}}% of the full quota",
+    "pace_reset": "Resets {{reset}}",
     "list_layout": "List",
     "open_verification_link": "Open verification link",
     "search_label": "Search accounts",

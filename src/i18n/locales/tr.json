@@ -1641,6 +1641,15 @@
     "hide_details": "Ayrıntıları Gizle"
   },
   "quota_management": {
+    "pace_ahead": "Kullanım hedefin üzerinde",
+    "pace_on": "Kullanım hedefe uygun",
+    "pace_behind": "Kullanım hedefin altında",
+    "pace_quota_left": "Kalan kota %{{percent}}",
+    "pace_time_left": "Sürenin %{{percent}} kadarı kaldı",
+    "pace_budget_day": "Bundan sonra günde {{percent}} yüzde puanı",
+    "pace_budget_hour": "Bundan sonra saatte {{percent}} yüzde puanı",
+    "pace_budget_until_reset": "Sıfırlamaya kadar toplam kotanın %{{percent}} kadarı",
+    "pace_reset": "Sıfırlama: {{reset}}",
     "list_layout": "Liste",
     "open_verification_link": "Doğrulama bağlantısını aç",
     "search_label": "Hesap Ara",

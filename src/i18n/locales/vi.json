@@ -1586,6 +1586,15 @@
     "hide_details": "Ẩn chi tiết"
   },
   "quota_management": {
+    "pace_ahead": "Đang dùng nhanh hơn dự kiến",
+    "pace_on": "Đang dùng đúng tiến độ",
+    "pace_behind": "Đang dùng chậm hơn dự kiến",
+    "pace_quota_left": "Còn {{percent}}% hạn mức",
+    "pace_time_left": "Còn {{percent}}% thời gian của kỳ",
+    "pace_budget_day": "Có thể dùng {{percent}} điểm phần trăm mỗi ngày từ bây giờ",
+    "pace_budget_hour": "Có thể dùng {{percent}} điểm phần trăm mỗi giờ từ bây giờ",
+    "pace_budget_until_reset": "Còn {{percent}}% tổng hạn mức cho đến khi đặt lại",
+    "pace_reset": "Đặt lại {{reset}}",
     "list_layout": "Danh sách",
     "open_verification_link": "Mở liên kết xác minh",
     "title": "Quản lý Quota",

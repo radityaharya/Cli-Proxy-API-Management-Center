@@ -9,6 +9,7 @@ import { buildResetDisplay, formatQuotaResetTime, resolveResetMs } from '@/utils
 import { useNow } from '@/hooks/useNow';
 import { planValueClassForTier, resolveClaudeCardTier } from '../../cardTier';
 import { QuotaMeter } from '../../components/QuotaMeter';
+import { getQuotaPacing } from '../../pacing';
 import { QuotaResetLabel } from '../../components/QuotaResetLabel';
 import { collectQuotaRowInstants, pickUrgentRowId } from '../../resetSchedule';
 import type { QuotaBodyProps } from '../../types';
@@ -193,7 +194,18 @@ export function ClaudeQuotaBody({
                   )}
                 </div>
               </div>
-              <QuotaMeter percent={remaining} classes={classes} index={index} />
+              <QuotaMeter
+                percent={remaining}
+                classes={classes}
+                index={index}
+                label={windowLabel}
+                resetDisplay={resetDisplay}
+                pacing={
+                  !quota.stale
+                    ? getQuotaPacing(remaining, window.resetAtMs, window.periodHours, now)
+                    : null
+                }
+              />
             </div>
           );
         })

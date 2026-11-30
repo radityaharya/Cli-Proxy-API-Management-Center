@@ -1634,6 +1634,15 @@
     "hide_details": "隱藏詳情"
   },
   "quota_management": {
+    "pace_ahead": "用量超過均衡進度",
+    "pace_on": "用量符合均衡進度",
+    "pace_behind": "用量低於均衡進度",
+    "pace_quota_left": "剩餘 {{percent}}% 額度",
+    "pace_time_left": "視窗時間還剩 {{percent}}%",
+    "pace_budget_day": "接下來每天可用 {{percent}} 個百分點",
+    "pace_budget_hour": "接下來每小時可用 {{percent}} 個百分點",
+    "pace_budget_until_reset": "重設前可用總額度的 {{percent}}%",
+    "pace_reset": "重設時間：{{reset}}",
     "list_layout": "清單",
     "open_verification_link": "開啟驗證連結",
     "search_label": "搜尋帳號",

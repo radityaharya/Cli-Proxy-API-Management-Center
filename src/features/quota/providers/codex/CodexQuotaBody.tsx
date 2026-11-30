@@ -20,6 +20,7 @@ import { resolveTimeZoneLabel } from '@/utils/time/timezone';
 import { formatDateTimeValue } from '@/utils/format';
 import { useNow } from '@/hooks/useNow';
 import { QuotaMeter } from '../../components/QuotaMeter';
+import { getQuotaPacing } from '../../pacing';
 import { QuotaResetLabel } from '../../components/QuotaResetLabel';
 import { collectQuotaRowInstants, pickUrgentRowId, resetCreditRowId } from '../../resetSchedule';
 import { planValueClassForTier, resolveCodexCardTier } from '../../cardTier';
@@ -203,7 +204,14 @@ export function CodexQuotaBody({
                   )}
                 </div>
               </div>
-              <QuotaMeter percent={remaining} classes={classes} index={index} />
+              <QuotaMeter
+                percent={remaining}
+                classes={classes}
+                index={index}
+                label={windowLabel}
+                resetDisplay={resetDisplay}
+                pacing={getQuotaPacing(remaining, window.resetAtMs, window.periodHours, now)}
+              />
             </div>
           );
         })
