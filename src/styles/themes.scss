@@ -166,30 +166,30 @@
 // 深色主题
 [data-theme='dark'] {
   color-scheme: dark;
-  --bg-secondary: #101218; // 页面背景
-  --bg-primary: #181b24; // 容器/卡片背景
-  --bg-tertiary: #222633; // hover/次级背景
-  --bg-hover: #2c3242;
-  --bg-quinary: #141720;
+  --bg-secondary: #010101; // 页面背景
+  --bg-primary: #101010; // 容器/卡片背景
+  --bg-tertiary: #191919; // hover/次级背景
+  --bg-hover: #202020;
+  --bg-quinary: #090909;
   --bg-error-light: rgba(198, 87, 70, 0.18);
-  --floating-surface: #202432;
+  --floating-surface: #171717;
   --floating-shadow: 0 14px 30px rgba(0, 0, 0, 0.4);
 
-  --text-primary: #f2f4fa;
-  --text-secondary: #b6bfd1;
-  --text-tertiary: #9ca8bf;
-  --text-quaternary: #8794ae;
+  --text-primary: #ededed;
+  --text-secondary: #b8b8b8;
+  --text-tertiary: #a0a0a0;
+  --text-quaternary: #8b8b8b;
   --text-muted: var(--text-tertiary);
 
-  --border-color: #2d3445;
+  --border-color: #252525;
   --border-secondary: var(--border-color);
-  --border-primary: #3b465c;
-  --border-hover: #52617b;
+  --border-primary: #363636;
+  --border-hover: #555555;
 
-  --primary-color: #a7b4ff;
-  --primary-hover: #bec8ff;
-  --primary-active: #d0d8ff;
-  --primary-contrast: #131b3f;
+  --primary-color: #ededed;
+  --primary-hover: #ffffff;
+  --primary-active: #d6d6d6;
+  --primary-contrast: #101010;
 
   --success-color: #10b981;
   --quota-medium-color: #ffd862;

@@ -38,6 +38,7 @@ export type QuotaCardProps = {
   resolvedTheme: ResolvedTheme;
   canRefresh: boolean;
   resetting: boolean;
+  row?: boolean;
   /** Initial cascade delay; null disables entrance motion for later mounts. */
   entranceDelayMs?: number | null;
   /**
@@ -59,6 +60,7 @@ export function QuotaCard(props: QuotaCardProps) {
     resolvedTheme,
     canRefresh,
     resetting,
+    row,
     entranceDelayMs,
     glance,
     onToggleGlance,
@@ -72,6 +74,7 @@ export function QuotaCard(props: QuotaCardProps) {
   const retainedClaudeUsage =
     entry.type === 'claude' && hasClaudeUsageData(quota as ClaudeQuotaState | undefined);
   const displayName = getQuotaDisplayName(file);
+  const accountName = row ? file.email?.trim() || displayName : displayName;
 
   // Capture the entrance delay only at mount, without a render-time ref read.
   const [mountEntranceDelayMs] = useState<number | null>(entranceDelayMs ?? null);
@@ -139,9 +142,10 @@ export function QuotaCard(props: QuotaCardProps) {
     <article
       className={`${styles.card} ${mountEntranceDelayMs === null ? '' : styles.cardEnter} ${
         glance ? styles.cardGlance : ''
-      }`}
+      } ${row ? styles.row : ''}`}
       style={entranceStyle}
       data-quota-glance={glance ? '' : undefined}
+      data-quota-status={status}
     >
       <header className={styles.head}>
         <span
@@ -158,7 +162,7 @@ export function QuotaCard(props: QuotaCardProps) {
           </ProviderArtwork>
         </span>
         <span className={styles.fileName} title={displayName}>
-          {displayName}
+          {accountName}
         </span>
         {glance !== undefined && (
           <button
@@ -179,6 +183,7 @@ export function QuotaCard(props: QuotaCardProps) {
           <button
             type="button"
             className={styles.idleBody}
+            aria-label={`${t(`${adapter.i18nPrefix}.idle`)}: ${displayName}`}
             onClick={onRefresh}
             disabled={!canRefresh}
           >

@@ -1634,6 +1634,7 @@
     "hide_details": "隐藏详情"
   },
   "quota_management": {
+    "list_layout": "列表",
     "open_verification_link": "打开验证链接",
     "search_label": "搜索账号",
     "search_placeholder": "按文件名或邮箱搜索",

@@ -166,6 +166,22 @@ describe('stored layout choice', () => {
 });
 
 describe('CardLayoutSwitch', () => {
+  test('can label the first option as a list without changing its selection', () => {
+    const markup = renderToStaticMarkup(
+      createElement(
+        I18nextProvider,
+        { i18n },
+        createElement(CardLayoutSwitch, {
+          value: 'even',
+          evenLabel: 'List',
+          onChange: () => {},
+        })
+      )
+    );
+    expect(markup).toMatch(/aria-checked="true" aria-label="List"/);
+    expect(markup).toContain('aria-label="Compact"');
+  });
+
   test('is a named radio group with one focusable, checked choice', () => {
     const markup = renderToStaticMarkup(
       createElement(

@@ -7,7 +7,7 @@
 .page {
   display: flex;
   flex-direction: column;
-  gap: 20px;
+  gap: 16px;
   width: 100%;
   min-width: 0;
 }
@@ -17,7 +17,7 @@
 .workbench {
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: 10px;
   min-width: 0;
 }
 
@@ -51,7 +51,7 @@
   align-items: center;
   flex: 0 1 340px;
   min-width: 0;
-  height: 36px;
+  height: 32px;
   border: 1px solid var(--border-color);
   border-radius: $radius-md;
   background: var(--bg-primary);
@@ -191,9 +191,18 @@
   overflow-wrap: anywhere;
 }
 
-/* ---------- 卡片网格 ----------
- * 列宽由 CSS 决定（不再用 JS 测量）：额度卡承载水位条，取 340px 下限，
- * 与认证文件页配额模式（.gridQuota）同一档。 */
+.list {
+  border-top: 1px solid var(--border-color);
+
+  > * {
+    border-bottom: 1px solid var(--border-color);
+  }
+}
+
+.listSkeleton {
+  display: grid;
+  gap: 4px;
+}
 
 .grid {
   display: grid;

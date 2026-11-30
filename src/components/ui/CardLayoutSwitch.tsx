@@ -13,12 +13,19 @@ const LAYOUT_ICONS = {
 export interface CardLayoutSwitchProps {
   value: CardLayout;
   onChange: (layout: CardLayout) => void;
+  evenLabel?: string;
   disabled?: boolean;
   className?: string;
 }
 
 /** Icon-only radio group for Even rows / Stacked / Compact. Arrow keys move the choice. */
-export function CardLayoutSwitch({ value, onChange, disabled, className }: CardLayoutSwitchProps) {
+export function CardLayoutSwitch({
+  value,
+  onChange,
+  evenLabel,
+  disabled,
+  className,
+}: CardLayoutSwitchProps) {
   const { t } = useTranslation();
   const optionRefs = useRef<(HTMLButtonElement | null)[]>([]);
 
@@ -49,7 +56,7 @@ export function CardLayoutSwitch({ value, onChange, disabled, className }: CardL
       {CARD_LAYOUTS.map((layout, index) => {
         const Icon = LAYOUT_ICONS[layout];
         const checked = value === layout;
-        const label = t(`card_layout.${layout}`);
+        const label = (layout === 'even' ? evenLabel : undefined) ?? t(`card_layout.${layout}`);
         return (
           <button
             key={layout}

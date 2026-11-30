@@ -369,12 +369,13 @@ export function QuotaPage() {
         resolvedTheme={resolvedTheme}
         canRefresh={canUseActions && !entry.file.disabled}
         resetting={resettingQuotaName === getQuotaCacheKey(entry.file)}
-        entranceDelayMs={cardEntranceDelay(index)}
+        entranceDelayMs={layout === 'even' ? null : cardEntranceDelay(index)}
         creditOverageSharedCount={
           entry.type === 'codex'
             ? codexCreditOverageCounts.get(codexCreditOverageKey(entry.file) ?? '')
             : undefined
         }
+        row={layout === 'even'}
         glance={layout === 'compact' ? !expandedCards.has(key) : undefined}
         onToggleGlance={() => toggleExpandedCard(key)}
         onRefresh={() => void refreshQuota(entry.file, QUOTA_ADAPTERS[entry.type])}
@@ -445,7 +446,11 @@ export function QuotaPage() {
                 size="sm"
               />
             </div>
-            <CardLayoutSwitch value={layout} onChange={handleLayoutChange} />
+            <CardLayoutSwitch
+              value={layout}
+              evenLabel={t('quota_management.list_layout')}
+              onChange={handleLayoutChange}
+            />
           </div>
         </div>
 
@@ -456,9 +461,9 @@ export function QuotaPage() {
         )}
 
         {loading ? (
-          <div className={styles.grid} aria-hidden="true">
+          <div className={layout === 'even' ? styles.listSkeleton : styles.grid} aria-hidden="true">
             {Array.from({ length: SKELETON_CARD_COUNT }, (_, index) => (
-              <Skeleton key={index} height={168} rounded={14} />
+              <Skeleton key={index} height={layout === 'even' ? 44 : 168} rounded={6} />
             ))}
           </div>
         ) : isEmpty ? (
@@ -493,7 +498,7 @@ export function QuotaPage() {
           // One container for every layout, so switching layouts never remounts the cards.
           <StackedColumns
             stacked={layout !== 'even'}
-            className={layout === 'even' ? styles.grid : undefined}
+            className={layout === 'even' ? styles.list : undefined}
             {...(layout === 'compact' ? QUOTA_COMPACT_COLUMNS : QUOTA_STACKED_COLUMNS)}
             items={pageItems.map((entry, index) => ({
               key: cardKey(entry),

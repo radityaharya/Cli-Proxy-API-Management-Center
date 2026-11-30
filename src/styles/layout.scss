@@ -1,9 +1,9 @@
 @use './variables.scss' as *;
 
 :root {
-  --header-height: 56px;
+  --header-height: 46px;
   --shell-gutter: 16px;
-  --sidebar-panel-width: 228px;
+  --sidebar-panel-width: 216px;
   --sidebar-collapsed-width: 60px;
   --sidebar-active-width: var(--sidebar-panel-width);
   --sidebar-gap: 0px;
@@ -346,7 +346,7 @@
   z-index: $z-dropdown - 1;
   width: var(--sidebar-panel-width);
   height: 100vh;
-  padding: 12px;
+  padding: 10px;
   display: flex;
   flex-direction: column;
   gap: $spacing-sm;
@@ -448,10 +448,11 @@
   }
 
   .sidebar-brand-logo {
-    width: 30px;
-    height: 30px;
+    width: 22px;
+    height: 22px;
     object-fit: contain;
-    border-radius: 7px;
+    filter: grayscale(1);
+    border-radius: 4px;
     box-shadow: none;
     flex-shrink: 0;
   }
@@ -538,8 +539,8 @@
   }
 
   .nav-item {
-    min-height: 34px;
-    padding: 6px 9px;
+    min-height: 32px;
+    padding: 5px 8px;
     border-radius: 7px;
     border: 1px solid transparent;
     color: var(--text-secondary);
@@ -634,9 +635,8 @@
     }
 
     &.active {
-      background: var(--primary-10);
-      color: var(--primary-color);
-      border-color: var(--primary-30);
+      background: var(--bg-hover);
+      color: var(--text-primary);
 
       .nav-icon {
         color: inherit;
@@ -745,7 +745,7 @@
 .main-content {
   flex: 1 0 auto;
   min-height: 100%;
-  padding: calc(var(--header-height) + 20px) clamp(20px, 3vw, 48px) 40px;
+  padding: calc(var(--header-height) + 20px) clamp(16px, 2vw, 32px) 32px;
   display: flex;
   flex-direction: column;
   gap: $spacing-lg;

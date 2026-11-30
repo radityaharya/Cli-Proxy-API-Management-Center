@@ -1641,6 +1641,7 @@
     "hide_details": "Hide details"
   },
   "quota_management": {
+    "list_layout": "List",
     "open_verification_link": "Open verification link",
     "search_label": "Search accounts",
     "search_placeholder": "Search by filename or email",

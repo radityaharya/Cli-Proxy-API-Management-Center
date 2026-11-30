@@ -1641,6 +1641,7 @@
     "hide_details": "Ayrıntıları Gizle"
   },
   "quota_management": {
+    "list_layout": "Liste",
     "open_verification_link": "Doğrulama bağlantısını aç",
     "search_label": "Hesap Ara",
     "search_placeholder": "Dosya Adına veya E-postaya Göre Ara",

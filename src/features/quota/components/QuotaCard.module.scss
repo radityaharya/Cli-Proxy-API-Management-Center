@@ -198,6 +198,89 @@
   text-align: center;
 }
 
+.row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.65fr);
+  align-items: start;
+  gap: 8px 24px;
+  padding: 10px 8px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+
+  .head {
+    min-height: 28px;
+  }
+
+  .iconWrap {
+    width: 22px;
+    height: 22px;
+    border-radius: 4px;
+    background: transparent;
+  }
+
+  .fileName {
+    font-weight: 500;
+  }
+
+  .body {
+    width: 100%;
+    max-width: 600px;
+    justify-self: end;
+  }
+
+  .actionRow {
+    grid-column: 2;
+    width: 100%;
+    max-width: 600px;
+    justify-self: end;
+  }
+
+  &[data-quota-status='idle'] {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 12px;
+
+    &:hover {
+      background: var(--bg-quinary);
+    }
+  }
+
+  .idleBody {
+    flex-direction: row;
+    width: auto;
+    min-height: 28px;
+    padding: 4px 7px;
+    border: 1px solid transparent;
+    border-radius: 5px;
+    color: var(--text-secondary);
+
+    &:hover:not(:disabled) {
+      background: var(--bg-hover);
+      border-color: var(--border-color);
+      color: var(--text-primary);
+    }
+
+    .idleHint {
+      font: inherit;
+      font-size: 12px;
+    }
+  }
+
+  @include mobile {
+    grid-template-columns: minmax(0, 1fr);
+
+    .body,
+    .actionRow {
+      max-width: none;
+    }
+
+    .actionRow {
+      grid-column: 1;
+    }
+  }
+}
+
 /* ---------- loading：双幽灵行骨架 ---------- */
 
 .skeleton {

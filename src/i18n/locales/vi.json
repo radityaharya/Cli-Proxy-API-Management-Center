@@ -1586,6 +1586,7 @@
     "hide_details": "Ẩn chi tiết"
   },
   "quota_management": {
+    "list_layout": "Danh sách",
     "open_verification_link": "Mở liên kết xác minh",
     "title": "Quản lý Quota",
     "refresh_all_credentials": "Làm mới mọi quota",

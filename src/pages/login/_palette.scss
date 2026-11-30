@@ -61,13 +61,13 @@
 @mixin login-tokens-dark {
   color-scheme: dark;
 
-  --login-bg: #101218;
-  --login-dot-color: #a7b4ff;
+  --login-bg: #010101;
+  --login-dot-color: #ededed;
   --login-title: #ffffff;
 
-  --login-text: #f2f4fa;
-  --login-text-muted: #b6bfd1;
-  --login-text-faint: #8794ae;
+  --login-text: #ededed;
+  --login-text-muted: #b8b8b8;
+  --login-text-faint: #8b8b8b;
 
   --login-field-bg: rgba(255, 255, 255, 0.03);
   --login-field-bg-focus: rgba(255, 255, 255, 0.05);
@@ -79,32 +79,32 @@
   --login-hover-bg: rgba(255, 255, 255, 0.06);
   --login-outline: rgba(255, 255, 255, 0.55);
 
-  --login-submit-bg: #bec8ff;
-  --login-submit-hover: #d0d8ff;
-  --login-submit-fg: #131b3f;
+  --login-submit-bg: #ffffff;
+  --login-submit-hover: #d6d6d6;
+  --login-submit-fg: #101010;
 
   --login-error: #f2a59a;
 
-  --login-dropdown-bg: #202432;
+  --login-dropdown-bg: #171717;
   --login-dropdown-hover: rgba(255, 255, 255, 0.07);
   --login-dropdown-active: rgba(255, 255, 255, 0.1);
   --login-dropdown-border: rgba(255, 255, 255, 0.1);
   --login-dropdown-shadow: 0 18px 40px rgba(0, 0, 0, 0.6);
 
   --login-loader-track: rgba(255, 255, 255, 0.1);
-  --login-loader-bar: #f2f4fa;
+  --login-loader-bar: #ededed;
 
   --bg-secondary: var(--login-bg);
-  --bg-primary: #181b24;
+  --bg-primary: #101010;
   --text-primary: var(--login-text);
   --text-secondary: var(--login-text-muted);
   --text-tertiary: var(--login-text-faint);
   --border-color: var(--login-border);
   --border-hover: var(--login-border-hover);
-  --primary-color: #a7b4ff;
-  --primary-hover: #bec8ff;
-  --primary-active: #d0d8ff;
-  --primary-contrast: #131b3f;
+  --primary-color: #ededed;
+  --primary-hover: #ffffff;
+  --primary-active: #d6d6d6;
+  --primary-contrast: #101010;
   --shadow: none;
   --shadow-lg: var(--login-dropdown-shadow);
 }
