@@ -875,8 +875,11 @@ export function MainLayout() {
       </>
     ) : null;
 
+  const getNavLabel = (item: SidebarNavLinkItem) =>
+    item.label ?? (item.labelKey ? t(item.labelKey) : '');
+
   const renderNavLink = (item: SidebarNavLinkItem, className = 'nav-item') => {
-    const itemLabel = item.label ?? (item.labelKey ? t(item.labelKey) : '');
+    const itemLabel = getNavLabel(item);
     const itemMeta = item.meta ?? (item.metaKey ? t(item.metaKey) : '');
     const accessibleLabel = item.badgeLabel ? `${itemLabel}, ${item.badgeLabel}` : itemLabel;
 
@@ -1044,7 +1047,9 @@ export function MainLayout() {
         </div>
 
         <div className="workspace-context">
-          <span className="workspace-route">{currentNavItem?.label ?? abbrBrandName}</span>
+          <span className="workspace-route">
+            {(currentNavItem && getNavLabel(currentNavItem)) || abbrBrandName}
+          </span>
           <span
             className="workspace-connection"
             data-connected={connectionStatus === 'connected'}
