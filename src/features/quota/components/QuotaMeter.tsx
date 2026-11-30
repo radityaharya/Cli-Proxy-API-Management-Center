@@ -19,7 +19,10 @@ export const QUOTA_PROGRESS_MEDIUM_THRESHOLD = 30;
 
 export interface QuotaMeterProps {
   percent: number | null;
-  classes: QuotaClassMap;
+  classes: Pick<
+    QuotaClassMap,
+    'quotaBar' | 'quotaBarFill' | 'quotaBarFillHigh' | 'quotaBarFillMedium' | 'quotaBarFillLow'
+  >;
   index?: number;
   pacing?: QuotaPacing | null;
   label?: string;

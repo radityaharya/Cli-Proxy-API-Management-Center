@@ -10,6 +10,7 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import { MemoryRouter } from 'react-router-dom';
 import i18n from '../src/i18n/index';
 import { DashboardPage } from '../src/features/dashboard/DashboardPage';
+import { DashboardQuota } from '../src/features/dashboard/components/DashboardQuota';
 import { SystemPage } from '../src/pages/SystemPage';
 
 // Injected by Vite at build time; the system page reads it during render.
@@ -36,6 +37,26 @@ const sectionFrom = (html: string, marker: string) => {
 };
 
 describe('dashboard', () => {
+  test('shows an empty quota summary when no eligible credentials are configured', async () => {
+    await i18n.changeLanguage('en');
+    const html = renderToStaticMarkup(
+      createElement(
+        MemoryRouter,
+        null,
+        createElement(DashboardQuota, {
+          files: [
+            { name: 'gemini.json', type: 'gemini' },
+            { name: 'disabled-claude.json', type: 'claude', disabled: true },
+          ],
+        })
+      )
+    );
+    expect(html).toContain('Quota remaining');
+    expect(html).toContain('No Claude or Codex credentials to show.');
+    expect(html).not.toContain('disabled-claude.json');
+    expect(html).not.toContain('gemini.json');
+  });
+
   test('stat tiles are a label and a number; definitions sit in InfoTips', async () => {
     await i18n.changeLanguage('en');
     const html = renderPage(DashboardPage);
@@ -61,7 +82,7 @@ describe('dashboard', () => {
     const sectionTitles = ['traffic_title', 'health_title', 'fleet_title', 'runtime_title'];
     const headings = [...html.matchAll(/<h2>([^<]+)<\/h2>/g)].map((match) => match[1]);
     expect(headings).toEqual(sectionTitles.map((key) => i18n.t(`dashboard.${key}`)));
-    expect(html).toMatch(/href="\/quota"[^>]*>Quota Management<\/a>/);
+    expect(html).toMatch(/href="\/quota"[^>]*>Quota<\/a>/);
     expect(html).toMatch(/href="\/logs"[^>]*>Inspect logs<\/a>/);
   });
 });

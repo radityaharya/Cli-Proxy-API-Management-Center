@@ -135,6 +135,8 @@
     "system_info": "Состояние и диагностика"
   },
   "dashboard": {
+    "quota_title": "Остаток квоты",
+    "quota_empty": "Нет учётных данных Claude или Codex для отображения.",
     "hero_requests_label": "Обработано запросов",
     "hero_window_meta": "Скользящее окно {{window}} · интервалы по 10 минут",
     "cta_inspect_logs": "Смотреть логи",

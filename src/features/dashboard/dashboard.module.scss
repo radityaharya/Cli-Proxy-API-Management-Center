@@ -438,3 +438,72 @@
     color: var(--text-tertiary);
   }
 }
+
+.quotaHeader,
+.quotaWindowHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.quotaHeader {
+  flex-wrap: wrap;
+}
+
+.quotaList {
+  border-block: 1px solid var(--border-color);
+}
+
+.quotaAccount {
+  display: grid;
+  grid-template-columns: minmax(160px, 1fr) minmax(0, 2fr);
+  align-items: center;
+  gap: 10px 22px;
+  padding-block: 10px;
+
+  & + & {
+    border-top: 1px solid var(--border-color);
+  }
+
+  @include mobile {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.quotaIdentity {
+  display: grid;
+  min-width: 0;
+  gap: 2px;
+
+  strong {
+    @include text-ellipsis;
+  }
+
+  span {
+    color: var(--text-secondary);
+    font-size: 12px;
+  }
+}
+
+.quotaWindows {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 124px), 1fr));
+  gap: 8px 16px;
+}
+
+.quotaWindow {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+}
+
+.quotaWindowHeader {
+  color: var(--text-secondary);
+  font-size: 12px;
+
+  strong {
+    color: var(--text-primary);
+    font-variant-numeric: tabular-nums;
+  }
+}

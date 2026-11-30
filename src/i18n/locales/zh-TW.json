@@ -135,6 +135,8 @@
     "system_info": "運行與診斷資訊"
   },
   "dashboard": {
+    "quota_title": "剩餘額度",
+    "quota_empty": "沒有可顯示的 Claude 或 Codex 憑證。",
     "hero_requests_label": "已處理請求",
     "hero_window_meta": "最近 {{window}} · 每 10 分鐘一格",
     "cta_inspect_logs": "檢視日誌",

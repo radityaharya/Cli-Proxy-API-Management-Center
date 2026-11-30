@@ -33,7 +33,6 @@ import { BatchActionBar } from '@/features/authFiles/components/BatchActionBar';
 import { ModelRulesEntry } from '@/features/authFiles/components/ModelRulesEntry';
 import { ProviderTabs } from '@/features/authFiles/components/ProviderTabs';
 import { VaultHeader } from '@/features/authFiles/components/VaultHeader';
-import { VaultPulse } from '@/features/authFiles/components/VaultPulse';
 import { invalidateAuthFileDerivedCaches } from '@/features/authFiles/cacheInvalidation';
 import {
   buildWildcardSearch,
@@ -556,11 +555,7 @@ export function AuthFilesPage() {
   const isFirstRunEmpty = !loading && files.length === 0 && !error;
   const isNoResults = !loading && files.length > 0 && pageItems.length === 0;
 
-  const gridClasses = [
-    styles.grid,
-    compactMode ? styles.gridCompact : '',
-    activeQuotaFilter ? styles.gridQuota : '',
-  ]
+  const gridClasses = [styles.grid, compactMode ? styles.gridCompact : '']
     .filter(Boolean)
     .join(' ');
 
@@ -582,7 +577,7 @@ export function AuthFilesPage() {
       key={getQuotaCacheKey(file)}
       file={file}
       compact={compactMode}
-      ledger={layout === 'even' && !activeQuotaFilter}
+      ledger={layout === 'even'}
       selected={selectedFiles.has(file.name)}
       resolvedTheme={resolvedTheme}
       disableControls={disableControls}
@@ -592,7 +587,7 @@ export function AuthFilesPage() {
       cooldownResetting={cooldownResetting}
       quotaFilterType={activeQuotaFilter}
       statusBarCache={statusBarCache}
-      entranceDelayMs={cardEntranceDelay(index)}
+      entranceDelayMs={layout === 'even' ? null : cardEntranceDelay(index)}
       onShowModels={showModels}
       onDownload={handleDownload}
       onManualRefresh={handleManualRefresh}
@@ -632,8 +627,6 @@ export function AuthFilesPage() {
         style={{ display: 'none' }}
         onChange={handleFileChange}
       />
-
-      <VaultPulse files={files} statusBarCache={statusBarCache} />
 
       <section className={styles.workbench} aria-label={t('auth_files.title_section')}>
         <div className={styles.filters}>
@@ -692,7 +685,7 @@ export function AuthFilesPage() {
         {loading ? (
           <div className={gridClasses} aria-hidden="true">
             {Array.from({ length: SKELETON_CARD_COUNT }, (_, index) => (
-              <Skeleton key={index} height={206} rounded={14} />
+              <Skeleton key={index} height={layout === 'even' ? 62 : 206} rounded={6} />
             ))}
           </div>
         ) : isFirstRunEmpty ? (

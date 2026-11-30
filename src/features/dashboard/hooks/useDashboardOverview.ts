@@ -1,6 +1,6 @@
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { authFilesApi } from '@/services/api';
-import { useAuthStore, useConfigStore, useModelsStore } from '@/stores';
+import { useAuthStore, useConfigStore, useModelsStore, useQuotaStore } from '@/stores';
 import { useApiKeysForModels } from '@/hooks/useApiKeysForModels';
 import { useProviderRecentRequests } from '@/components/providers/hooks/useProviderRecentRequests';
 import {
@@ -127,17 +127,31 @@ export function useDashboardOverview() {
     enabled: connected,
   });
 
-  const [authFiles, setAuthFiles] = useState<AuthFileItem[] | null>(null);
+  const generation = useQuotaStore((state) => state.cacheGeneration);
+  const [fileSnapshot, setFileSnapshot] = useState<{
+    generation: number;
+    files: AuthFileItem[] | null;
+  } | null>(null);
+  const authFiles =
+    connected && fileSnapshot?.generation === generation ? fileSnapshot.files : null;
 
+  const requestId = useRef(0);
   const loadAuthFiles = useCallback(async () => {
     if (!connected) return;
+    const id = ++requestId.current;
+    const isCurrent = () =>
+      id === requestId.current && useQuotaStore.getState().cacheGeneration === generation;
     try {
       const response = await authFilesApi.list();
-      setAuthFiles(response.files);
+      if (isCurrent()) {
+        setFileSnapshot({ generation, files: response.files });
+      }
     } catch {
-      setAuthFiles(null);
+      if (isCurrent()) {
+        setFileSnapshot({ generation, files: null });
+      }
     }
-  }, [connected]);
+  }, [connected, generation]);
 
   const loadModels = useCallback(async () => {
     if (!connected || !apiBase) return;
@@ -291,6 +305,7 @@ export function useDashboardOverview() {
     traffic,
     providers,
     credentials,
+    authFiles,
     refresh,
   };
 }

@@ -135,6 +135,8 @@
     "system_info": "Runtime & chẩn đoán"
   },
   "dashboard": {
+    "quota_title": "Hạn mức còn lại",
+    "quota_empty": "Không có thông tin xác thực Claude hoặc Codex để hiển thị.",
     "hero_requests_label": "Yêu cầu đã xử lý",
     "hero_window_meta": "Cửa sổ trượt {{window}} · bucket 10 phút",
     "cta_inspect_logs": "Kiểm tra log",

@@ -135,6 +135,8 @@
     "system_info": "런타임 및 진단"
   },
   "dashboard": {
+    "quota_title": "남은 할당량",
+    "quota_empty": "표시할 Claude 또는 Codex 자격 증명이 없습니다.",
     "hero_requests_label": "처리된 요청",
     "hero_window_meta": "롤링 {{window}} 윈도우 · 10분 단위 버킷",
     "cta_inspect_logs": "로그 확인",

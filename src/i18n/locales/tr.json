@@ -135,6 +135,8 @@
     "system_info": "Çalışma Zamanı ve Tanılama"
   },
   "dashboard": {
+    "quota_title": "Kalan kota",
+    "quota_empty": "Gösterilecek Claude veya Codex kimlik bilgisi yok.",
     "hero_requests_label": "Karşılanan İstekler",
     "hero_window_meta": "Kayan {{window}} Penceresi · 10 Dakikalık Dilimler",
     "cta_inspect_logs": "Günlükleri İncele",

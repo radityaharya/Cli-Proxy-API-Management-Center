@@ -6,6 +6,7 @@ import { useAuthStore } from '@/stores';
 import { useHeaderRefresh } from '@/hooks/useHeaderRefresh';
 import { formatCompactNumber, formatDateValue, formatPercent } from '@/utils/format';
 import { useDashboardOverview } from './hooks/useDashboardOverview';
+import { DashboardQuota } from './components/DashboardQuota';
 import { Meter } from './components/Meter';
 import { Sparkline } from './components/Sparkline';
 import { ThroughputChart } from './components/ThroughputChart';
@@ -19,7 +20,7 @@ export function DashboardPage() {
   const serverVersion = useAuthStore((state) => state.serverVersion);
   const serverBuildDate = useAuthStore((state) => state.serverBuildDate);
 
-  const { connected, config, counts, traffic, providers, credentials, refresh } =
+  const { connected, config, counts, traffic, providers, credentials, authFiles, refresh } =
     useDashboardOverview();
 
   useHeaderRefresh(refresh, connected);
@@ -71,7 +72,10 @@ export function DashboardPage() {
 
   const runtimeRows: Array<{ label: string; value: string; mono?: boolean }> = [
     { label: t('dashboard.runtime_routing'), value: routingStrategy },
-    { label: t('dashboard.runtime_retry'), value: config ? String(config.requestRetry ?? 0) : DASH },
+    {
+      label: t('dashboard.runtime_retry'),
+      value: config ? String(config.requestRetry ?? 0) : DASH,
+    },
     {
       label: t('dashboard.runtime_management_keys'),
       value: counts.managementKeys === null ? DASH : String(counts.managementKeys),
@@ -119,6 +123,8 @@ export function DashboardPage() {
           </article>
         ))}
       </section>
+
+      <DashboardQuota files={authFiles} />
 
       <div className={styles.overview}>
         <section className={styles.panel}>

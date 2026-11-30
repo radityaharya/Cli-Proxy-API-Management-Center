@@ -104,22 +104,22 @@
   "nav": {
     "dashboard": "Dashboard",
     "quick_start": "Quick Start",
-    "ai_providers": "AI Providers",
-    "auth_files": "Auth Files",
-    "oauth": "OAuth Login",
+    "ai_providers": "Providers",
+    "auth_files": "Credentials",
+    "oauth": "OAuth",
     "routing": "Routing",
-    "quota_management": "Quota Management",
+    "quota_management": "Quota",
     "plugins": "Plugins",
-    "config_management": "Config Panel",
-    "logs": "Logs Viewer",
-    "system_info": "Management Center Info"
+    "config_management": "Settings",
+    "logs": "Logs",
+    "system_info": "System"
   },
   "nav_groups": {
-    "operate": "Operate",
+    "operate": "Overview",
     "gateway": "Gateway",
-    "observe": "Observe",
+    "observe": "Monitoring",
     "plugin_pages": "Plugins",
-    "control": "Control"
+    "control": "Administration"
   },
   "nav_meta": {
     "dashboard": "Operations overview",
@@ -135,6 +135,8 @@
     "system_info": "Runtime & diagnostics"
   },
   "dashboard": {
+    "quota_title": "Quota remaining",
+    "quota_empty": "No Claude or Codex credentials to show.",
     "hero_requests_label": "Requests handled",
     "hero_window_meta": "Rolling {{window}} window · 10-minute buckets",
     "cta_inspect_logs": "Inspect logs",
@@ -199,7 +201,7 @@
     "sync_catalog_success": "Model catalog synced. Updated providers: {{providers}}",
     "sync_catalog_unchanged": "Model catalog synced. No changes.",
     "sync_catalog_failed": "Failed to sync model catalog",
-    "title": "Auth Files Management",
+    "title": "Credentials",
     "meta_total": "{{count}} credentials",
     "meta_active": "{{count}} active",
     "meta_problem": "{{count}} problem",
@@ -207,7 +209,7 @@
     "empty_desc": "Upload an auth file or connect a provider with OAuth to get started.",
     "empty_oauth_link": "Connect via OAuth",
     "no_results_clear": "Clear filters",
-    "title_section": "Auth Files",
+    "title_section": "Credentials",
     "upload_button": "Upload File",
     "delete_all_button": "Delete All",
     "search_empty_title": "No matching files",
@@ -257,7 +259,7 @@
     "health_status_warning": "Warning",
     "health_status_disabled": "Disabled",
     "download_button": "Download",
-    "refresh_all_button": "Refresh all credentials",
+    "refresh_all_button": "Refresh credentials",
     "refresh_all_confirm": "Refresh all eligible credentials on the server, not just the current filtered results. The backend skips disabled or ineligible credentials. This does not reload the list or reset quotas and may take several minutes. Continue?",
     "refresh_all_results": "Credential refresh results",
     "refresh_all_summary": "{{success}} refreshed, {{failed}} failed.",
@@ -1025,7 +1027,7 @@
     "clear_search": "Clear search",
     "reading_enabled": "Continuous reading",
     "filter_load_more": "Show more matching logs",
-    "title": "Logs Viewer",
+    "title": "Logs",
     "refresh_button": "Refresh Logs",
     "clear_button": "Clear Logs",
     "fullscreen_button": "Full Screen",
@@ -1092,7 +1094,7 @@
     "copy_failed": "Copy failed"
   },
   "config_management": {
-    "title": "Config Panel",
+    "title": "Settings",
     "meta_fields": "{{count}} settings",
     "meta_dirty": "{{count}} unsaved",
     "meta_dirty_source": "Unsaved source edits",
