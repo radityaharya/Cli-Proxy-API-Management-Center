@@ -173,59 +173,59 @@ export function PluginsPage() {
     <div className={styles.page}>
       <header className={styles.header}>
         <h1 className={styles.title}>{t('plugin_management.title')}</h1>
-      </header>
 
-      {data || !pluginsEnabled || restartNames.length > 0 ? (
-        <div className={styles.summary}>
-          {data ? (
-            <p className={styles.summaryLine}>
-              <span className={styles.summaryItem}>
+        {data || !pluginsEnabled || restartNames.length > 0 ? (
+          <div className={styles.summary}>
+            {data ? (
+              <p className={styles.summaryLine}>
+                <span className={styles.summaryItem}>
+                  <span
+                    className={`${styles.summaryDot} ${
+                      data.pluginsEnabled ? styles.summaryDotOn : ''
+                    }`}
+                    aria-hidden="true"
+                  />
+                  {data.pluginsEnabled
+                    ? t('plugin_management.global_on')
+                    : t('plugin_management.global_off')}
+                </span>
+                <span className={styles.summarySep} aria-hidden="true">
+                  ·
+                </span>
+                <span className={styles.summaryItem}>
+                  {t('plugin_management.summary_effective', {
+                    effective: effectiveCount,
+                    total: data.plugins.length,
+                  })}
+                </span>
+                <span className={styles.summarySep} aria-hidden="true">
+                  ·
+                </span>
                 <span
-                  className={`${styles.summaryDot} ${
-                    data.pluginsEnabled ? styles.summaryDotOn : ''
-                  }`}
-                  aria-hidden="true"
-                />
-                {data.pluginsEnabled
-                  ? t('plugin_management.global_on')
-                  : t('plugin_management.global_off')}
-              </span>
-              <span className={styles.summarySep} aria-hidden="true">
-                ·
-              </span>
-              <span className={styles.summaryItem}>
-                {t('plugin_management.summary_effective', {
-                  effective: effectiveCount,
-                  total: data.plugins.length,
-                })}
-              </span>
-              <span className={styles.summarySep} aria-hidden="true">
-                ·
-              </span>
-              <span
-                className={`${styles.summaryItem} ${styles.summaryPath}`}
-                title={`${t('plugin_management.plugins_dir')}: ${pluginsDir}`}
-              >
-                {pluginsDir}
-              </span>
-            </p>
-          ) : null}
-          {!pluginsEnabled ? (
-            <p className={styles.notice}>
-              <IconAlertTriangle size={14} />
-              <span>{t('plugin_management.global_disabled_hint')}</span>
-            </p>
-          ) : null}
-          {restartNames.length > 0 ? (
-            <p className={styles.notice} role="status">
-              <IconAlertTriangle size={14} />
-              <span>
-                {t('plugin_store.restart_required_banner', { plugins: restartNames.join(', ') })}
-              </span>
-            </p>
-          ) : null}
-        </div>
-      ) : null}
+                  className={`${styles.summaryItem} ${styles.summaryPath}`}
+                  title={`${t('plugin_management.plugins_dir')}: ${pluginsDir}`}
+                >
+                  {pluginsDir}
+                </span>
+              </p>
+            ) : null}
+            {!pluginsEnabled ? (
+              <p className={styles.notice}>
+                <IconAlertTriangle size={14} />
+                <span>{t('plugin_management.global_disabled_hint')}</span>
+              </p>
+            ) : null}
+            {restartNames.length > 0 ? (
+              <p className={styles.notice} role="status">
+                <IconAlertTriangle size={14} />
+                <span>
+                  {t('plugin_store.restart_required_banner', { plugins: restartNames.join(', ') })}
+                </span>
+              </p>
+            ) : null}
+          </div>
+        ) : null}
+      </header>
 
       <div className={styles.toolbar}>
         <PluginViewSwitch

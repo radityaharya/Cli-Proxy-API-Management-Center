@@ -83,6 +83,25 @@
   }
 }
 
+[aria-orientation='vertical'].tabs {
+  flex-direction: column;
+
+  .tab {
+    text-align: left;
+    padding: 8px;
+    border-radius: 5px;
+    white-space: normal;
+
+    &::after {
+      display: none;
+    }
+  }
+
+  .tabActive {
+    background: var(--bg-hover);
+  }
+}
+
 .tabGlyph {
   flex-shrink: 0;
   color: var(--text-tertiary);

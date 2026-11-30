@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type KeyboardEvent } from 'react';
 import { useTranslation } from 'react-i18next';
+import { useMediaQuery } from '@/hooks/useMediaQuery';
 import { scrollProviderTabs } from '@/features/authFiles/components/providerTabsWheel';
 import { connectionCounts, isQuickFillBrand } from '../resourceView';
 import type { ProviderBrand, ProviderGroup } from '../types';
@@ -36,12 +37,13 @@ export function BrandTabs({
   addDisabled = false,
 }: BrandTabsProps) {
   const { t } = useTranslation();
+  const vertical = useMediaQuery('(min-width: 1051px)');
   const stripRef = useRef<HTMLDivElement>(null);
   const [overflow, setOverflow] = useState({ start: false, end: false });
 
   useEffect(() => {
     const strip = stripRef.current;
-    if (!strip) return;
+    if (!strip || vertical) return;
     const onWheel = (event: WheelEvent) => scrollProviderTabs(strip, event);
     // Fade only the edges that actually hide tabs, so the strip never looks cut off for nothing.
     const measure = () => {
@@ -59,7 +61,7 @@ export function BrandTabs({
       strip.removeEventListener('scroll', measure);
       observer?.disconnect();
     };
-  }, [groups.length]);
+  }, [groups.length, vertical]);
 
   // Keep the active tab visible when it changes (narrow screens scroll the strip).
   useEffect(() => {
@@ -77,8 +79,9 @@ export function BrandTabs({
     const index = groups.findIndex((group) => group.id === activeBrand);
     if (index < 0 || groups.length === 0) return;
     let next = -1;
-    if (event.key === 'ArrowRight') next = (index + 1) % groups.length;
-    else if (event.key === 'ArrowLeft') next = (index - 1 + groups.length) % groups.length;
+    if (event.key === (vertical ? 'ArrowDown' : 'ArrowRight')) next = (index + 1) % groups.length;
+    else if (event.key === (vertical ? 'ArrowUp' : 'ArrowLeft'))
+      next = (index - 1 + groups.length) % groups.length;
     else if (event.key === 'Home') next = 0;
     else if (event.key === 'End') next = groups.length - 1;
     if (next < 0) return;
@@ -87,13 +90,14 @@ export function BrandTabs({
   };
 
   return (
-    <div className={styles.bar}>
+    <div className={styles.bar} data-vertical={vertical || undefined}>
       <div
         ref={stripRef}
         className={styles.strip}
         data-overflow-start={overflow.start || undefined}
         data-overflow-end={overflow.end || undefined}
         role="tablist"
+        aria-orientation={vertical ? 'vertical' : 'horizontal'}
         aria-label={t('providersPage.categories.title')}
       >
         {groups.map((group, index) => {

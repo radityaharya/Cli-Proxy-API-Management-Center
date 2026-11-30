@@ -12,6 +12,7 @@ import styles from './ConfigTabs.module.scss';
 
 export type ConfigTabsProps = {
   active: ConfigTabId;
+  vertical?: boolean;
   /** 每 tab 校验错误数（uiState.countSectionErrors 的产物），>0 显示失败色徽章。 */
   errorCounts: Partial<Record<ConfigTabId, number>>;
   /** 有待保存修改的 tabs（uiState.resolveDirtyTabs 的产物），显示琥珀脏点。 */
@@ -26,6 +27,7 @@ export type ConfigTabsProps = {
  */
 export function ConfigTabs({
   active,
+  vertical = false,
   errorCounts,
   dirtyTabs,
   disabled = false,
@@ -52,8 +54,10 @@ export function ConfigTabs({
     const count = CONFIG_TAB_IDS.length;
     const currentIndex = CONFIG_TAB_IDS.indexOf(active);
     let nextIndex = -1;
-    if (event.key === 'ArrowRight') nextIndex = (currentIndex + 1) % count;
-    else if (event.key === 'ArrowLeft') nextIndex = (currentIndex - 1 + count) % count;
+    if (event.key === (vertical ? 'ArrowDown' : 'ArrowRight'))
+      nextIndex = (currentIndex + 1) % count;
+    else if (event.key === (vertical ? 'ArrowUp' : 'ArrowLeft'))
+      nextIndex = (currentIndex - 1 + count) % count;
     else if (event.key === 'Home') nextIndex = 0;
     else if (event.key === 'End') nextIndex = count - 1;
     if (nextIndex < 0) return;
@@ -67,6 +71,7 @@ export function ConfigTabs({
     <div
       className={styles.tabs}
       role="tablist"
+      aria-orientation={vertical ? 'vertical' : 'horizontal'}
       aria-label={t('config_management.title')}
       ref={listRef}
     >

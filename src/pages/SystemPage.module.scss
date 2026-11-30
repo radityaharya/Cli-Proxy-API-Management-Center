@@ -3,57 +3,59 @@
 }
 
 .pageTitle {
-  font-size: 28px;
+  font-size: 24px;
   font-weight: 700;
   color: var(--text-primary);
-  margin: 0 0 $spacing-xl 0;
+  margin: 0 0 $spacing-md 0;
 }
 
 .content {
-  display: flex;
-  flex-direction: column;
-  gap: $spacing-xl;
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  gap: 12px;
+  align-items: start;
+
+  @media (max-width: 980px) {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 
-.aboutCard {
-  overflow: hidden;
+.modelsCard,
+.sessionCard {
+  grid-column: 1 / -1;
+}
+
+.aboutCard,
+.linksCard {
+  min-width: 0;
 }
 
 .aboutHeader {
   display: flex;
-  flex-direction: column;
   align-items: center;
-  justify-content: center;
-  width: 100%;
-  gap: $spacing-md;
-  padding: $spacing-lg 0 $spacing-xl;
+  gap: 10px;
+  padding-bottom: 12px;
 }
 
 .aboutLogo {
-  width: 108px;
-  height: 108px;
-  border-radius: 26px;
+  width: 32px;
+  height: 32px;
+  border-radius: 6px;
   object-fit: cover;
-  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.16);
+  filter: grayscale(1);
 }
 
 .aboutTitle {
-  width: min(100%, 920px);
-  font-size: clamp(28px, 4.2vw, 44px);
-  font-weight: 800;
-  line-height: 1.12;
+  font-size: 18px;
+  font-weight: 650;
   color: var(--text-primary);
-  letter-spacing: -0.02em;
-  text-align: center;
-  text-wrap: balance;
-  white-space: normal;
   overflow-wrap: anywhere;
 }
 
 .aboutInfoGrid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: $spacing-md;
+  gap: 6px;
 
   @media (max-width: 900px) {
     grid-template-columns: 1fr;
@@ -64,8 +66,8 @@
   display: flex;
   flex-direction: column;
   gap: 6px;
-  min-height: 120px;
-  padding: $spacing-md $spacing-lg;
+  min-height: 72px;
+  padding: 8px 10px;
   border-radius: $radius-lg;
   border: 1px solid var(--border-color);
   background: color-mix(in srgb, var(--bg-secondary) 82%, transparent);
@@ -76,7 +78,7 @@
   border: 1px solid var(--border-color);
   background: color-mix(in srgb, var(--bg-secondary) 82%, transparent);
   color: inherit;
-  padding: $spacing-md $spacing-lg;
+  padding: 8px 10px;
   cursor: pointer;
   transition:
     transform 0.18s ease,

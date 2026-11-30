@@ -3,42 +3,34 @@
 /* 可视化配色与动效 tokens（--viz-*、--ease-out-strong、--dur-*）已提升到 themes.scss :root。 */
 .page {
   position: relative;
-  max-width: 1120px;
   width: 100%;
   margin: 0 auto;
   display: flex;
   flex-direction: column;
-  gap: clamp(24px, 4vh, 40px);
+  gap: clamp(16px, 2.6vh, 24px);
 }
 
 /* ---------- Hero ---------- */
 
 .hero {
-  position: relative;
-  z-index: 1;
   display: grid;
-  grid-template-columns: minmax(0, 1.15fr) minmax(300px, 0.85fr);
-  gap: clamp($spacing-lg, 4vw, 40px);
+  grid-template-columns: minmax(0, 1fr) minmax(265px, 0.65fr);
   align-items: center;
-  padding-top: 8px;
-  /* 底部留出脉搏线的呼吸空间 */
-  padding-bottom: clamp(48px, 8vh, 80px);
+  gap: 12px 24px;
+  padding: clamp(12px, 2vw, 24px);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  background: var(--bg-quinary);
 
   @media (max-width: 900px) {
     grid-template-columns: minmax(0, 1fr);
-    padding-bottom: clamp(48px, 8vh, 72px);
   }
 }
 
-/* 签名元素：横贯 hero 底部的实时流量脉搏线 */
 .heroWire {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: -10px;
-  height: clamp(88px, 15vh, 160px);
-  z-index: 0;
-  pointer-events: none;
+  grid-column: 1 / -1;
+  height: clamp(44px, 8vh, 70px);
+  min-width: 0;
 }
 
 .heroCopy {
@@ -184,26 +176,14 @@
   }
 }
 
-/* Hero 数字仪表卡 —— 悬浮在脉搏线之上的玻璃面板 */
 .heroPanel {
-  --glass-blur: 14px;
-
-  position: relative;
-  z-index: 1;
   display: flex;
   flex-direction: column;
-  gap: $spacing-xs;
-  padding: clamp($spacing-lg, 2.5vw, 28px);
-  border-radius: 20px;
-  border: 1px solid var(--glass-border);
-  background: linear-gradient(
-    145deg,
-    color-mix(in srgb, var(--bg-primary) 90%, transparent),
-    color-mix(in srgb, var(--bg-secondary) 74%, transparent)
-  );
-  backdrop-filter: var(--glass-backdrop-filter);
-  -webkit-backdrop-filter: var(--glass-backdrop-filter);
-  box-shadow: var(--shadow-lg);
+  gap: 4px;
+  padding: clamp(10px, 1.5vw, 16px);
+  border-radius: 6px;
+  border: 1px solid var(--border-color);
+  background: var(--bg-primary);
 }
 
 .heroPanelTop {
@@ -325,7 +305,7 @@
   z-index: 1;
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: $spacing-md;
+  gap: 8px;
 
   @media (max-width: 900px) {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -340,8 +320,8 @@
   display: flex;
   flex-direction: column;
   gap: 6px;
-  padding: $spacing-lg;
-  border-radius: 14px;
+  padding: 12px;
+  border-radius: 7px;
   border: 1px solid var(--border-color);
   background: color-mix(in srgb, var(--bg-primary) 82%, transparent);
   transition: border-color $transition-fast;
@@ -819,8 +799,8 @@
   display: flex;
   align-items: center;
   gap: $spacing-md;
-  padding: $spacing-md $spacing-lg;
-  border-radius: 14px;
+  padding: 8px 12px;
+  border-radius: 7px;
   border: 1px solid var(--border-color);
   background: color-mix(in srgb, var(--bg-primary) 76%, transparent);
   text-decoration: none;

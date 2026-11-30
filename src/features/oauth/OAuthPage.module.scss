@@ -10,6 +10,24 @@
   min-width: 0;
 }
 
+.workspace {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+
+  @media (min-width: 1051px) {
+    grid-template-columns: minmax(220px, 0.9fr) minmax(0, 2fr);
+    align-items: start;
+  }
+}
+
+.connectionOptions,
+.methods {
+  display: grid;
+  min-width: 0;
+  gap: 12px;
+}
+
 .section {
   display: flex;
   flex-direction: column;
@@ -28,6 +46,6 @@
 /* 磁贴网格：一屏看全所有提供商（窄屏自动单列）；280 让常见宽度下 6 家排成 3+3 */
 .grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(280px, 100%), 1fr));
-  gap: 10px;
+  grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+  gap: 6px;
 }

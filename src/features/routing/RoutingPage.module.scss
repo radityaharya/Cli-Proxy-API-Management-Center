@@ -9,9 +9,9 @@
 $tier-pad: 16px;
 $index-size: 22px;
 $rail-x: $tier-pad + 1px + 11px; // tier border + padding + half the index
-$policy-width: 300px;
-$layout-gap: 24px;
-$layout-stack: 1100px; // below this the policy panel stacks under the board
+$policy-width: 280px;
+$layout-gap: 16px;
+$layout-stack: 980px; // below this the policy panel stacks under the board
 $label-x: $tier-pad + 1px + $index-size + 10px; // where tier names begin
 
 .page {
@@ -38,7 +38,7 @@ $label-x: $tier-pad + 1px + $index-size + 10px; // where tier names begin
 
 .title {
   margin: 0;
-  font-size: clamp(26px, 3.2vw, 30px);
+  font-size: 24px;
   line-height: 1.15;
   font-weight: 700;
   letter-spacing: -0.02em;
@@ -61,8 +61,12 @@ $label-x: $tier-pad + 1px + $index-size + 10px; // where tier names begin
 .board {
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 12px;
   min-width: 0;
+  padding: clamp(10px, 1.5vw, 16px);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  background: var(--bg-quinary);
 }
 
 .skeletons {

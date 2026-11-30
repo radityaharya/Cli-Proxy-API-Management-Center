@@ -41,6 +41,7 @@ import styles from './AuthFileCard.module.scss';
 export type AuthFileCardProps = {
   file: AuthFileItem;
   compact: boolean;
+  ledger?: boolean;
   selected: boolean;
   resolvedTheme: ResolvedTheme;
   disableControls: boolean;
@@ -67,6 +68,7 @@ export function AuthFileCard(props: AuthFileCardProps) {
   const {
     file,
     compact,
+    ledger,
     selected,
     resolvedTheme,
     disableControls,
@@ -124,6 +126,7 @@ export function AuthFileCard(props: AuthFileCardProps) {
   const cardClasses = [
     styles.card,
     compact ? styles.cardCompact : '',
+    ledger ? styles.ledger : '',
     selected ? styles.cardSelected : '',
     file.disabled === true ? styles.cardDisabled : '',
     mountEntranceDelayMs != null ? styles.cardEnter : '',

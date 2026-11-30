@@ -213,8 +213,8 @@
   }
 }
 
-/* ---------- Compact layout: glance card ----------
- * QuotaCard sets data-quota-glance in the Compact layout. A glance keeps the plan and one line
+/* ---------- Collapsed account summary ----------
+ * QuotaCard sets data-quota-glance in List and Compact layouts. A glance keeps the plan and one line
  * per limit (name, percent, bar); reset times, amounts, credit lists and the group InfoTips
  * stay in the full card, which the card's details toggle opens. */
 
@@ -242,6 +242,10 @@
   .antigravityQuotaGroupHeader [data-info-tip],
   .codexPlanLabel,
   .codexPlanItem:not([data-quota-plan]) {
+    display: none;
+  }
+
+  &[data-quota-list] [data-quota-spend] {
     display: none;
   }
 
@@ -576,8 +580,7 @@
         transparent 72%
       )
       padding-box,
-    radial-gradient(48% 100% at 50% 58%, var(--jade-glow) 0%, transparent 72%)
-      padding-box,
+    radial-gradient(48% 100% at 50% 58%, var(--jade-glow) 0%, transparent 72%) padding-box,
     radial-gradient(64% 46% at 50% 112%, var(--jade-caustic) 0%, transparent 80%) padding-box,
     radial-gradient(14% 34% at 72% 36%, var(--jade-cotton) 0%, transparent 100%) padding-box,
     radial-gradient(10% 26% at 13% 68%, var(--jade-cotton) 0%, transparent 100%) padding-box,

@@ -36,6 +36,36 @@
   padding: 13px 14px;
 }
 
+.ledger {
+  gap: 8px;
+  padding: 10px 12px;
+
+  @media (min-width: 1000px) {
+    display: grid;
+    align-items: center;
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+    column-gap: 20px;
+
+    > * {
+      grid-column: 1 / -1;
+    }
+
+    .health {
+      grid-column: 2;
+      grid-row: 1;
+    }
+
+    .head {
+      grid-column: 1;
+      grid-row: 1;
+    }
+  }
+
+  .providerBadge {
+    border-radius: 5px;
+  }
+}
+
 .cardSelected {
   border-color: color-mix(in srgb, var(--primary-color) 55%, transparent);
   box-shadow: 0 0 0 1px color-mix(in srgb, var(--primary-color) 40%, transparent);

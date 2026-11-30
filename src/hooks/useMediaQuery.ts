@@ -6,11 +6,12 @@ import { useState, useEffect } from 'react';
 
 export function useMediaQuery(query: string): boolean {
   const [matches, setMatches] = useState(() => {
-    return window.matchMedia(query).matches;
+    return globalThis.window?.matchMedia?.(query).matches ?? false;
   });
 
   useEffect(() => {
-    const media = window.matchMedia(query);
+    const media = globalThis.window?.matchMedia?.(query);
+    if (!media) return;
 
     const listener = (event: MediaQueryListEvent) => {
       setMatches(event.matches);

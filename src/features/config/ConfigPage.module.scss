@@ -24,10 +24,25 @@
   min-width: 0;
 }
 
+.visualLayout {
+  display: grid;
+  grid-template-columns: minmax(156px, 200px) minmax(0, 1fr);
+  gap: 16px;
+  align-items: start;
+
+  @include mobile {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+  }
+}
+
 .tabsRow {
   display: flex;
   min-width: 0;
-  border-bottom: 1px solid var(--border-color);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  padding: 4px;
+  background: var(--bg-quinary);
 }
 
 .panel {

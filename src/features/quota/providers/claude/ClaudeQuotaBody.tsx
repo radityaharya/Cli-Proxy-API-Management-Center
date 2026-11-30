@@ -84,7 +84,7 @@ export function ClaudeQuotaBody({
       {afterPlan}
       {/* Keep the extra-usage state with its label; only numeric usage goes on the right. */}
       {extraUsage && (
-        <div className={classes.quotaRow}>
+        <div className={classes.quotaRow} data-quota-spend="">
           <div className={classes.quotaRowHeader}>
             <div className={classes.claudeExtraUsageTitle}>
               <span className={classes.quotaModel}>{t('claude_quota.extra_usage_label')}</span>

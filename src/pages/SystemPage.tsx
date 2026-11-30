@@ -416,7 +416,7 @@ export function SystemPage() {
           </div>
         </Card>
 
-        <Card title={t('system_info.quick_links_title')}>
+        <Card className={styles.linksCard} title={t('system_info.quick_links_title')}>
           <div className={styles.quickLinks}>
             <a
               href="https://github.com/router-for-me/CLIProxyAPI"
@@ -472,6 +472,7 @@ export function SystemPage() {
         </Card>
 
         <Card
+          className={styles.modelsCard}
           title={
             <>
               {t('system_info.models_title')}
@@ -563,7 +564,7 @@ export function SystemPage() {
           )}
         </Card>
 
-        <Card title={t('system_info.clear_login_title')}>
+        <Card className={styles.sessionCard} title={t('system_info.clear_login_title')}>
           <p className={styles.sectionDescription}>{t('system_info.clear_login_desc')}</p>
           <div className={styles.clearLoginActions}>
             <Button variant="danger" onClick={handleClearLoginStorage}>

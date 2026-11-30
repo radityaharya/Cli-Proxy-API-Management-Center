@@ -482,7 +482,7 @@ export function ProvidersWorkbenchPage({ fixedBrand }: ProvidersWorkbenchPagePro
       {header}
       {errorBanner}
 
-      <div className={styles.workbench}>
+      <div className={styles.workbench} data-brand-rail={!fixedBrand || undefined}>
         {!fixedBrand ? (
           <BrandTabs
             groups={stripGroups}

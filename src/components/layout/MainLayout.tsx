@@ -994,6 +994,9 @@ export function MainLayout() {
     : t('sidebar.toggle_expand', { defaultValue: 'Open navigation' });
 
   const sidebarToggleLabel = sidebarCollapsed ? t('sidebar.expand') : t('sidebar.collapse');
+  const currentRouteOrder = getRouteOrder(location.pathname);
+  const currentNavItem =
+    currentRouteOrder === null ? undefined : navItems[Math.floor(currentRouteOrder)];
 
   return (
     <div
@@ -1038,6 +1041,17 @@ export function MainLayout() {
           >
             {sidebarOpen ? headerIcons.close : headerIcons.menu}
           </Button>
+        </div>
+
+        <div className="workspace-context">
+          <span className="workspace-route">{currentNavItem?.label ?? abbrBrandName}</span>
+          <span
+            className="workspace-connection"
+            data-connected={connectionStatus === 'connected'}
+            title={t(connectionStatus === 'connected' ? 'common.connected' : 'common.disconnected')}
+          >
+            {t(connectionStatus === 'connected' ? 'common.connected' : 'common.disconnected')}
+          </span>
         </div>
 
         <div className="header-actions floating-actions">
@@ -1186,7 +1200,7 @@ export function MainLayout() {
             </div>
           </div>
 
-          <div className="nav-section">
+          <nav className="nav-section" aria-label={fullBrandName}>
             {navGroups.map((group, idx) => (
               <div className="nav-group" key={group.id}>
                 {showSidebarLabels ? (
@@ -1197,7 +1211,7 @@ export function MainLayout() {
                 {group.items.map((item) => renderNavItem(item))}
               </div>
             ))}
-          </div>
+          </nav>
         </aside>
 
         {railTooltip && (

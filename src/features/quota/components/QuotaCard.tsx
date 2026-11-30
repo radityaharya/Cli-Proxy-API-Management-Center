@@ -42,8 +42,7 @@ export type QuotaCardProps = {
   /** Initial cascade delay; null disables entrance motion for later mounts. */
   entranceDelayMs?: number | null;
   /**
-   * Compact layout only: true shows the glance card (name, plan, one line per limit),
-   * false the full card. Undefined (other layouts) shows the full card with no toggle.
+   * True shows the summary. False expands it. Undefined always shows the full card.
    */
   glance?: boolean;
   onToggleGlance?: () => void;
@@ -145,6 +144,7 @@ export function QuotaCard(props: QuotaCardProps) {
       } ${row ? styles.row : ''}`}
       style={entranceStyle}
       data-quota-glance={glance ? '' : undefined}
+      data-quota-list={row ? '' : undefined}
       data-quota-status={status}
     >
       <header className={styles.head}>
@@ -164,7 +164,7 @@ export function QuotaCard(props: QuotaCardProps) {
         <span className={styles.fileName} title={displayName}>
           {accountName}
         </span>
-        {glance !== undefined && (
+        {glance !== undefined && (!row || status !== 'idle') && (
           <button
             type="button"
             className={styles.glanceToggle}

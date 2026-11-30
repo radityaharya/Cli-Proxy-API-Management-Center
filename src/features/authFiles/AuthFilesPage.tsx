@@ -582,6 +582,7 @@ export function AuthFilesPage() {
       key={getQuotaCacheKey(file)}
       file={file}
       compact={compactMode}
+      ledger={layout === 'even' && !activeQuotaFilter}
       selected={selectedFiles.has(file.name)}
       resolvedTheme={resolvedTheme}
       disableControls={disableControls}
@@ -635,50 +636,52 @@ export function AuthFilesPage() {
       <VaultPulse files={files} statusBarCache={statusBarCache} />
 
       <section className={styles.workbench} aria-label={t('auth_files.title_section')}>
-        <ProviderTabs
-          types={existingTypes}
-          counts={typeCounts}
-          active={normalizedFilter}
-          resolvedTheme={resolvedTheme}
-          onChange={(type) => {
-            setFilter(type);
-            setPage(1);
-          }}
-        />
+        <div className={styles.filters}>
+          <ProviderTabs
+            types={existingTypes}
+            counts={typeCounts}
+            active={normalizedFilter}
+            resolvedTheme={resolvedTheme}
+            onChange={(type) => {
+              setFilter(type);
+              setPage(1);
+            }}
+          />
 
-        <AuthFilesToolbar
-          search={search}
-          onSearchChange={(value) => {
-            setSearch(value);
-            setPage(1);
-          }}
-          statusFilterMode={statusFilterMode}
-          statusFilterOptions={statusFilterOptions}
-          onStatusFilterChange={handleStatusFilterModeChange}
-          sortMode={sortMode}
-          sortOptions={sortOptions}
-          onSortModeChange={handleSortModeChange}
-          pageSizeInput={pageSizeInput}
-          onPageSizeInputChange={handlePageSizeChange}
-          onPageSizeCommit={commitPageSizeInput}
-          layout={layout}
-          onLayoutChange={setLayout}
-          deleteLabel={deleteAllButtonLabel}
-          deleteDisabled={disableControls || loading || deletingAll || files.length === 0}
-          deleteLoading={deletingAll}
-          onDelete={() =>
-            handleDeleteAll({
-              filter,
-              problemOnly,
-              disabledOnly,
-              enabledOnly,
-              onResetFilterToAll: () => setFilter('all'),
-              onResetProblemOnly: () => setStatusFilterMode('all'),
-              onResetDisabledOnly: () => setStatusFilterMode('all'),
-              onResetEnabledOnly: () => setStatusFilterMode('all'),
-            })
-          }
-        />
+          <AuthFilesToolbar
+            search={search}
+            onSearchChange={(value) => {
+              setSearch(value);
+              setPage(1);
+            }}
+            statusFilterMode={statusFilterMode}
+            statusFilterOptions={statusFilterOptions}
+            onStatusFilterChange={handleStatusFilterModeChange}
+            sortMode={sortMode}
+            sortOptions={sortOptions}
+            onSortModeChange={handleSortModeChange}
+            pageSizeInput={pageSizeInput}
+            onPageSizeInputChange={handlePageSizeChange}
+            onPageSizeCommit={commitPageSizeInput}
+            layout={layout}
+            onLayoutChange={setLayout}
+            deleteLabel={deleteAllButtonLabel}
+            deleteDisabled={disableControls || loading || deletingAll || files.length === 0}
+            deleteLoading={deletingAll}
+            onDelete={() =>
+              handleDeleteAll({
+                filter,
+                problemOnly,
+                disabledOnly,
+                enabledOnly,
+                onResetFilterToAll: () => setFilter('all'),
+                onResetProblemOnly: () => setStatusFilterMode('all'),
+                onResetDisabledOnly: () => setStatusFilterMode('all'),
+                onResetEnabledOnly: () => setStatusFilterMode('all'),
+              })
+            }
+          />
+        </div>
 
         {error && (
           <div className={styles.errorBanner} role="alert">

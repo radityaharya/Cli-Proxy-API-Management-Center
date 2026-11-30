@@ -189,50 +189,56 @@ export function OAuthPage() {
         addedCount={flows.addedCount}
       />
 
-      {/* 可选登录代理：在点磁贴之前设好，不改变一键登录的快路径 */}
-      <LoginProxyField
-        value={flows.loginProxy}
-        rejectedValue={flows.loginProxyRejected}
-        onChange={flows.setLoginProxy}
-      />
-
-      {/* 赞助商独占首行：一张品牌卡收拢两站入口，其余提供商在下方紧凑网格 */}
-      {sponsorCards.length > 0 && (
-        <SponsorCard
-          title={KIMI_DISPLAY_NAME}
-          caption={t('auth_login.sponsor_kimi_caption')}
-          icon={iconOf(sponsorCards[0])}
-          signUpLabel={t('auth_login.sponsor_sign_up')}
-          sites={sponsorSites}
-          onOpen={(siteId) => {
-            const card = sponsorCards.find((sponsor) => sponsor.id === siteId);
-            if (card) openProvider(card);
-          }}
-        />
-      )}
-      <div className={styles.grid}>{regularCards.map(renderTile)}</div>
-
-      <section className={styles.section} aria-labelledby={otherMethodsId}>
-        <h2 className={styles.sectionLabel} id={otherMethodsId} data-reveal>
-          {t('auth_login.other_login_methods')}
-        </h2>
-        <div className={styles.grid}>
-          <ProviderTile
-            label={VERTEX_LABEL}
-            caption={t('vertex_import.file_label')}
-            icon={iconVertex}
-            index={regularCards.length + tileIndexOffset}
-            onOpen={openVertex}
+      <div className={styles.workspace}>
+        <aside className={styles.connectionOptions}>
+          {/* 可选登录代理：在点磁贴之前设好，不改变一键登录的快路径 */}
+          <LoginProxyField
+            value={flows.loginProxy}
+            rejectedValue={flows.loginProxyRejected}
+            onChange={flows.setLoginProxy}
           />
-          <ProviderTile
-            label={t('siwc.bind')}
-            caption={t('siwc.tile_caption')}
-            icon={iconCodex}
-            index={regularCards.length + tileIndexOffset + 1}
-            onOpen={openSiwc}
-          />
+
+          {/* 赞助商独占首行：一张品牌卡收拢两站入口，其余提供商在下方紧凑网格 */}
+          {sponsorCards.length > 0 && (
+            <SponsorCard
+              title={KIMI_DISPLAY_NAME}
+              caption={t('auth_login.sponsor_kimi_caption')}
+              icon={iconOf(sponsorCards[0])}
+              signUpLabel={t('auth_login.sponsor_sign_up')}
+              sites={sponsorSites}
+              onOpen={(siteId) => {
+                const card = sponsorCards.find((sponsor) => sponsor.id === siteId);
+                if (card) openProvider(card);
+              }}
+            />
+          )}
+        </aside>
+        <div className={styles.methods}>
+          <div className={styles.grid}>{regularCards.map(renderTile)}</div>
+
+          <section className={styles.section} aria-labelledby={otherMethodsId}>
+            <h2 className={styles.sectionLabel} id={otherMethodsId} data-reveal>
+              {t('auth_login.other_login_methods')}
+            </h2>
+            <div className={styles.grid}>
+              <ProviderTile
+                label={VERTEX_LABEL}
+                caption={t('vertex_import.file_label')}
+                icon={iconVertex}
+                index={regularCards.length + tileIndexOffset}
+                onOpen={openVertex}
+              />
+              <ProviderTile
+                label={t('siwc.bind')}
+                caption={t('siwc.tile_caption')}
+                icon={iconCodex}
+                index={regularCards.length + tileIndexOffset + 1}
+                onOpen={openSiwc}
+              />
+            </div>
+          </section>
         </div>
-      </section>
+      </div>
 
       {dialogCard && (
         <OAuthFlowDialog

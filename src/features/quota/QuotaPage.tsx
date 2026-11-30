@@ -376,7 +376,7 @@ export function QuotaPage() {
             : undefined
         }
         row={layout === 'even'}
-        glance={layout === 'compact' ? !expandedCards.has(key) : undefined}
+        glance={layout !== 'stacked' ? !expandedCards.has(key) : undefined}
         onToggleGlance={() => toggleExpandedCard(key)}
         onRefresh={() => void refreshQuota(entry.file, QUOTA_ADAPTERS[entry.type])}
         onReset={() => resetQuota(entry.file, QUOTA_ADAPTERS[entry.type])}

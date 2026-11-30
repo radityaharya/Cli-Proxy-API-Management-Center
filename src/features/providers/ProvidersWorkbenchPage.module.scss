@@ -17,12 +17,21 @@
   min-width: 0;
 }
 
+@media (min-width: 1051px) {
+  .workbench[data-brand-rail] {
+    display: grid;
+    grid-template-columns: 190px minmax(0, 1fr);
+    align-items: start;
+    gap: 16px;
+  }
+}
+
 .quickStartStack {
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 10px;
   min-width: 0;
-  max-width: 880px;
+  max-width: 960px;
 }
 
 /* 首次引导：目录即页面 */

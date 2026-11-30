@@ -1,7 +1,9 @@
 @use './variables.scss' as *;
 
 :root {
-  --header-height: 46px;
+  --header-height: 48px;
+  --workspace-gap: clamp(16px, 2.2vw, 32px);
+  --workspace-width: 1320px;
   --shell-gutter: 16px;
   --sidebar-panel-width: 216px;
   --sidebar-collapsed-width: 60px;
@@ -96,6 +98,50 @@
     &:focus-visible {
       outline: 2px solid var(--primary-color);
       outline-offset: 1px;
+    }
+  }
+
+  .workspace-context {
+    position: absolute;
+    inset-block: 0;
+    left: calc(
+      var(--sidebar-active-width) + var(--shell-gutter) + var(--floating-control-size) + 8px
+    );
+    right: calc(var(--shell-gutter) + var(--floating-control-size) * 4 + 24px);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+    transition: left $transition-normal;
+  }
+
+  .workspace-route {
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    font-weight: 600;
+    font-size: 13px;
+    color: var(--text-primary);
+  }
+
+  .workspace-connection {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    flex-shrink: 0;
+    color: var(--text-secondary);
+    font-size: 11px;
+
+    &::before {
+      content: '';
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--text-tertiary);
+    }
+
+    &[data-connected='true']::before {
+      background: var(--viz-success);
     }
   }
 
@@ -745,16 +791,22 @@
 .main-content {
   flex: 1 0 auto;
   min-height: 100%;
-  padding: calc(var(--header-height) + 20px) clamp(16px, 2vw, 32px) 32px;
+  padding: calc(var(--header-height) + var(--workspace-gap)) var(--workspace-gap) 32px;
   display: flex;
   flex-direction: column;
   gap: $spacing-lg;
   overflow-x: hidden;
 
+  > .page-transition {
+    width: 100%;
+    max-width: var(--workspace-width);
+    margin-inline: auto;
+  }
+
   &.main-content-logs {
     flex: 1 1 auto;
     min-height: 0;
-    padding: calc(var(--header-height) + 20px) clamp(20px, 3vw, 48px) 24px;
+    padding: calc(var(--header-height) + 12px) var(--workspace-gap) 16px;
     overflow: hidden;
   }
 
@@ -769,6 +821,7 @@
     .page-transition,
     .page-transition__layer {
       height: 100%;
+      max-width: none;
       gap: 0;
       background: var(--bg-secondary);
     }
@@ -791,6 +844,14 @@
   }
 
   .main-header {
+    .workspace-context {
+      left: calc(var(--shell-gutter) + var(--floating-control-size) + 6px);
+    }
+
+    .workspace-connection {
+      display: none;
+    }
+
     .sidebar-toggle {
       display: none;
     }

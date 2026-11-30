@@ -8,6 +8,7 @@ import { createElement, type ComponentType } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { DEFAULT_VISUAL_VALUES } from '@/types/visualConfig';
 import { resolveRowSpans } from '@/features/config/components/fields/rowSpans';
+import { ConfigTabs } from '@/features/config/components/ConfigTabs';
 
 // bun 把 CSS Module 解析成路径字符串，类名全是 undefined；改成按原名回显，才能在标记里看到 rowWide。
 mock.module(
@@ -31,6 +32,27 @@ const sections = {
 } as Record<string, ComponentType<Record<string, unknown>>>;
 
 const translations = i18n.cloneInstance({ lng: 'en' });
+
+test('config section navigation preserves selection and announces its orientation', () => {
+  for (const vertical of [false, true]) {
+    const markup = renderToStaticMarkup(
+      createElement(
+        I18nextProvider,
+        { i18n: translations },
+        createElement(ConfigTabs, {
+          active: 'common',
+          vertical,
+          errorCounts: {},
+          dirtyTabs: new Set(),
+          onChange: () => {},
+        })
+      )
+    );
+    expect(markup).toContain(`aria-orientation="${vertical ? 'vertical' : 'horizontal'}"`);
+    expect(markup.match(/aria-selected="true"/g)).toHaveLength(1);
+  }
+});
+
 const render = (Section: ComponentType<Record<string, unknown>>, tlsEnable: boolean) =>
   renderToStaticMarkup(
     createElement(

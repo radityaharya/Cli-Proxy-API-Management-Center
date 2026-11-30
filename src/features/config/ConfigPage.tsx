@@ -329,10 +329,11 @@ export function ConfigPage() {
       </div>
 
       {mode === 'visual' ? (
-        <>
+        <div className={styles.visualLayout}>
           <div className={styles.tabsRow} data-reveal>
             <ConfigTabs
               active={activeSection}
+              vertical={!isMobile}
               errorCounts={errorCounts}
               dirtyTabs={dirtyTabs}
               disabled={doc.saving || doc.loading}
@@ -347,7 +348,7 @@ export function ConfigPage() {
           >
             {renderActiveSection()}
           </div>
-        </>
+        </div>
       ) : (
         <SourcePanel
           search={sourceSearch}
