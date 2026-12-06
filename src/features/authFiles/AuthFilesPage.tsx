@@ -58,7 +58,9 @@ import {
   type AuthFilesStatusFilterMode,
   type AuthFilesSortMode,
 } from '@/features/authFiles/uiState';
-import { QUOTA_ADAPTERS } from '@/features/quota/providers';
+import { QUOTA_ADAPTERS, getQuotaMap } from '@/features/quota/providers';
+import { classifyQuotaFiles } from '@/features/quota/logic';
+import { useQuotaBatchLoader } from '@/features/quota/hooks/useQuotaBatchLoader';
 import type { QuotaStore } from '@/features/quota/providers/types';
 import { useAuthStore, useNotificationStore, useQuotaStore, useThemeStore } from '@/stores';
 import styles from './AuthFilesPage.module.scss';
@@ -459,6 +461,18 @@ export function AuthFilesPage() {
   const currentPage = Math.min(page, totalPages);
   const start = (currentPage - 1) * pageSize;
   const pageItems = useMemo(() => sorted.slice(start, start + pageSize), [pageSize, sorted, start]);
+  // The ledger rows show live quota, so fetch what's missing for the visible page.
+  const { batchLoading: ledgerQuotaBusy, loadQuota: loadLedgerQuota } = useQuotaBatchLoader();
+  useEffect(() => {
+    if (layout !== 'even' || ledgerQuotaBusy) return;
+    const missing = classifyQuotaFiles(pageItems).filter(
+      ({ type, file }) =>
+        (type === 'claude' || type === 'codex') &&
+        !file.disabled &&
+        !getQuotaMap(QUOTA_ADAPTERS[type])[getQuotaCacheKey(file)]
+    );
+    if (missing.length) void loadLedgerQuota(missing);
+  }, [layout, ledgerQuotaBusy, loadLedgerQuota, pageItems]);
   const selectablePageItems = useMemo(
     () => pageItems.filter((file) => !isRuntimeOnlyAuthFile(file)),
     [pageItems]

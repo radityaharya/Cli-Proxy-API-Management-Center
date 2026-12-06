@@ -37,6 +37,7 @@ import { AuthFileQuotaSection } from '@/features/authFiles/components/AuthFileQu
 import { AuthFileCooldownSection } from './AuthFileCooldownSection';
 import { getSiwcBindingStatus, supportsSiwcBinding } from '@/features/oauth/siwcBinding';
 import { SiwcStatusBadge } from '@/features/oauth/components/SiwcStatusBadge';
+import { LedgerQuota } from './LedgerQuota';
 import styles from './AuthFileCard.module.scss';
 
 export type AuthFileCardProps = {
@@ -163,44 +164,75 @@ export function AuthFileCard(props: AuthFileCardProps) {
             title={t('auth_files.card_select', { name: file.name })}
           />
         )}
-        <h3 className={styles.identity}>
-          <span
-            className={styles.providerBadge}
-            style={
-              ledger
-                ? undefined
-                : {
-                    backgroundColor: typeColor.bg,
-                    color: typeColor.text,
-                    ...(typeColor.border ? { border: typeColor.border } : {}),
-                  }
-            }
-          >
-            {typeLabel}
-          </span>
-          <span
-            className={`${styles.account} ${identity.kind === 'fileName' ? styles.accountMono : ''}`}
-            title={identity.primary}
-          >
-            {identity.primary}
-          </span>
-        </h3>
+        {ledger ? (
+          <div className={styles.ledgerIdentity}>
+            <h3 className={styles.ledgerName} title={identity.primary}>
+              {identity.primary}
+            </h3>
+            <span className={styles.ledgerSub}>
+              {typeLabel}
+              {priorityValue !== undefined && ` · ${t('auth_files.priority_display')} ${priorityValue}`}
+            </span>
+          </div>
+        ) : (
+          <h3 className={styles.identity}>
+            <span
+              className={styles.providerBadge}
+              style={
+                ledger
+                  ? undefined
+                  : {
+                      backgroundColor: typeColor.bg,
+                      color: typeColor.text,
+                      ...(typeColor.border ? { border: typeColor.border } : {}),
+                    }
+              }
+            >
+              {typeLabel}
+            </span>
+            <span
+              className={`${styles.account} ${identity.kind === 'fileName' ? styles.accountMono : ''}`}
+              title={identity.primary}
+            >
+              {identity.primary}
+            </span>
+          </h3>
+        )}
         {isRuntimeOnly && !ledger && (
           <span className={styles.runtimeLabel}>{t('auth_files.type_virtual')}</span>
         )}
         {ledger && (
           <>
+            <LedgerQuota file={file} stale={Boolean(file.disabled)} />
             <div className={styles.ledgerStatus}>
-              <span data-status={status}>{t(`auth_files.health_status_${status}`)}</span>
+              <span className={styles.statusPill} data-status={status}>
+                {t(`auth_files.health_status_${status}`)}
+              </span>
               <span
                 className={styles.ledgerRequests}
                 title={`${t('stats.success')} ${successCount} · ${t('stats.failure')} ${failureCount}`}
               >
-                {t('auth_files.card_requests')}:{' '}
-                {(successCount + failureCount).toLocaleString(i18n.language)}
+                {(successCount + failureCount).toLocaleString(i18n.language)}{' '}
+                {t('auth_files.card_requests').toLowerCase()}
+                {successCount + failureCount > 0 &&
+                  ` · ${Math.round((successCount / (successCount + failureCount)) * 100)}%`}
               </span>
               {isRuntimeOnly && <span>{t('auth_files.type_virtual')}</span>}
             </div>
+            {!isRuntimeOnly && (
+              <div className={styles.ledgerSwitch}>
+                <ToggleSwitch
+                  ariaLabel={t('auth_files.card_toggle', { name: file.name })}
+                  checked={!file.disabled}
+                  disabled={
+                    disableControls ||
+                    statusUpdating[getAuthFileRefreshKey(file)] === true ||
+                    isManualRefreshing
+                  }
+                  onChange={(value) => onToggleStatus(file, value)}
+                />
+              </div>
+            )}
             <button
               type="button"
               className={styles.ledgerDisclosure}
