@@ -112,7 +112,8 @@
     "plugins": "Eklentiler",
     "config_management": "Yapılandırma Paneli",
     "logs": "Günlük Görüntüleyici",
-    "system_info": "Yönetim Merkezi Bilgisi"
+    "system_info": "Yönetim Merkezi Bilgisi",
+    "models": "Models"
   },
   "nav_groups": {
     "operate": "İşlet",
@@ -132,7 +133,8 @@
     "plugins": "Kurulum, güncelleme ve yapılandırma",
     "logs": "İstek İzleme",
     "config_management": "Ağ Geçidi Yapılandırması",
-    "system_info": "Çalışma Zamanı ve Tanılama"
+    "system_info": "Çalışma Zamanı ve Tanılama",
+    "models": "Choose which models are served"
   },
   "dashboard": {
     "quota_title": "Kalan kota",
@@ -2568,5 +2570,30 @@
     "remove_pattern": "{{row}}. regex satırını sil",
     "move_up": "{{row}}. regex satırını yukarı taşı",
     "move_down": "{{row}}. regex satırını aşağı taşı"
+  },
+  "models_page": {
+    "title": "Models",
+    "subtitle": "Newest version of each model is shown. Turn a model off to stop serving it.",
+    "search": "Search models",
+    "all_versions": "Show all versions",
+    "providers": "Providers",
+    "all_providers": "All",
+    "show_older": "Show {{count}} older",
+    "hide_older": "Hide {{count}} older",
+    "disable_older": "Turn off {{count}} older",
+    "enabled_count": "{{enabled}} of {{total}} on",
+    "by_rule": "off by rule",
+    "no_catalog": "No model list for this provider.",
+    "no_match": "No models match.",
+    "load_failed": "Couldn't load models.",
+    "retry": "Retry",
+    "unsupported": "This backend doesn't support model rules.",
+    "empty": "No providers with credentials yet.",
+    "unsaved": "Unsaved changes",
+    "unsaved_count": "{{count}} provider(s) changed",
+    "discard": "Discard",
+    "save": "Save",
+    "save_success": "Models saved.",
+    "save_failed": "Some providers failed to save."
   }
 }

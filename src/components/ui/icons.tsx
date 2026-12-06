@@ -559,6 +559,15 @@ export function IconSidebarRouting({ size = 20, ...props }: IconProps) {
   );
 }
 
+export function IconSidebarModels({ size = 20, ...props }: IconProps) {
+  return (
+    <svg {...baseSvgProps} width={size} height={size} {...props}>
+      <path d="M12 3 3 8l9 5 9-5-9-5Z" />
+      <path d="m3 13 9 5 9-5" />
+    </svg>
+  );
+}
+
 /** Lucide "grip-vertical". */
 export function IconGripVertical({ size = 20, ...props }: IconProps) {
   return (

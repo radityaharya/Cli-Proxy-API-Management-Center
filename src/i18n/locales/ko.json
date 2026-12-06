@@ -112,7 +112,8 @@
     "plugins": "플러그인",
     "config_management": "설정 패널",
     "logs": "로그 뷰어",
-    "system_info": "관리 센터 정보"
+    "system_info": "관리 센터 정보",
+    "models": "Models"
   },
   "nav_groups": {
     "operate": "운영",
@@ -132,7 +133,8 @@
     "plugins": "설치, 업데이트 및 설정",
     "logs": "요청 추적",
     "config_management": "게이트웨이 설정",
-    "system_info": "런타임 및 진단"
+    "system_info": "런타임 및 진단",
+    "models": "Choose which models are served"
   },
   "dashboard": {
     "quota_title": "남은 할당량",
@@ -2568,5 +2570,30 @@
     "remove_pattern": "{{row}}행 정규식 규칙 삭제",
     "move_up": "{{row}}행 정규식 규칙 위로 이동",
     "move_down": "{{row}}행 정규식 규칙 아래로 이동"
+  },
+  "models_page": {
+    "title": "Models",
+    "subtitle": "Newest version of each model is shown. Turn a model off to stop serving it.",
+    "search": "Search models",
+    "all_versions": "Show all versions",
+    "providers": "Providers",
+    "all_providers": "All",
+    "show_older": "Show {{count}} older",
+    "hide_older": "Hide {{count}} older",
+    "disable_older": "Turn off {{count}} older",
+    "enabled_count": "{{enabled}} of {{total}} on",
+    "by_rule": "off by rule",
+    "no_catalog": "No model list for this provider.",
+    "no_match": "No models match.",
+    "load_failed": "Couldn't load models.",
+    "retry": "Retry",
+    "unsupported": "This backend doesn't support model rules.",
+    "empty": "No providers with credentials yet.",
+    "unsaved": "Unsaved changes",
+    "unsaved_count": "{{count}} provider(s) changed",
+    "discard": "Discard",
+    "save": "Save",
+    "save_success": "Models saved.",
+    "save_failed": "Some providers failed to save."
   }
 }

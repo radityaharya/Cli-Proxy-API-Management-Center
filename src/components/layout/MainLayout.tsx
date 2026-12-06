@@ -32,6 +32,7 @@ import {
   IconSidebarProviders,
   IconSidebarQuota,
   IconSidebarRouting,
+  IconSidebarModels,
   IconSidebarSystem,
   IconChevronDown,
 } from '@/components/ui/icons';
@@ -64,6 +65,7 @@ const sidebarIcons: Record<string, ReactNode> = {
   oauth: <IconSidebarOauth size={18} />,
   quota: <IconSidebarQuota size={18} />,
   routing: <IconSidebarRouting size={18} />,
+  models: <IconSidebarModels size={18} />,
   plugins: <IconSidebarPlugins size={18} />,
   config: <IconSidebarConfig size={18} />,
   logs: <IconSidebarLogs size={18} />,
@@ -648,6 +650,12 @@ export function MainLayout() {
           labelKey: 'nav.routing',
           metaKey: 'nav_meta.routing',
           icon: sidebarIcons.routing,
+        },
+        {
+          path: '/models',
+          labelKey: 'nav.models',
+          metaKey: 'nav_meta.models',
+          icon: sidebarIcons.models,
         },
       ],
     },
