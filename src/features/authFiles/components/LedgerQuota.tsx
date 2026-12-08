@@ -8,6 +8,7 @@ import { buildResetDisplay } from '@/utils/quota';
 import { getQuotaCacheKey } from '@/utils/quota/identity';
 import { resolveQuotaProviderType } from '@/features/quota/logic';
 import { getQuotaPacing } from '@/features/quota/pacing';
+import { resolveAccountReserve } from '@/services/api/quotaReserve';
 import { QuotaMeter } from '@/features/quota/components/QuotaMeter';
 import quotaStyles from '@/features/quota/components/QuotaBody.module.scss';
 import styles from './LedgerQuota.module.scss';
@@ -46,6 +47,8 @@ export function LedgerQuota({ file, stale: inactive }: { file: AuthFileItem; sta
     );
   }
 
+  const reserve = resolveAccountReserve(file);
+
   return (
     <div className={`${styles.root} ${inactive ? styles.inactive : ''}`}>
       {windows.slice(0, 2).map((window, index) => {
@@ -61,6 +64,11 @@ export function LedgerQuota({ file, stale: inactive }: { file: AuthFileItem; sta
           now,
           i18n.resolvedLanguage
         );
+        const floor = reserve.bypassed
+          ? null
+          : window.id === 'five-hour' || (window.periodHours != null && window.periodHours < 24)
+            ? reserve.sessionFloor
+            : reserve.weeklyFloor;
         return (
           <div className={styles.window} key={window.id}>
             <div className={styles.windowHead}>
@@ -74,6 +82,7 @@ export function LedgerQuota({ file, stale: inactive }: { file: AuthFileItem; sta
               label={label}
               pacing={pacing}
               resetDisplay={reset}
+              reserveFloor={floor}
             />
           </div>
         );

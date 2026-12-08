@@ -13,6 +13,8 @@ import { QUOTA_ADAPTERS, getQuotaMap } from '@/features/quota/providers';
 import { getQuotaPacing } from '@/features/quota/pacing';
 import { useQuotaBatchLoader } from '@/features/quota/hooks/useQuotaBatchLoader';
 import { QuotaMeter } from '@/features/quota/components/QuotaMeter';
+import { AccountReserveBadge } from '@/features/quota/components/QuotaReserveControls';
+import { resolveAccountReserve } from '@/services/api/quotaReserve';
 import quotaStyles from '@/features/quota/components/QuotaBody.module.scss';
 import styles from '../dashboard.module.scss';
 
@@ -79,11 +81,13 @@ export function DashboardQuota({ files }: { files: AuthFileItem[] | null }) {
             const windows =
               quota?.windows?.filter((window) => primaryWindowIds.has(window.id)) ?? [];
             const stale = quota && 'stale' in quota && quota.stale;
+            const reserve = resolveAccountReserve(file);
             return (
               <li className={styles.quotaAccount} key={`${type}:${key}`}>
                 <div className={styles.quotaIdentity}>
                   <strong title={file.name}>{file.email?.trim() || file.name}</strong>
                   <span>{t(`providersPage.providerNames.${type}`)}</span>
+                  <AccountReserveBadge file={file} />
                 </div>
                 {windows.length > 0 ? (
                   <div className={styles.quotaWindows}>
@@ -93,6 +97,12 @@ export function DashboardQuota({ files }: { files: AuthFileItem[] | null }) {
                           ? null
                           : Math.max(0, Math.min(100, 100 - window.usedPercent));
                       const label = window.labelKey ? t(window.labelKey) : window.label;
+                      const floor = reserve.bypassed
+                        ? null
+                        : window.id === 'five-hour' ||
+                            (window.periodHours != null && window.periodHours < 24)
+                          ? reserve.sessionFloor
+                          : reserve.weeklyFloor;
                       return (
                         <div className={styles.quotaWindow} key={window.id}>
                           <div className={styles.quotaWindowHeader}>
@@ -106,6 +116,7 @@ export function DashboardQuota({ files }: { files: AuthFileItem[] | null }) {
                             percent={remaining}
                             index={index}
                             label={label}
+                            reserveFloor={floor}
                             pacing={
                               stale
                                 ? null

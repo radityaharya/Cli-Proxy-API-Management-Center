@@ -101,6 +101,12 @@ export function bindQuotaClasses(module: Record<string, string>, source: string)
   return bound;
 }
 
+export interface QuotaReserveFloors {
+  sessionFloor: number;
+  weeklyFloor: number;
+  bypassed: boolean;
+}
+
 export interface QuotaBodyProps<TState> {
   quota: TState;
   classes: QuotaClassMap;
@@ -108,4 +114,6 @@ export interface QuotaBodyProps<TState> {
   planItems?: ReactNode;
   /** Host-owned content placed right after the plan row, before usage rows. */
   afterPlan?: ReactNode;
+  /** Active reserve floors for visual stop markers on each window bar. */
+  reserveFloors?: QuotaReserveFloors | null;
 }

@@ -1,15 +1,15 @@
 @use './variables.scss' as *;
 
 :root {
-  --header-height: 48px;
-  --workspace-gap: clamp(16px, 2.2vw, 32px);
-  --workspace-width: 1320px;
+  --header-height: 44px;
+  --workspace-gap: clamp(16px, 2vw, 28px);
+  --workspace-width: 1360px;
   --shell-gutter: 16px;
-  --sidebar-panel-width: 216px;
-  --sidebar-collapsed-width: 60px;
+  --sidebar-panel-width: 212px;
+  --sidebar-collapsed-width: 58px;
   --sidebar-active-width: var(--sidebar-panel-width);
   --sidebar-gap: 0px;
-  --floating-control-size: 34px;
+  --floating-control-size: 30px;
 }
 
 .app-shell {

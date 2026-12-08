@@ -31,6 +31,7 @@ export function CodexQuotaBody({
   classes,
   planItems,
   afterPlan,
+  reserveFloors,
 }: QuotaBodyProps<CodexQuotaState>) {
   const { t, i18n } = useTranslation();
   const now = useNow();
@@ -210,6 +211,13 @@ export function CodexQuotaBody({
                 index={index}
                 label={windowLabel}
                 resetDisplay={resetDisplay}
+                reserveFloor={
+                  reserveFloors && !reserveFloors.bypassed
+                    ? window.id === 'five-hour' || (window.periodHours ?? 0) < 24
+                      ? reserveFloors.sessionFloor
+                      : reserveFloors.weeklyFloor
+                    : null
+                }
                 pacing={getQuotaPacing(remaining, window.resetAtMs, window.periodHours, now)}
               />
             </div>

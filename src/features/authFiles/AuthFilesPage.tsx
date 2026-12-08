@@ -39,6 +39,11 @@ import {
   matchesAuthFileSearch,
   sortAuthFiles,
 } from '@/features/authFiles/logic';
+import {
+  DEFAULT_QUOTA_RESERVE_CONFIG,
+  quotaReserveApi,
+  type QuotaReserveConfig,
+} from '@/services/api/quotaReserve';
 import { useAuthFilesData } from '@/features/authFiles/hooks/useAuthFilesData';
 import { useModelCatalogSync } from '@/features/authFiles/hooks/useModelCatalogSync';
 import { useAuthFilesModels } from '@/features/authFiles/hooks/useAuthFilesModels';
@@ -108,6 +113,28 @@ export function AuthFilesPage() {
   const [pageSizeInput, setPageSizeInput] = useState('9');
   const [sortMode, setSortMode] = useState<AuthFilesSortMode>('default');
   const [uiStateHydrated, setUiStateHydrated] = useState(false);
+  const [reserveConfig, setReserveConfig] = useState<QuotaReserveConfig>(
+    DEFAULT_QUOTA_RESERVE_CONFIG
+  );
+
+  useEffect(() => {
+    if (connectionStatus !== 'connected') {
+      setReserveConfig(DEFAULT_QUOTA_RESERVE_CONFIG);
+      return;
+    }
+    let cancelled = false;
+    void quotaReserveApi
+      .get()
+      .then((next) => {
+        if (!cancelled) setReserveConfig(next);
+      })
+      .catch(() => {
+        if (!cancelled) setReserveConfig(DEFAULT_QUOTA_RESERVE_CONFIG);
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [connectionStatus]);
 
   const {
     modelsModalOpen,
@@ -610,6 +637,8 @@ export function AuthFilesPage() {
       onDelete={handleDelete}
       onToggleStatus={handleStatusToggle}
       onToggleSelect={toggleSelect}
+      globalReserveConfig={reserveConfig}
+      onReserveUpdated={() => loadFiles()}
     />
   );
 

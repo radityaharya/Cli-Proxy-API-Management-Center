@@ -1,9 +1,5 @@
 import type { BuiltInOAuthProvider } from '@/services/api';
 import { getPluginTitle, resolvePluginAssetURL } from '@/features/plugins/pluginResources';
-import {
-  KIMI_CHINESE_AFFILIATE_URL,
-  KIMI_INTERNATIONAL_AFFILIATE_URL,
-} from '@/features/providers/kimi';
 import type { PluginListEntry } from '@/types';
 import iconMeta from '@/assets/icons/meta.svg';
 import iconCopilot from '@/assets/icons/copilot.svg';
@@ -64,44 +60,11 @@ export type OAuthProviderCard = BuiltInOAuthProviderCard | PluginOAuthProviderCa
 export const OAUTH_PROVIDERS: BuiltInOAuthProviderCard[] = [
   {
     kind: 'builtin',
-    id: 'kimi',
-    label: { key: 'auth_login.kimi_oauth_name' },
-    titleKey: 'auth_login.kimi_oauth_title',
-    icon: { light: iconKimiTileBlack, dark: iconKimiTileWhite },
-    flow: 'device',
-    domain: 'kimi.com',
-    signInNoteKey: 'auth_login.kimi_oauth_hint',
-    sponsor: { signUpUrl: KIMI_CHINESE_AFFILIATE_URL, siteKey: 'auth_login.sponsor_site_china' },
-  },
-  {
-    kind: 'builtin',
-    id: 'kimi-ai',
-    label: { key: 'auth_login.kimi_ai_oauth_name' },
-    titleKey: 'auth_login.kimi_ai_oauth_title',
-    icon: { light: iconKimiTileBlack, dark: iconKimiTileWhite },
-    flow: 'device',
-    domain: 'kimi.ai',
-    signInNoteKey: 'auth_login.kimi_ai_oauth_hint',
-    sponsor: {
-      signUpUrl: KIMI_INTERNATIONAL_AFFILIATE_URL,
-      siteKey: 'auth_login.sponsor_site_international',
-    },
-  },
-  {
-    kind: 'builtin',
-    id: 'copilot',
-    label: 'GitHub Copilot',
-    titleKey: 'auth_login.copilot_oauth_title',
-    icon: iconCopilot,
-    flow: 'device',
-  },
-  {
-    kind: 'builtin',
-    id: 'meta',
-    label: 'Muse (Meta)',
-    titleKey: 'auth_login.meta_oauth_title',
-    icon: iconMeta,
-    flow: 'device',
+    id: 'anthropic',
+    label: 'Claude',
+    titleKey: 'auth_login.anthropic_oauth_title',
+    icon: iconClaude,
+    flow: 'browser',
   },
   {
     kind: 'builtin',
@@ -113,20 +76,20 @@ export const OAUTH_PROVIDERS: BuiltInOAuthProviderCard[] = [
   },
   {
     kind: 'builtin',
-    id: 'anthropic',
-    label: 'Claude',
-    titleKey: 'auth_login.anthropic_oauth_title',
-    icon: iconClaude,
-    flow: 'browser',
-  },
-  {
-    kind: 'builtin',
     id: 'antigravity',
     label: 'Antigravity',
     titleKey: 'auth_login.antigravity_oauth_title',
     icon: iconAntigravity,
     flow: 'browser',
     signInNoteKey: 'auth_login.antigravity_oauth_hint',
+  },
+  {
+    kind: 'builtin',
+    id: 'copilot',
+    label: 'GitHub Copilot',
+    titleKey: 'auth_login.copilot_oauth_title',
+    icon: iconCopilot,
+    flow: 'device',
   },
   {
     kind: 'builtin',
@@ -144,6 +107,34 @@ export const OAUTH_PROVIDERS: BuiltInOAuthProviderCard[] = [
     icon: { light: iconDevin, dark: iconDevinDark },
     flow: 'browser',
     signInNoteKey: 'auth_login.devin_oauth_hint',
+  },
+  {
+    kind: 'builtin',
+    id: 'meta',
+    label: 'Muse (Meta)',
+    titleKey: 'auth_login.meta_oauth_title',
+    icon: iconMeta,
+    flow: 'device',
+  },
+  {
+    kind: 'builtin',
+    id: 'kimi',
+    label: { key: 'auth_login.kimi_oauth_name' },
+    titleKey: 'auth_login.kimi_oauth_title',
+    icon: { light: iconKimiTileBlack, dark: iconKimiTileWhite },
+    flow: 'device',
+    domain: 'kimi.com',
+    signInNoteKey: 'auth_login.kimi_oauth_hint',
+  },
+  {
+    kind: 'builtin',
+    id: 'kimi-ai',
+    label: { key: 'auth_login.kimi_ai_oauth_name' },
+    titleKey: 'auth_login.kimi_ai_oauth_title',
+    icon: { light: iconKimiTileBlack, dark: iconKimiTileWhite },
+    flow: 'device',
+    domain: 'kimi.ai',
+    signInNoteKey: 'auth_login.kimi_ai_oauth_hint',
   },
 ];
 

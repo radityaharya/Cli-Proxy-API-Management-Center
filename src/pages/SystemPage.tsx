@@ -7,7 +7,6 @@ import { ToggleSwitch } from '@/components/ui/ToggleSwitch';
 import { InfoTip, Tooltip } from '@/components/ui/Tooltip';
 import {
   IconGithub,
-  IconBookOpen,
   IconExternalLink,
   IconCode,
   IconDownload,
@@ -419,7 +418,7 @@ export function SystemPage() {
         <Card className={styles.linksCard} title={t('system_info.quick_links_title')}>
           <div className={styles.quickLinks}>
             <a
-              href="https://github.com/router-for-me/CLIProxyAPI"
+              href="https://github.com/radityaharya/CLIProxyAPI"
               target="_blank"
               rel="noopener noreferrer"
               className={styles.linkCard}
@@ -436,7 +435,7 @@ export function SystemPage() {
             </a>
 
             <a
-              href="https://github.com/router-for-me/Cli-Proxy-API-Management-Center"
+              href="https://github.com/radityaharya/Cli-Proxy-API-Management-Center"
               target="_blank"
               rel="noopener noreferrer"
               className={styles.linkCard}
@@ -447,23 +446,6 @@ export function SystemPage() {
               <div className={styles.linkContent}>
                 <div className={styles.linkTitle}>
                   {t('system_info.link_webui_repo')}
-                  <IconExternalLink size={14} />
-                </div>
-              </div>
-            </a>
-
-            <a
-              href="https://help.router-for.me/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className={styles.linkCard}
-            >
-              <div className={`${styles.linkIcon} ${styles.docs}`}>
-                <IconBookOpen size={18} />
-              </div>
-              <div className={styles.linkContent}>
-                <div className={styles.linkTitle}>
-                  {t('system_info.link_docs')}
                   <IconExternalLink size={14} />
                 </div>
               </div>

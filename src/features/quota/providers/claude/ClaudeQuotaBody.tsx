@@ -19,6 +19,7 @@ export function ClaudeQuotaBody({
   classes,
   planItems,
   afterPlan,
+  reserveFloors,
 }: QuotaBodyProps<ClaudeQuotaState>) {
   const { t, i18n } = useTranslation();
   const now = useNow();
@@ -200,6 +201,13 @@ export function ClaudeQuotaBody({
                 index={index}
                 label={windowLabel}
                 resetDisplay={resetDisplay}
+                reserveFloor={
+                  reserveFloors && !reserveFloors.bypassed
+                    ? window.id === 'five-hour'
+                      ? reserveFloors.sessionFloor
+                      : reserveFloors.weeklyFloor
+                    : null
+                }
                 pacing={
                   !quota.stale
                     ? getQuotaPacing(remaining, window.resetAtMs, window.periodHours, now)

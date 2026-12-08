@@ -61,23 +61,15 @@ describe('section headers', () => {
 });
 
 describe('proxy URL sponsor', () => {
-  test('stays a visible, keyboard-reachable link outside the input description', () => {
-    const sponsor = SPONSORS[0];
-    expect(sponsor).toBeDefined();
+  test('renders no third-party proxy sponsor ad in this fork', () => {
+    expect(SPONSORS).toHaveLength(0);
     for (const Section of [SectionCommon, SectionNetwork]) {
       const row = rowOf(
         renderSection(Section as ComponentType<Record<string, unknown>>),
         'proxyUrl'
       );
-      const link = row.match(/<a\b[^>]*>/)?.[0] ?? '';
-      expect(link).toContain(`href="${escapeText(sponsor.url)}"`);
-      expect(link).toContain('rel="noopener noreferrer sponsored"');
-      expect(row).toContain(t('sections.network.proxy_url_sponsor_hint'));
-      // No tooltip holding a link, and nothing visually hidden around it.
-      expect(row).not.toContain('data-info-tip');
-      expect(row).not.toContain('visually-hidden');
-      const input = row.match(/<input\b[^>]*>/)?.[0] ?? '';
-      expect(input).not.toContain('aria-describedby');
+      expect(row).not.toContain('sponsored');
+      expect(row).not.toContain('bestproxy.com');
     }
   });
 });

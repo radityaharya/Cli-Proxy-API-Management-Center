@@ -420,7 +420,8 @@
     "quota_refresh_single": "Kotayı Yenile",
     "quota_refresh_hint": "Yalnızca Bu Kimlik Bilgisinin Kotasını Yenile",
     "quota_refresh_success": "“{{name}}” için Kota Yenilendi",
-    "quota_refresh_failed": "“{{name}}” için Kota Yenilenemedi: {{message}}"
+    "quota_refresh_failed": "“{{name}}” için Kota Yenilenemedi: {{message}}",
+    "cooldown_reason_quota_reserve": "Quota reserve floor"
   },
   "antigravity_subscription": {
     "plan_unknown": "Bilinmiyor",
@@ -2595,5 +2596,25 @@
     "save": "Save",
     "save_success": "Models saved.",
     "save_failed": "Some providers failed to save."
+  },
+  "quota_reserve": {
+    "title": "Quota reserve",
+    "subtitle": "Stop routing to an account before its window hits 0%",
+    "enable_toggle": "Enable quota reserve floor",
+    "floor_5h": "5h floor",
+    "floor_weekly": "Weekly floor",
+    "saved": "Quota reserve saved",
+    "account_title": "Account reserve",
+    "account_saved": "Account reserve updated",
+    "bypass_label": "Override (allow drain)",
+    "bypass_hint": "Bypass reserve floor and allow draining to 0%",
+    "use_global": "Reset to global",
+    "status_stopped": "Reserve stop",
+    "badge_stopped_window": "Stopped ({{window}})",
+    "badge_bypassed": "Override",
+    "badge_custom": "{{session}}% / {{weekly}}%",
+    "badge_custom_hint": "Custom reserve floor: {{session}}% 5h, {{weekly}}% weekly",
+    "reached_inline": "Stopped at {{floor}}% reserve",
+    "floor_tip": "Reserve floor: {{floor}}% remaining"
   }
 }

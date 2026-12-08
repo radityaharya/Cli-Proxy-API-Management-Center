@@ -112,7 +112,7 @@ describe('system page', () => {
     const html = stripSvg(renderPage(SystemPage));
     const quickLinks = html.slice(html.indexOf(i18n.t('system_info.quick_links_title')));
     const cards = quickLinks.match(/<a href="https:[\s\S]*?<\/a>/g) ?? [];
-    expect(cards).toHaveLength(3);
+    expect(cards).toHaveLength(2);
     for (const card of cards) {
       // Icon, then a content block holding only the title line.
       expect(card).toMatch(/<div[^>]*><svg\/><\/div><div><div>[^<]+<svg\/><\/div><\/div><\/a>$/);

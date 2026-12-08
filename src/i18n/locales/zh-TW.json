@@ -418,7 +418,8 @@
     "quota_refresh_single": "重新整理配額",
     "quota_refresh_hint": "僅重新整理該驗證檔案的配額",
     "quota_refresh_success": "已重新整理「{{name}}」的配額",
-    "quota_refresh_failed": "重新整理「{{name}}」的配額失敗：{{message}}"
+    "quota_refresh_failed": "重新整理「{{name}}」的配額失敗：{{message}}",
+    "cooldown_reason_quota_reserve": "Quota reserve floor"
   },
   "antigravity_subscription": {
     "plan_unknown": "未知",
@@ -2586,5 +2587,25 @@
     "save": "Save",
     "save_success": "Models saved.",
     "save_failed": "Some providers failed to save."
+  },
+  "quota_reserve": {
+    "title": "Quota reserve",
+    "subtitle": "Stop routing to an account before its window hits 0%",
+    "enable_toggle": "Enable quota reserve floor",
+    "floor_5h": "5h floor",
+    "floor_weekly": "Weekly floor",
+    "saved": "Quota reserve saved",
+    "account_title": "Account reserve",
+    "account_saved": "Account reserve updated",
+    "bypass_label": "Override (allow drain)",
+    "bypass_hint": "Bypass reserve floor and allow draining to 0%",
+    "use_global": "Reset to global",
+    "status_stopped": "Reserve stop",
+    "badge_stopped_window": "Stopped ({{window}})",
+    "badge_bypassed": "Override",
+    "badge_custom": "{{session}}% / {{weekly}}%",
+    "badge_custom_hint": "Custom reserve floor: {{session}}% 5h, {{weekly}}% weekly",
+    "reached_inline": "Stopped at {{floor}}% reserve",
+    "floor_tip": "Reserve floor: {{floor}}% remaining"
   }
 }

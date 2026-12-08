@@ -10,7 +10,7 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { authFilesApi } from '@/services/api';
+import { authFilesApi, DEFAULT_QUOTA_RESERVE_CONFIG, quotaReserveApi, type QuotaReserveConfig } from '@/services/api';
 import { Button } from '@/components/ui/Button';
 import { CardLayoutSwitch } from '@/components/ui/CardLayoutSwitch';
 import { EmptyState } from '@/components/ui/EmptyState';
@@ -28,6 +28,7 @@ import { getQuotaCacheKey } from '@/utils/quota/identity';
 import { ProviderTabs } from '@/features/authFiles/components/ProviderTabs';
 import { QuotaHeader } from './components/QuotaHeader';
 import { QuotaCard } from './components/QuotaCard';
+import { GlobalQuotaReserveBar } from './components/QuotaReserveControls';
 import { QuotaTimeline } from './components/QuotaTimeline';
 import {
   CARD_ENTRANCE_BUDGET_MS,
@@ -78,6 +79,9 @@ export function QuotaPage() {
   const resolvedTheme: ResolvedTheme = useThemeStore((state) => state.resolvedTheme);
 
   const [files, setFiles] = useState<AuthFileItem[]>([]);
+  const [reserveConfig, setReserveConfig] = useState<QuotaReserveConfig>(
+    DEFAULT_QUOTA_RESERVE_CONFIG
+  );
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
   const [tab, setTab] = useState<QuotaTabId>(() => readQuotaUiState()?.tab ?? 'all');
@@ -114,9 +118,13 @@ export function QuotaPage() {
     setLoading(true);
     setError('');
     try {
-      const data = await authFilesApi.list();
+      const [data, reserve] = await Promise.all([
+        authFilesApi.list(),
+        quotaReserveApi.get().catch(() => DEFAULT_QUOTA_RESERVE_CONFIG),
+      ]);
       if (!isCurrent()) return;
       setFiles(data?.files || []);
+      setReserveConfig(reserve);
       setFilesGeneration(sessionGeneration);
     } catch (err: unknown) {
       if (!isCurrent()) return;
@@ -378,6 +386,8 @@ export function QuotaPage() {
         row={layout === 'even'}
         glance={layout !== 'stacked' ? !expandedCards.has(key) : undefined}
         onToggleGlance={() => toggleExpandedCard(key)}
+        globalReserveConfig={reserveConfig}
+        onReserveUpdated={loadFiles}
         onRefresh={() => void refreshQuota(entry.file, QUOTA_ADAPTERS[entry.type])}
         onReset={() => resetQuota(entry.file, QUOTA_ADAPTERS[entry.type])}
       />
@@ -395,6 +405,15 @@ export function QuotaPage() {
         refreshing={loading || batchLoading}
         disableControls={disableControls}
         onRefreshAll={handleRefreshAll}
+      />
+
+      <GlobalQuotaReserveBar
+        config={reserveConfig}
+        disabled={disableControls}
+        onSaved={(next) => {
+          setReserveConfig(next);
+          void loadFiles();
+        }}
       />
 
       <section className={styles.workbench}>

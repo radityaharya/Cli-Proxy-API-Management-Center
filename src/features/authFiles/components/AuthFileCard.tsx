@@ -37,6 +37,14 @@ import { AuthFileQuotaSection } from '@/features/authFiles/components/AuthFileQu
 import { AuthFileCooldownSection } from './AuthFileCooldownSection';
 import { getSiwcBindingStatus, supportsSiwcBinding } from '@/features/oauth/siwcBinding';
 import { SiwcStatusBadge } from '@/features/oauth/components/SiwcStatusBadge';
+import {
+  supportsQuotaReserve,
+  type QuotaReserveConfig,
+} from '@/services/api/quotaReserve';
+import {
+  AccountReserveBadge,
+  AccountReserveControls,
+} from '@/features/quota/components/QuotaReserveControls';
 import { LedgerQuota } from './LedgerQuota';
 import styles from './AuthFileCard.module.scss';
 
@@ -63,6 +71,8 @@ export type AuthFileCardProps = {
   onDelete: (name: string) => void;
   onToggleStatus: (file: AuthFileItem, enabled: boolean) => void;
   onToggleSelect: (name: string) => void;
+  globalReserveConfig?: QuotaReserveConfig | null;
+  onReserveUpdated?: () => void | Promise<void>;
 };
 
 export function AuthFileCard(props: AuthFileCardProps) {
@@ -89,10 +99,13 @@ export function AuthFileCard(props: AuthFileCardProps) {
     onDelete,
     onToggleStatus,
     onToggleSelect,
+    globalReserveConfig,
+    onReserveUpdated,
   } = props;
 
   const isRuntimeOnly = isRuntimeOnlyAuthFile(file);
   const providerKey = normalizeProviderKey(String(file.type ?? file.provider ?? 'unknown'));
+  const reserveSupported = !isRuntimeOnly && supportsQuotaReserve(providerKey);
   const isAistudio = providerKey === 'aistudio';
   const showModelsButton = !isRuntimeOnly || isAistudio;
   const showManualRefreshButton = !isRuntimeOnly && supportsAuthFileManualRefresh(providerKey);
@@ -173,6 +186,9 @@ export function AuthFileCard(props: AuthFileCardProps) {
               {typeLabel}
               {priorityValue !== undefined && ` · ${t('auth_files.priority_display')} ${priorityValue}`}
             </span>
+            {reserveSupported && (
+              <AccountReserveBadge file={file} globalConfig={globalReserveConfig} />
+            )}
           </div>
         ) : (
           <h3 className={styles.identity}>
@@ -279,6 +295,15 @@ export function AuthFileCard(props: AuthFileCardProps) {
               }
               onReset={authIndexKey ? () => onCooldownReset(file) : undefined}
             />
+
+            {reserveSupported && (
+              <AccountReserveControls
+                file={file}
+                globalConfig={globalReserveConfig}
+                disabled={disableControls}
+                onUpdated={onReserveUpdated}
+              />
+            )}
 
             <div className={styles.health}>
               <div className={styles.healthHead}>

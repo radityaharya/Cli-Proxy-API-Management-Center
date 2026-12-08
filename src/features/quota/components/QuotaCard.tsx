@@ -26,6 +26,12 @@ import { hasClaudeUsageData } from '../providers/claude/data';
 import { CodexCreditOverageDialog } from '../providers/codex/CodexCreditOverageDialog';
 import { CodexCreditOverageRow } from '../providers/codex/CodexCreditOverageRow';
 import { useCodexCreditOverage } from '../providers/codex/useCodexCreditOverage';
+import {
+  resolveAccountReserve,
+  supportsQuotaReserve,
+  type QuotaReserveConfig,
+} from '@/services/api/quotaReserve';
+import { AccountReserveBadge, AccountReserveControls } from './QuotaReserveControls';
 import bodyStyles from './QuotaBody.module.scss';
 import styles from './QuotaCard.module.scss';
 
@@ -48,6 +54,8 @@ export type QuotaCardProps = {
   onToggleGlance?: () => void;
   /** Codex only: credentials in the panel sharing this account user's credit setting. */
   creditOverageSharedCount?: number;
+  globalReserveConfig?: QuotaReserveConfig | null;
+  onReserveUpdated?: () => void | Promise<void>;
   onRefresh: () => void;
   onReset: () => void;
 };
@@ -64,12 +72,23 @@ export function QuotaCard(props: QuotaCardProps) {
     glance,
     onToggleGlance,
     creditOverageSharedCount = 1,
+    globalReserveConfig,
+    onReserveUpdated,
     onRefresh,
     onReset,
   } = props;
   const { t } = useTranslation();
   const adapter = QUOTA_ADAPTERS[entry.type];
   const file = entry.file;
+  const reserveSupported = supportsQuotaReserve(entry.type);
+  const reserve = reserveSupported ? resolveAccountReserve(file, globalReserveConfig) : null;
+  const reserveFloors = reserve
+    ? {
+        sessionFloor: reserve.sessionFloor,
+        weeklyFloor: reserve.weeklyFloor,
+        bypassed: reserve.bypassed,
+      }
+    : null;
   const retainedClaudeUsage =
     entry.type === 'claude' && hasClaudeUsageData(quota as ClaudeQuotaState | undefined);
   const displayName = getQuotaDisplayName(file);
@@ -164,7 +183,10 @@ export function QuotaCard(props: QuotaCardProps) {
         <span className={styles.fileName} title={displayName}>
           {accountName}
         </span>
-        {glance !== undefined && (!row || status !== 'idle') && (
+        {reserveSupported && (
+          <AccountReserveBadge file={file} globalConfig={globalReserveConfig} />
+        )}
+        {glance !== undefined && (!row || status !== 'idle' || reserveSupported) && (
           <button
             type="button"
             className={styles.glanceToggle}
@@ -210,6 +232,7 @@ export function QuotaCard(props: QuotaCardProps) {
             classes={quotaClasses}
             planItems={claudePlanItems}
             afterPlan={entry.type === 'codex' ? codexAfterPlan : claudeAfterPlan}
+            reserveFloors={reserveFloors}
           />
         ) : !retainedClaudeUsage ? (
           <div className={styles.idleHint}>{t(`${adapter.i18nPrefix}.idle`)}</div>
@@ -225,6 +248,15 @@ export function QuotaCard(props: QuotaCardProps) {
             classes={quotaClasses}
             planItems={claudePlanItems}
             afterPlan={claudeAfterPlan}
+            reserveFloors={reserveFloors}
+          />
+        )}
+        {reserveSupported && !glance && (
+          <AccountReserveControls
+            file={file}
+            globalConfig={globalReserveConfig}
+            disabled={!canRefresh}
+            onUpdated={onReserveUpdated}
           />
         )}
       </div>

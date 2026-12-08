@@ -40,6 +40,24 @@ export interface AuthFileCooldownSnapshot {
   records: AuthFileCooldown[] | null;
 }
 
+export interface QuotaReserveBlock {
+  blocked: boolean;
+  window?: string;
+  remainingPercent?: number;
+  thresholdPercent?: number;
+  resetAt?: string;
+  message?: string;
+}
+
+export interface QuotaReserveState {
+  sessionMinRemainingPercent: number;
+  weeklyMinRemainingPercent: number;
+  sessionOverride?: number | null;
+  weeklyOverride?: number | null;
+  bypassed: boolean;
+  block?: QuotaReserveBlock | null;
+}
+
 export interface AuthFileItem {
   name: string;
   siwcBindSupported?: boolean;
@@ -82,6 +100,11 @@ export interface AuthFileItem {
   recentRequests?: RecentRequestBucket[];
   /** Absent on older servers. Never interpreted as credential health. */
   cooldownSnapshot?: AuthFileCooldownSnapshot;
+  /** Resolved quota reserve thresholds and active stop status. */
+  quotaReserve?: QuotaReserveState;
+  quotaReserve5hPercent?: number;
+  quotaReserveWeeklyPercent?: number;
+  quotaReserveOverride?: boolean;
   [key: string]: unknown;
 }
 

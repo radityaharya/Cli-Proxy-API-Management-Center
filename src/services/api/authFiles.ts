@@ -42,6 +42,9 @@ export type AuthFileFieldsPatch = {
   weight?: number | null;
   disable_cooling?: boolean;
   'disable-cooling'?: boolean;
+  quota_reserve_5h_percent?: number | null;
+  quota_reserve_weekly_percent?: number | null;
+  quota_reserve_override?: boolean | null;
   websockets?: boolean;
   using_api?: boolean;
   use_siwc?: boolean;
@@ -260,6 +263,46 @@ const readBooleanField = (value: unknown): boolean | undefined => {
   return undefined;
 };
 
+const readNumberField = (value: unknown): number | undefined => {
+  if (typeof value === 'number' && Number.isFinite(value)) return value;
+  if (typeof value === 'string') {
+    const trimmed = value.trim();
+    if (!trimmed) return undefined;
+    const parsed = Number(trimmed);
+    if (Number.isFinite(parsed)) return parsed;
+  }
+  return undefined;
+};
+
+const normalizeQuotaReserveState = (raw: unknown): AuthFileEntry['quotaReserve'] => {
+  if (!isRecord(raw)) return undefined;
+  const sessionMin = readNumberField(raw.session_min_remaining_percent ?? raw.sessionMinRemainingPercent) ?? 0;
+  const weeklyMin = readNumberField(raw.weekly_min_remaining_percent ?? raw.weeklyMinRemainingPercent) ?? 0;
+  const sessionOverride = readNumberField(raw.session_override ?? raw.sessionOverride);
+  const weeklyOverride = readNumberField(raw.weekly_override ?? raw.weeklyOverride);
+  const bypassed = readBooleanField(raw.bypassed) === true;
+  const rawBlock = isRecord(raw.block) ? raw.block : null;
+  const block =
+    rawBlock && readBooleanField(rawBlock.blocked) === true
+      ? {
+          blocked: true,
+          window: typeof rawBlock.window === 'string' ? rawBlock.window : undefined,
+          remainingPercent: readNumberField(rawBlock.remaining_percent ?? rawBlock.remainingPercent),
+          thresholdPercent: readNumberField(rawBlock.threshold_percent ?? rawBlock.thresholdPercent),
+          resetAt: typeof rawBlock.reset_at === 'string' ? rawBlock.reset_at : undefined,
+          message: typeof rawBlock.message === 'string' ? rawBlock.message : undefined,
+        }
+      : null;
+  return {
+    sessionMinRemainingPercent: sessionMin,
+    weeklyMinRemainingPercent: weeklyMin,
+    sessionOverride: sessionOverride ?? null,
+    weeklyOverride: weeklyOverride ?? null,
+    bypassed,
+    block,
+  };
+};
+
 /**
  * Normalize backend kebab/snake_case fields into AuthFileItem camelCase fields.
  * Preserve raw fields for quota resolvers that read plan_type, id_token,
@@ -285,6 +328,16 @@ const normalizeAuthFileEntry = (
     readTextField(entry, 'quota_provider') || readTextField(entry, 'quotaProvider');
   const quotaPluginId =
     readTextField(entry, 'quota_plugin_id') || readTextField(entry, 'quotaPluginId');
+  const quotaReserve = normalizeQuotaReserveState(entry['quota_reserve'] ?? entry.quotaReserve);
+  const quotaReserve5hPercent = readNumberField(
+    entry['quota_reserve_5h_percent'] ?? entry.quotaReserve5hPercent
+  );
+  const quotaReserveWeeklyPercent = readNumberField(
+    entry['quota_reserve_weekly_percent'] ?? entry.quotaReserveWeeklyPercent
+  );
+  const quotaReserveOverride = readBooleanField(
+    entry['quota_reserve_override'] ?? entry.quotaReserveOverride
+  );
 
   return {
     ...entry,
@@ -293,6 +346,10 @@ const normalizeAuthFileEntry = (
     siwcBound: entry.siwc_bound === true,
     siwcExpiresAt: readTextField(entry, 'siwc_expires_at') || undefined,
     cooldownSnapshot: normalizeAuthFileCooldowns(entry.cooldowns, observedAt, receivedAtMs),
+    ...(quotaReserve ? { quotaReserve } : {}),
+    ...(quotaReserve5hPercent !== undefined ? { quotaReserve5hPercent } : {}),
+    ...(quotaReserveWeeklyPercent !== undefined ? { quotaReserveWeeklyPercent } : {}),
+    ...(quotaReserveOverride !== undefined ? { quotaReserveOverride } : {}),
     runtimeOnly: readRuntimeOnlyField(entry),
     authIndex: normalizeRecentRequestAuthIndex(entry['auth_index'] ?? entry.authIndex),
     ...(supportsQuota !== undefined ? { supportsQuota } : {}),

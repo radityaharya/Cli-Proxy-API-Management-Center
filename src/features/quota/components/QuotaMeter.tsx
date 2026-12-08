@@ -27,6 +27,7 @@ export interface QuotaMeterProps {
   pacing?: QuotaPacing | null;
   label?: string;
   resetDisplay?: ResetDisplay | null;
+  reserveFloor?: number | null;
 }
 
 export function QuotaMeter({
@@ -36,18 +37,26 @@ export function QuotaMeter({
   pacing,
   label,
   resetDisplay,
+  reserveFloor,
 }: QuotaMeterProps) {
   const { t, i18n } = useTranslation();
   const clamp = (value: number, min: number, max: number) => Math.min(max, Math.max(min, value));
   const normalized = percent === null ? null : clamp(percent, 0, 100);
+  const floor =
+    typeof reserveFloor === 'number' && Number.isFinite(reserveFloor) && reserveFloor > 0
+      ? clamp(reserveFloor, 0, 99)
+      : null;
+  const reserveReached = floor !== null && normalized !== null && normalized <= floor + 1e-6;
   const fillClass =
     normalized === null
       ? classes.quotaBarFillMedium
-      : normalized >= QUOTA_PROGRESS_HIGH_THRESHOLD
-        ? classes.quotaBarFillHigh
-        : normalized >= QUOTA_PROGRESS_MEDIUM_THRESHOLD
-          ? classes.quotaBarFillMedium
-          : classes.quotaBarFillLow;
+      : reserveReached
+        ? classes.quotaBarFillLow
+        : normalized >= QUOTA_PROGRESS_HIGH_THRESHOLD
+          ? classes.quotaBarFillHigh
+          : normalized >= QUOTA_PROGRESS_MEDIUM_THRESHOLD
+            ? classes.quotaBarFillMedium
+            : classes.quotaBarFillLow;
   const widthPercent = Math.round((normalized ?? 0) * 100) / 100;
   const style: CSSProperties & { '--meter-index'?: number } = { width: `${widthPercent}%` };
   if (index !== undefined) {
@@ -60,7 +69,33 @@ export function QuotaMeter({
     </div>
   );
 
-  if (!pacing || normalized === null) return bar;
+  const reserveOverlay =
+    floor !== null ? (
+      <span
+        aria-hidden="true"
+        className={`${styles.reserveZone} ${reserveReached ? styles.reserveZoneReached : ''}`}
+        data-quota-reserve-marker=""
+        data-reserve-reached={reserveReached ? '' : undefined}
+        style={{ '--reserve-marker': `${floor}%` } as CSSProperties}
+      />
+    ) : null;
+
+  if (!pacing || normalized === null) {
+    if (!reserveOverlay) return bar;
+    return (
+      <>
+        <div className={styles.track}>
+          {bar}
+          {reserveOverlay}
+        </div>
+        {reserveReached && (
+          <div className={`${styles.meta} ${styles.reserveLabelReached}`}>
+            {t('quota_reserve.reached_inline', { floor })}
+          </div>
+        )}
+      </>
+    );
+  }
 
   const number = new Intl.NumberFormat(i18n.resolvedLanguage, { maximumFractionDigits: 1 });
   const status = t(`quota_management.pace_${pacing.status}`);
@@ -70,6 +105,7 @@ export function QuotaMeter({
     <>
       <div className={styles.track}>
         {bar}
+        {reserveOverlay}
         <span
           aria-hidden="true"
           className={styles.marker}
@@ -78,7 +114,13 @@ export function QuotaMeter({
         />
       </div>
       <div className={styles.meta} data-pace-status={pacing.status}>
-        {status}
+        {reserveReached ? (
+          <span className={styles.reserveLabelReached}>
+            {t('quota_reserve.reached_inline', { floor })}
+          </span>
+        ) : (
+          status
+        )}
         <InfoTip
           label={label ? `${label} · ${status}` : status}
           content={
@@ -97,6 +139,11 @@ export function QuotaMeter({
                   percent: number.format(pacing.budget),
                 })}
               </span>
+              {floor !== null && (
+                <span>
+                  {t('quota_reserve.floor_tip', { floor: number.format(floor) })}
+                </span>
+              )}
               {reset && <span>{t('quota_management.pace_reset', { reset })}</span>}
             </span>
           }

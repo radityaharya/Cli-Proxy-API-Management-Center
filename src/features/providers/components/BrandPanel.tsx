@@ -3,9 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { IconExternalLink, IconPencil, IconPlus } from '@/components/ui/icons';
 import type { ProviderRecentUsageMap } from '@/components/providers/utils';
 import { connectionCardSummary } from '../connectionCardSummary';
-import { getKimiAffiliateUrl } from '../kimi';
 import { getConnectionFormTarget, resolveResourceUsage } from '../resourceView';
-import { getSponsorProviderDefinition } from '../sponsorDefinitions';
 import type {
   NativeSection,
   ProviderGroup,
@@ -58,13 +56,7 @@ interface BrandPanelProps {
   onToggleGroup: (section: NativeSection, disabled: boolean) => void;
 }
 
-const resolveRegistrationUrl = (group: ProviderGroup, language: string): string | null => {
-  if (group.id === 'kimi') return getKimiAffiliateUrl(language);
-  if (group.id === 'fennoAI' || group.id === 'qiniuCloud' || group.id === 'aiCodeMirror') {
-    return getSponsorProviderDefinition(group.id).affiliateUrl ?? null;
-  }
-  return null;
-};
+const resolveRegistrationUrl = (): string | null => null;
 
 // Connection URLs may include userinfo or query-string credentials; don't put them in the DOM.
 function connectionEndpoint(value: string): string | null {
@@ -96,7 +88,7 @@ export function BrandPanel({
   onEditGroup,
   onToggleGroup,
 }: BrandPanelProps) {
-  const { t, i18n } = useTranslation();
+  const { t } = useTranslation();
   // Cards present on first mount cascade in once; brand switches and filtering never replay it.
   const [cascadeIds, setCascadeIds] = useState<ReadonlySet<string>>(
     () => new Set(resources.map((resource) => resource.id))
@@ -106,10 +98,7 @@ export function BrandPanel({
     return () => window.clearTimeout(timer);
   }, []);
   const providerName = t(`providersPage.providerNames.${group.id}`);
-  const registrationUrl = resolveRegistrationUrl(
-    group,
-    i18n.resolvedLanguage ?? i18n.language ?? ''
-  );
+  const registrationUrl = resolveRegistrationUrl();
   const registrationLabel = t(
     group.id === 'kimi' ? 'providersPage.sponsor.registerNow' : 'providersPage.sponsor.registerLink'
   );

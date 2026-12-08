@@ -420,7 +420,8 @@
     "policy_rules_hint": "Các quy tắc tùy chỉnh được ưu tiên theo thứ tự danh sách. Kế thừa hoặc danh sách trống sẽ sử dụng quy tắc kế thừa; điều này không vô hiệu hóa chúng. Mẫu biểu thức chính quy (Regex) dùng cú pháp của Go.",
     "policy_retry_invalid": "Nhập một số nguyên an toàn không âm, hoặc chọn Kế thừa.",
     "policy_aliases_invalid": "Nhập tên model và bí danh không để trống cho mỗi hàng mới hoặc đã chỉnh sửa.",
-    "policy_rules_invalid": "Hoàn thành mỗi quy tắc đã chỉnh sửa với mã trạng thái dương, một hành động và ít nhất một điều kiện khớp không để trống."
+    "policy_rules_invalid": "Hoàn thành mỗi quy tắc đã chỉnh sửa với mã trạng thái dương, một hành động và ít nhất một điều kiện khớp không để trống.",
+    "cooldown_reason_quota_reserve": "Quota reserve floor"
   },
   "antigravity_subscription": {
     "plan_unknown": "Không rõ",
@@ -2595,5 +2596,25 @@
     "save": "Save",
     "save_success": "Models saved.",
     "save_failed": "Some providers failed to save."
+  },
+  "quota_reserve": {
+    "title": "Quota reserve",
+    "subtitle": "Stop routing to an account before its window hits 0%",
+    "enable_toggle": "Enable quota reserve floor",
+    "floor_5h": "5h floor",
+    "floor_weekly": "Weekly floor",
+    "saved": "Quota reserve saved",
+    "account_title": "Account reserve",
+    "account_saved": "Account reserve updated",
+    "bypass_label": "Override (allow drain)",
+    "bypass_hint": "Bypass reserve floor and allow draining to 0%",
+    "use_global": "Reset to global",
+    "status_stopped": "Reserve stop",
+    "badge_stopped_window": "Stopped ({{window}})",
+    "badge_bypassed": "Override",
+    "badge_custom": "{{session}}% / {{weekly}}%",
+    "badge_custom_hint": "Custom reserve floor: {{session}}% 5h, {{weekly}}% weekly",
+    "reached_inline": "Stopped at {{floor}}% reserve",
+    "floor_tip": "Reserve floor: {{floor}}% remaining"
   }
 }

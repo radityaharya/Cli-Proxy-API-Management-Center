@@ -110,7 +110,13 @@ export function ProvidersWorkbenchPage({ fixedBrand }: ProvidersWorkbenchPagePro
     () =>
       fixedBrand
         ? allGroups.filter((group) => group.id === fixedBrand)
-        : allGroups.filter((group) => group.id !== 'apikeyFun'),
+        : allGroups.filter(
+            (group) =>
+              group.id !== 'apikeyFun' &&
+              group.id !== 'fennoAI' &&
+              group.id !== 'qiniuCloud' &&
+              group.id !== 'aiCodeMirror'
+          ),
     [allGroups, fixedBrand]
   );
   // Every brand stays in the strip (regular providers first, quick-connect partners after).
