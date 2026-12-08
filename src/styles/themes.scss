@@ -1,78 +1,80 @@
 /**
- * 主题样式
+ * Vercel / Linear Theme System
+ * Pure neutral surfaces, translucent hairline borders, monochrome primary actions,
+ * and restrained semantic status accents.
  */
 
-// 浅色主题（默认）
+// Light theme (Vercel stark neutral)
 :root {
   color-scheme: light;
-  --bg-secondary: #f6f7fb; // 页面背景
-  --bg-primary: #ffffff; // 容器/卡片背景
-  --bg-tertiary: #edf0f6; // hover/次级背景
-  --bg-hover: var(--bg-tertiary);
-  --bg-quinary: #f1f3f8;
-  --bg-error-light: rgba(198, 87, 70, 0.1);
+  --bg-secondary: #fafafa; // Page canvas
+  --bg-primary: #ffffff; // Card / surface
+  --bg-tertiary: #f3f3f4; // Subtle well / control hover
+  --bg-hover: #ebebed; // Interactive hover
+  --bg-quinary: #f5f5f6; // Sidebar rail
+  --bg-error-light: rgba(229, 72, 77, 0.09);
   --floating-surface: #ffffff;
-  --floating-shadow: 0 12px 26px rgba(0, 0, 0, 0.14);
+  --floating-shadow: 0 12px 32px rgba(0, 0, 0, 0.09), 0 0 0 1px rgba(0, 0, 0, 0.06);
+  --surface-sheen: none;
 
-  --text-primary: #181c28;
-  --text-secondary: #495365;
-  --text-tertiary: #586477;
-  --text-quaternary: #657187;
+  --text-primary: #171717;
+  --text-secondary: #525252;
+  --text-tertiary: #6e6e73;
+  --text-quaternary: #8e8e93;
   --text-muted: var(--text-tertiary);
 
-  --border-color: #dce1eb; // 边框/分割线
+  --border-color: rgba(0, 0, 0, 0.08);
   --border-secondary: var(--border-color);
-  --border-primary: #cbd3e1;
-  --border-hover: #aab8cd;
+  --border-primary: rgba(0, 0, 0, 0.12);
+  --border-hover: rgba(0, 0, 0, 0.24);
 
-  --primary-color: #384cbb; // 行动色（主色）
-  --primary-hover: #2e409f;
-  --primary-active: #273784;
+  // Monochrome high-contrast Vercel action buttons
+  --primary-color: #171717;
+  --primary-hover: #000000;
+  --primary-active: #2e2e2e;
   --primary-contrast: #ffffff;
 
-  --success-color: #10b981;
-  --quota-medium-color: #e0aa14;
-  --warning-color: #a5372c; // 错误/警告色
-  --error-color: #a5372c;
+  --success-color: #16a34a;
+  --quota-medium-color: #d97706;
+  --warning-color: #c2410c;
+  --error-color: #dc2626;
   --danger-color: var(--error-color);
   --info-color: var(--primary-color);
 
-  --warning-bg: rgba(198, 87, 70, 0.12);
-  --warning-border: rgba(198, 87, 70, 0.35);
-  --warning-text: var(--warning-color);
+  --warning-bg: rgba(217, 119, 6, 0.08);
+  --warning-border: rgba(217, 119, 6, 0.25);
+  --warning-text: #b45309;
 
-  --success-badge-bg: #d1fae5;
-  --success-badge-text: #065f46;
-  --success-badge-border: #6ee7b7;
+  --success-badge-bg: rgba(22, 163, 74, 0.09);
+  --success-badge-text: #15803d;
+  --success-badge-border: rgba(22, 163, 74, 0.24);
 
-  --failure-badge-bg: rgba(198, 87, 70, 0.14);
-  --failure-badge-text: #8a3a30;
-  --failure-badge-border: rgba(198, 87, 70, 0.35);
+  --failure-badge-bg: rgba(220, 38, 38, 0.09);
+  --failure-badge-text: #b91c1c;
+  --failure-badge-border: rgba(220, 38, 38, 0.24);
 
-  --count-badge-bg: var(--primary-10);
-  --count-badge-text: var(--primary-active);
+  --count-badge-bg: rgba(0, 0, 0, 0.06);
+  --count-badge-text: #171717;
 
-  --shadow: 0 1px 2px 0 rgb(0 0 0 / 0.08);
-  --shadow-lg: 0 10px 18px -3px rgb(0 0 0 / 0.1);
+  --shadow: 0 1px 2px 0 rgb(0 0 0 / 0.04);
+  --shadow-lg: 0 12px 32px -4px rgb(0 0 0 / 0.1);
 
-  --radius-md: 8px;
+  --radius-md: 6px;
 
-  // Workbench tokens (Home parity)
-  --primary-8: color-mix(in srgb, var(--primary-color) 8%, transparent);
+  --primary-8: color-mix(in srgb, var(--primary-color) 7%, transparent);
   --primary-10: color-mix(in srgb, var(--primary-color) 10%, transparent);
-  --primary-30: color-mix(in srgb, var(--primary-color) 30%, transparent);
+  --primary-30: color-mix(in srgb, var(--primary-color) 28%, transparent);
   --amber-color: #d97706;
   --amber-text: #92400e;
   --amber-10: color-mix(in srgb, var(--amber-color) 10%, transparent);
-  --amber-30: color-mix(in srgb, var(--amber-color) 30%, transparent);
+  --amber-30: color-mix(in srgb, var(--amber-color) 28%, transparent);
   --destructive-color: var(--error-color);
   --destructive-10: color-mix(in srgb, var(--destructive-color) 10%, transparent);
-  --destructive-30: color-mix(in srgb, var(--destructive-color) 30%, transparent);
+  --destructive-30: color-mix(in srgb, var(--destructive-color) 28%, transparent);
   --muted-bg: var(--bg-tertiary);
   --muted-foreground: var(--text-secondary);
   --accent-bg: var(--bg-tertiary);
 
-  // Flat opaque surfaces (no frosted glassmorphism)
   --glass-blur: 0px;
   --glass-backdrop-filter: none;
   --glass-filter: none;
@@ -80,165 +82,160 @@
   --glass-bg-secondary: var(--bg-secondary);
   --glass-border: var(--border-color);
 
-  // 可视化配色：与语义色同源；深色模式下重新取步阶（见 [data-theme='dark']）。
-  // 规则：翡翠绿只表达「活的流量」。
-  --viz-success: #10b981;
-  --viz-failure: #c65746;
+  --viz-success: #16a34a;
+  --viz-failure: #dc2626;
 
-  // 动效词汇表：内置 ease 太弱，交互反馈统一用强减速曲线。
-  // 按压 160ms / 悬停 200ms，UI 动效不超过 300ms。
   --ease-out-strong: cubic-bezier(0.23, 1, 0.32, 1);
-  --dur-press: 160ms;
-  --dur-hover: 200ms;
+  --dur-press: 120ms;
+  --dur-hover: 150ms;
 }
 
-// 纯白主题
+// Pure white theme
 [data-theme='white'] {
   color-scheme: light;
   --bg-secondary: #ffffff;
   --bg-primary: #ffffff;
-  --bg-tertiary: #f0f2f7;
-  --bg-hover: var(--bg-tertiary);
-  --bg-quinary: #ffffff;
-  --bg-error-light: rgba(198, 87, 70, 0.08);
+  --bg-tertiary: #f4f4f5;
+  --bg-hover: #ececee;
+  --bg-quinary: #fafafa;
+  --bg-error-light: rgba(220, 38, 38, 0.08);
   --floating-surface: #ffffff;
-  --floating-shadow: 0 12px 26px rgba(0, 0, 0, 0.12);
+  --floating-shadow: 0 12px 32px rgba(0, 0, 0, 0.08), 0 0 0 1px rgba(0, 0, 0, 0.06);
+  --surface-sheen: none;
 
-  --text-primary: #181c28;
-  --text-secondary: #495365;
-  --text-tertiary: #586477;
-  --text-quaternary: #657187;
+  --text-primary: #171717;
+  --text-secondary: #525252;
+  --text-tertiary: #6e6e73;
+  --text-quaternary: #8e8e93;
   --text-muted: var(--text-tertiary);
 
-  --border-color: #dce1eb;
+  --border-color: rgba(0, 0, 0, 0.08);
   --border-secondary: var(--border-color);
-  --border-primary: #cbd3e1;
-  --border-hover: #aab8cd;
+  --border-primary: rgba(0, 0, 0, 0.12);
+  --border-hover: rgba(0, 0, 0, 0.24);
 
-  --primary-color: #384cbb;
-  --primary-hover: #2e409f;
-  --primary-active: #273784;
+  --primary-color: #171717;
+  --primary-hover: #000000;
+  --primary-active: #2e2e2e;
   --primary-contrast: #ffffff;
 
-  --success-color: #10b981;
-  --quota-medium-color: #e0aa14;
-  --warning-color: #a5372c;
-  --error-color: #a5372c;
+  --success-color: #16a34a;
+  --quota-medium-color: #d97706;
+  --warning-color: #c2410c;
+  --error-color: #dc2626;
   --danger-color: var(--error-color);
   --info-color: var(--primary-color);
 
-  --warning-bg: rgba(198, 87, 70, 0.12);
-  --warning-border: rgba(198, 87, 70, 0.35);
-  --warning-text: var(--warning-color);
+  --warning-bg: rgba(217, 119, 6, 0.08);
+  --warning-border: rgba(217, 119, 6, 0.25);
+  --warning-text: #b45309;
 
-  --success-badge-bg: #d1fae5;
-  --success-badge-text: #065f46;
-  --success-badge-border: #6ee7b7;
+  --success-badge-bg: rgba(22, 163, 74, 0.09);
+  --success-badge-text: #15803d;
+  --success-badge-border: rgba(22, 163, 74, 0.24);
 
-  --failure-badge-bg: rgba(198, 87, 70, 0.14);
-  --failure-badge-text: #8a3a30;
-  --failure-badge-border: rgba(198, 87, 70, 0.35);
+  --failure-badge-bg: rgba(220, 38, 38, 0.09);
+  --failure-badge-text: #b91c1c;
+  --failure-badge-border: rgba(220, 38, 38, 0.24);
 
-  --count-badge-bg: var(--primary-10);
-  --count-badge-text: var(--primary-active);
+  --count-badge-bg: rgba(0, 0, 0, 0.06);
+  --count-badge-text: #171717;
 
-  --shadow: 0 1px 2px 0 rgb(0 0 0 / 0.08);
-  --shadow-lg: 0 10px 18px -3px rgb(0 0 0 / 0.1);
+  --shadow: none;
+  --shadow-lg: 0 12px 32px -4px rgb(0 0 0 / 0.09);
 
-  --radius-md: 8px;
+  --radius-md: 6px;
 
-  // Workbench tokens (Home parity)
-  --primary-8: color-mix(in srgb, var(--primary-color) 8%, transparent);
+  --primary-8: color-mix(in srgb, var(--primary-color) 7%, transparent);
   --primary-10: color-mix(in srgb, var(--primary-color) 10%, transparent);
-  --primary-30: color-mix(in srgb, var(--primary-color) 30%, transparent);
+  --primary-30: color-mix(in srgb, var(--primary-color) 28%, transparent);
   --amber-color: #d97706;
   --amber-text: #92400e;
   --amber-10: color-mix(in srgb, var(--amber-color) 10%, transparent);
-  --amber-30: color-mix(in srgb, var(--amber-color) 30%, transparent);
+  --amber-30: color-mix(in srgb, var(--amber-color) 28%, transparent);
   --destructive-color: var(--error-color);
   --destructive-10: color-mix(in srgb, var(--destructive-color) 10%, transparent);
-  --destructive-30: color-mix(in srgb, var(--destructive-color) 30%, transparent);
+  --destructive-30: color-mix(in srgb, var(--destructive-color) 28%, transparent);
   --muted-bg: var(--bg-tertiary);
   --muted-foreground: var(--text-secondary);
   --accent-bg: var(--bg-tertiary);
 }
 
-// 深色主题
+// Dark theme (Linear / Vercel obsidian neutral)
 [data-theme='dark'] {
   color-scheme: dark;
-  --bg-secondary: #010101; // 页面背景
-  --bg-primary: #0b0b0c; // 容器/卡片背景
-  --bg-tertiary: #141416; // hover/次级背景
-  --bg-hover: #1c1c1f;
-  --bg-quinary: #060607;
-  --bg-error-light: rgba(239, 68, 68, 0.14);
-  --floating-surface: #111113;
-  --floating-shadow: 0 12px 28px rgba(0, 0, 0, 0.55);
+  --bg-secondary: #08090a; // Linear obsidian canvas
+  --bg-primary: #111214; // Elevated card / panel
+  --bg-tertiary: #17181c; // Interactive well / active pill
+  --bg-hover: #1e2026; // Subtle hover
+  --bg-quinary: #0c0d0f; // Sidebar rail
+  --bg-error-light: rgba(229, 72, 77, 0.14);
+  --floating-surface: #141519;
+  --floating-shadow: 0 20px 48px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(255, 255, 255, 0.08);
+  --surface-sheen: inset 0 1px 0 rgba(255, 255, 255, 0.035);
 
-  --text-primary: #f2f2f3;
-  --text-secondary: #9d9da5;
-  --text-tertiary: #71717a;
-  --text-quaternary: #52525b;
+  --text-primary: #f7f8f8;
+  --text-secondary: #9a9da6;
+  --text-tertiary: #6e727c;
+  --text-quaternary: #52555e;
   --text-muted: var(--text-tertiary);
 
-  --border-color: #1e1e21;
+  --border-color: rgba(255, 255, 255, 0.075);
   --border-secondary: var(--border-color);
-  --border-primary: #2b2b30;
-  --border-hover: #3f3f46;
+  --border-primary: rgba(255, 255, 255, 0.11);
+  --border-hover: rgba(255, 255, 255, 0.22);
 
-  --primary-color: #f2f2f3;
+  // Stark inverse Vercel primary buttons
+  --primary-color: #f7f8f8;
   --primary-hover: #ffffff;
-  --primary-active: #d4d4d8;
-  --primary-contrast: #09090b;
+  --primary-active: #e2e4e8;
+  --primary-contrast: #08090a;
 
-  --success-color: #22c55e;
+  --success-color: #30a46c;
   --quota-medium-color: #eab308;
-  --warning-color: #f87171;
-  --error-color: #f87171;
+  --warning-color: #f59e0b;
+  --error-color: #e5484d;
   --danger-color: var(--error-color);
   --info-color: var(--primary-color);
 
-  --warning-bg: rgba(239, 68, 68, 0.14);
-  --warning-border: rgba(239, 68, 68, 0.35);
-  --warning-text: #fca5a5;
+  --warning-bg: rgba(245, 158, 11, 0.12);
+  --warning-border: rgba(245, 158, 11, 0.28);
+  --warning-text: #fbbf24;
 
-  --success-badge-bg: rgba(34, 197, 94, 0.12);
-  --success-badge-text: #86efac;
-  --success-badge-border: rgba(34, 197, 94, 0.32);
+  --success-badge-bg: rgba(48, 164, 108, 0.13);
+  --success-badge-text: #46c88a;
+  --success-badge-border: rgba(48, 164, 108, 0.28);
 
-  --failure-badge-bg: rgba(239, 68, 68, 0.14);
-  --failure-badge-text: #fca5a5;
-  --failure-badge-border: rgba(239, 68, 68, 0.35);
+  --failure-badge-bg: rgba(229, 72, 77, 0.14);
+  --failure-badge-text: #ff7b80;
+  --failure-badge-border: rgba(229, 72, 77, 0.3);
 
-  --count-badge-bg: var(--primary-10);
-  --count-badge-text: var(--primary-active);
+  --count-badge-bg: rgba(255, 255, 255, 0.08);
+  --count-badge-text: #f7f8f8;
 
   --shadow: none;
-  --shadow-lg: 0 12px 24px -4px rgb(0 0 0 / 0.45);
+  --shadow-lg: 0 20px 48px -8px rgb(0 0 0 / 0.65);
 
   --radius-md: 6px;
 
-  // Workbench tokens (Home parity, deeper amber for dark)
-  --primary-8: color-mix(in srgb, var(--primary-color) 8%, transparent);
-  --primary-10: color-mix(in srgb, var(--primary-color) 10%, transparent);
-  --primary-30: color-mix(in srgb, var(--primary-color) 30%, transparent);
+  --primary-8: rgba(255, 255, 255, 0.06);
+  --primary-10: rgba(255, 255, 255, 0.1);
+  --primary-30: rgba(255, 255, 255, 0.24);
   --amber-color: #f59e0b;
   --amber-text: #fcd34d;
-  --amber-10: color-mix(in srgb, var(--amber-color) 14%, transparent);
-  --amber-30: color-mix(in srgb, var(--amber-color) 38%, transparent);
+  --amber-10: rgba(245, 158, 11, 0.12);
+  --amber-30: rgba(245, 158, 11, 0.32);
   --destructive-color: var(--error-color);
-  --destructive-10: color-mix(in srgb, var(--destructive-color) 14%, transparent);
-  --destructive-30: color-mix(in srgb, var(--destructive-color) 38%, transparent);
+  --destructive-10: rgba(229, 72, 77, 0.14);
+  --destructive-30: rgba(229, 72, 77, 0.34);
   --muted-bg: var(--bg-tertiary);
   --muted-foreground: var(--text-secondary);
   --accent-bg: var(--bg-tertiary);
 
-  --glass-border: color-mix(in srgb, var(--border-color) 55%, transparent);
+  --glass-border: var(--border-color);
 
-  // 深色卡面上 #10b981 亮度超出 OKLCH 0.48–0.67 区间，且与失败色的色盲分离度不足，
-  // 因此深色单独降一档。三套主题均已通过对比度/色盲/亮度校验。
-  --viz-success: #0fae78;
-  --viz-failure: #cf4b3a;
+  --viz-success: #30a46c;
+  --viz-failure: #e5484d;
 }
 
 @media (max-width: 768px),

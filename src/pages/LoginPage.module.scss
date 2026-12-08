@@ -134,15 +134,16 @@
 // 自动外边距在矮屏归零，避免居中内容向上溢出到不可滚动区域。
 .column {
   width: 100%;
-  max-width: 438px;
-  padding: clamp(16px, 4vw, 30px);
+  max-width: 400px;
+  padding: clamp(20px, 4vw, 28px);
   border: 1px solid var(--login-border);
   border-radius: 10px;
   background: var(--bg-primary);
+  box-shadow: var(--surface-sheen);
   margin-block: auto;
   display: flex;
   flex-direction: column;
-  gap: 32px;
+  gap: 24px;
 }
 
 @keyframes headingRise {

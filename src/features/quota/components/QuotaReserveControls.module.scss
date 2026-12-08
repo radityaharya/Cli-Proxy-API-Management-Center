@@ -5,10 +5,11 @@
   justify-content: space-between;
   gap: 10px 16px;
   padding: 10px 14px;
-  margin-bottom: 12px;
+  margin-bottom: 4px;
   border: 1px solid var(--border-color);
-  border-radius: var(--radius-md, 8px);
-  background: var(--bg-secondary);
+  border-radius: 8px;
+  background: var(--bg-primary);
+  box-shadow: var(--surface-sheen);
 }
 
 .globalLead {

@@ -2,14 +2,14 @@
 
 :root {
   --header-height: 44px;
-  --workspace-gap: clamp(16px, 2vw, 28px);
-  --workspace-width: 1360px;
+  --workspace-gap: clamp(16px, 2vw, 24px);
+  --workspace-width: 1280px;
   --shell-gutter: 16px;
-  --sidebar-panel-width: 212px;
-  --sidebar-collapsed-width: 58px;
+  --sidebar-panel-width: 220px;
+  --sidebar-collapsed-width: 54px;
   --sidebar-active-width: var(--sidebar-panel-width);
   --sidebar-gap: 0px;
-  --floating-control-size: 30px;
+  --floating-control-size: 28px;
 }
 
 .app-shell {
@@ -164,6 +164,62 @@
 
   .header-actions {
     right: var(--shell-gutter);
+    gap: 6px;
+  }
+
+  .cmd-trigger {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    height: 28px;
+    padding: 0 7px 0 9px;
+    border-radius: 6px;
+    border: 1px solid var(--border-primary);
+    background: var(--bg-primary);
+    color: var(--text-tertiary);
+    font-size: 12px;
+    font-family: inherit;
+    cursor: pointer;
+    transition:
+      border-color $transition-fast,
+      color $transition-fast,
+      background-color $transition-fast;
+
+    &:hover {
+      border-color: var(--border-hover);
+      color: var(--text-primary);
+      background: var(--bg-tertiary);
+    }
+
+    &:focus-visible {
+      outline: none;
+      border-color: var(--border-hover);
+      box-shadow: 0 0 0 3px var(--primary-10);
+    }
+  }
+
+  .cmd-trigger-text {
+    padding-right: 18px;
+    white-space: nowrap;
+
+    @media (max-width: 820px) {
+      display: none;
+    }
+  }
+
+  .cmd-trigger-kbd {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 18px;
+    padding: 0 5px;
+    border-radius: 4px;
+    border: 1px solid var(--border-primary);
+    background: var(--bg-secondary);
+    color: var(--text-secondary);
+    font-family: $font-mono;
+    font-size: 10.5px;
+    line-height: 1;
   }
 
   .mobile-sidebar-actions .btn,
@@ -491,6 +547,18 @@
     color: var(--text-primary);
   }
 
+  .sidebar-brand-mark {
+    width: 22px;
+    height: 22px;
+    border-radius: 5px;
+    background: var(--primary-color);
+    color: var(--primary-contrast);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
   .sidebar-brand-logo {
     width: 22px;
     height: 22px;
@@ -583,23 +651,23 @@
   }
 
   .nav-item {
-    min-height: 30px;
+    min-height: 28px;
     padding: 4px 8px;
     border-radius: 6px;
     border: 1px solid transparent;
     color: var(--text-secondary);
     font-size: 13px;
-    font-weight: 550;
+    font-weight: 500;
+    letter-spacing: -0.01em;
     text-decoration: none;
     display: flex;
     align-items: center;
-    gap: 10px;
+    gap: 9px;
     cursor: pointer;
     transition:
       background $transition-fast,
       border-color $transition-fast,
-      color $transition-fast,
-      transform $transition-fast;
+      color $transition-fast;
 
     .nav-icon {
       width: 18px;
@@ -670,20 +738,22 @@
     }
 
     &:hover {
-      background: var(--bg-hover);
+      background: var(--bg-tertiary);
       color: var(--text-primary);
 
       .nav-icon {
-        color: color-mix(in srgb, var(--text-primary) 82%, transparent);
+        color: var(--text-primary);
       }
     }
 
     &.active {
-      background: var(--bg-hover);
+      background: var(--bg-tertiary);
+      border-color: var(--border-color);
       color: var(--text-primary);
+      font-weight: 500;
 
       .nav-icon {
-        color: inherit;
+        color: var(--text-primary);
       }
     }
 

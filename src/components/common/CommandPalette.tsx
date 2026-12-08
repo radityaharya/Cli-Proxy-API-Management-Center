@@ -270,6 +270,10 @@ export function CommandPalette({ open, onClose }: CommandPaletteProps) {
             ))
           )}
         </div>
+        <div className={styles.footer}>
+          <span>↑↓ navigate · ↵ run</span>
+          <span>esc close</span>
+        </div>
       </div>
     </div>
   );

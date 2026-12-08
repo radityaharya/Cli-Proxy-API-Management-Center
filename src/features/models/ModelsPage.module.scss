@@ -2,82 +2,96 @@
   display: flex;
   flex-direction: column;
   gap: 14px;
-  padding-bottom: 72px;
-  max-width: 880px;
+  padding-bottom: 56px;
+  width: 100%;
 }
 
 .header {
   display: flex;
   justify-content: space-between;
-  align-items: flex-end;
-  gap: 16px;
+  align-items: center;
+  gap: 12px 16px;
   flex-wrap: wrap;
 }
 
 .title {
   margin: 0;
-  font-size: 20px;
-  font-weight: 650;
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: -0.025em;
   color: var(--text-primary);
 }
 
 .subtitle {
-  margin: 4px 0 0;
-  font-size: 13px;
+  margin: 3px 0 0;
+  font-size: 12.5px;
   color: var(--text-secondary);
 }
 
 .controls {
   display: flex;
   align-items: center;
-  gap: 14px;
+  gap: 10px;
   flex-wrap: wrap;
 }
 
 .search {
-  width: 220px;
+  width: 240px;
   max-width: 100%;
-  padding: 7px 10px;
+  height: 30px;
+  padding: 0 10px;
   font: inherit;
-  font-size: 13px;
+  font-size: 12.5px;
   color: var(--text-primary);
-  background: var(--bg-secondary);
-  border: 1px solid var(--border-color);
-  border-radius: 8px;
+  background: var(--bg-primary);
+  border: 1px solid var(--border-primary);
+  border-radius: 6px;
 
-  &:focus-visible {
-    outline: 2px solid var(--primary-color, currentColor);
-    outline-offset: 1px;
+  &:focus {
+    outline: none;
+    border-color: var(--border-hover);
+    box-shadow: 0 0 0 3px var(--primary-8);
   }
 }
 
 .chips {
-  display: flex;
-  gap: 6px;
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 2px;
   flex-wrap: wrap;
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  background: var(--bg-primary);
 }
 
 .chip {
-  padding: 4px 11px;
+  padding: 4px 9px;
   font: inherit;
-  font-size: 12.5px;
+  font-size: 12px;
+  font-weight: 500;
   color: var(--text-secondary);
-  background: none;
-  border: 1px solid var(--border-color);
-  border-radius: 999px;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 4px;
   cursor: pointer;
+
+  &:hover {
+    color: var(--text-primary);
+  }
 }
 
 .chipActive {
   color: var(--text-primary);
   background: var(--bg-tertiary);
-  border-color: var(--text-tertiary, var(--border-color));
+  border-color: var(--border-color);
 }
 
 .section {
   border: 1px solid var(--border-color);
-  border-radius: 10px;
-  background: var(--bg-secondary);
+  border-radius: 8px;
+  background: var(--bg-primary);
+  box-shadow: var(--surface-sheen);
   overflow: hidden;
 }
 
@@ -86,7 +100,8 @@
   justify-content: space-between;
   align-items: center;
   gap: 10px;
-  padding: 10px 14px;
+  padding: 9px 14px;
+  background: var(--bg-quinary);
   border-bottom: 1px solid var(--border-color);
 }
 
@@ -94,20 +109,22 @@
   display: flex;
   align-items: center;
   gap: 8px;
-  font-size: 14px;
+  font-size: 13px;
   font-weight: 600;
+  letter-spacing: -0.01em;
   color: var(--text-primary);
 }
 
 .icon {
-  width: 16px;
-  height: 16px;
+  width: 15px;
+  height: 15px;
 }
 
 .count {
-  font-size: 12px;
+  font-family: 'Geist Mono', ui-monospace, monospace;
+  font-size: 11.5px;
   font-weight: 400;
-  color: var(--text-secondary);
+  color: var(--text-tertiary);
 }
 
 .family + .family {
@@ -119,12 +136,16 @@
   justify-content: space-between;
   align-items: center;
   gap: 12px;
-  padding: 9px 14px;
+  padding: 8px 14px;
+
+  &:hover {
+    background: var(--bg-tertiary);
+  }
 }
 
 .rowOld {
-  padding-left: 30px;
-  background: var(--bg-tertiary);
+  padding-left: 28px;
+  background: var(--bg-quinary);
 
   .modelId {
     color: var(--text-secondary);
@@ -140,8 +161,8 @@
 }
 
 .modelId {
-  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-  font-size: 13px;
+  font-family: 'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 12.5px;
   color: var(--text-primary);
   overflow-wrap: anywhere;
 }
@@ -153,10 +174,12 @@
 
 .badge {
   font-size: 11px;
-  padding: 1px 7px;
+  font-weight: 500;
+  padding: 1px 6px;
   color: var(--text-secondary);
+  background: var(--bg-tertiary);
   border: 1px solid var(--border-color);
-  border-radius: 999px;
+  border-radius: 4px;
 }
 
 .olderToggle {

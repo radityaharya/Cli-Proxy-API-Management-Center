@@ -49,18 +49,17 @@
   position: relative;
   display: flex;
   align-items: center;
-  flex: 0 1 340px;
+  flex: 0 1 320px;
   min-width: 0;
-  height: 32px;
-  border: 1px solid var(--border-color);
-  border-radius: $radius-md;
+  height: 30px;
+  border: 1px solid var(--border-primary);
+  border-radius: 6px;
   background: var(--bg-primary);
   color: var(--text-secondary);
 
   &:focus-within {
     border-color: var(--border-hover);
-    outline: 2px solid var(--primary-color);
-    outline-offset: 2px;
+    box-shadow: 0 0 0 3px var(--primary-8);
   }
 }
 
@@ -133,8 +132,8 @@
   max-width: 100%;
 
   button[aria-haspopup='listbox'] {
-    height: 32px;
-    border: 1px solid var(--border-color);
+    height: 30px;
+    border: 1px solid var(--border-primary);
     border-radius: 6px;
     background: var(--bg-primary);
     box-shadow: none;
@@ -142,9 +141,10 @@
 
     &:focus-visible,
     &[aria-expanded='true'] {
-      outline: 2px solid var(--primary-color);
-      outline-offset: 2px;
-      background: var(--bg-secondary);
+      outline: none;
+      border-color: var(--border-hover);
+      box-shadow: 0 0 0 3px var(--primary-8);
+      background: var(--bg-tertiary);
       color: var(--text-primary);
     }
   }

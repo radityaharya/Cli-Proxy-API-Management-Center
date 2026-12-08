@@ -1,48 +1,41 @@
-// 登录页配色：左右同底、极简，跟随应用主题（html[data-theme]）。
-// - 浅色（默认，无 data-theme）：跟随应用浅色主题
-// - 纯白（data-theme='white'，含 auto 的浅色解析）：纯白底
-// - 深色（data-theme='dark'，含 auto 的深色解析）：跟随应用深色主题
-//
-// 组件只消费 --login-* 变量；同时覆盖少量主题 token，让共享组件（复选框等）自动跟随。
-// 色值对比度见 tests/loginPalette.test.ts。
+// Login page palette — monochrome Vercel / Linear tokens synced to themes.scss.
 
 @mixin login-tokens-light {
   color-scheme: light;
 
-  --login-bg: #f6f7fb;
-  --login-dot-color: #181c28;
-  --login-title: #181c28;
+  --login-bg: #fafafa;
+  --login-dot-color: #171717;
+  --login-title: #171717;
 
-  --login-text: #181c28;
-  --login-text-muted: #495365;
-  --login-text-faint: #657187;
+  --login-text: #171717;
+  --login-text-muted: #525252;
+  --login-text-faint: #6e6e73;
 
-  --login-field-bg: rgba(24, 28, 40, 0.025);
+  --login-field-bg: rgba(0, 0, 0, 0.02);
   --login-field-bg-focus: #ffffff;
-  --login-readout-bg: rgba(56, 76, 187, 0.045);
-  --login-border: rgba(56, 76, 187, 0.12);
-  --login-border-hover: rgba(56, 76, 187, 0.24);
-  --login-focus-border: rgba(56, 76, 187, 0.55);
-  --login-focus-ring: rgba(56, 76, 187, 0.07);
-  --login-hover-bg: rgba(56, 76, 187, 0.06);
-  --login-outline: rgba(56, 76, 187, 0.5);
+  --login-readout-bg: rgba(0, 0, 0, 0.035);
+  --login-border: rgba(0, 0, 0, 0.1);
+  --login-border-hover: rgba(0, 0, 0, 0.22);
+  --login-focus-border: rgba(0, 0, 0, 0.45);
+  --login-focus-ring: rgba(0, 0, 0, 0.06);
+  --login-hover-bg: rgba(0, 0, 0, 0.045);
+  --login-outline: rgba(0, 0, 0, 0.45);
 
-  --login-submit-bg: #273784;
-  --login-submit-hover: #202e73;
-  --login-submit-fg: #fafaf9;
+  --login-submit-bg: #171717;
+  --login-submit-hover: #000000;
+  --login-submit-fg: #ffffff;
 
-  --login-error: #b3402f;
+  --login-error: #c41e22;
 
   --login-dropdown-bg: #ffffff;
-  --login-dropdown-hover: rgba(56, 76, 187, 0.05);
-  --login-dropdown-active: rgba(56, 76, 187, 0.08);
-  --login-dropdown-border: rgba(56, 76, 187, 0.1);
-  --login-dropdown-shadow: 0 16px 36px rgba(56, 76, 187, 0.12);
+  --login-dropdown-hover: rgba(0, 0, 0, 0.04);
+  --login-dropdown-active: rgba(0, 0, 0, 0.07);
+  --login-dropdown-border: rgba(0, 0, 0, 0.1);
+  --login-dropdown-shadow: 0 12px 32px rgba(0, 0, 0, 0.09);
 
-  --login-loader-track: rgba(56, 76, 187, 0.1);
-  --login-loader-bar: #181c28;
+  --login-loader-track: rgba(0, 0, 0, 0.08);
+  --login-loader-bar: #171717;
 
-  // 共享组件 token
   --bg-secondary: var(--login-bg);
   --bg-primary: #ffffff;
   --text-primary: var(--login-text);
@@ -50,9 +43,9 @@
   --text-tertiary: var(--login-text-faint);
   --border-color: var(--login-border);
   --border-hover: var(--login-border-hover);
-  --primary-color: #384cbb;
-  --primary-hover: #2e409f;
-  --primary-active: #273784;
+  --primary-color: #171717;
+  --primary-hover: #000000;
+  --primary-active: #2e2e2e;
   --primary-contrast: #ffffff;
   --shadow: none;
   --shadow-lg: var(--login-dropdown-shadow);
@@ -61,55 +54,54 @@
 @mixin login-tokens-dark {
   color-scheme: dark;
 
-  --login-bg: #010101;
-  --login-dot-color: #ededed;
-  --login-title: #ffffff;
+  --login-bg: #08090a;
+  --login-dot-color: #f7f8f8;
+  --login-title: #f7f8f8;
 
-  --login-text: #ededed;
-  --login-text-muted: #b8b8b8;
-  --login-text-faint: #8b8b8b;
+  --login-text: #f7f8f8;
+  --login-text-muted: #9a9da6;
+  --login-text-faint: #757985;
 
   --login-field-bg: rgba(255, 255, 255, 0.03);
   --login-field-bg-focus: rgba(255, 255, 255, 0.05);
-  --login-readout-bg: rgba(255, 255, 255, 0.045);
+  --login-readout-bg: rgba(255, 255, 255, 0.04);
   --login-border: rgba(255, 255, 255, 0.1);
   --login-border-hover: rgba(255, 255, 255, 0.22);
-  --login-focus-border: rgba(255, 255, 255, 0.5);
-  --login-focus-ring: rgba(255, 255, 255, 0.06);
+  --login-focus-border: rgba(255, 255, 255, 0.45);
+  --login-focus-ring: rgba(255, 255, 255, 0.07);
   --login-hover-bg: rgba(255, 255, 255, 0.06);
-  --login-outline: rgba(255, 255, 255, 0.55);
+  --login-outline: rgba(255, 255, 255, 0.5);
 
-  --login-submit-bg: #ffffff;
-  --login-submit-hover: #d6d6d6;
-  --login-submit-fg: #101010;
+  --login-submit-bg: #f7f8f8;
+  --login-submit-hover: #ffffff;
+  --login-submit-fg: #08090a;
 
-  --login-error: #f2a59a;
+  --login-error: #ff7b80;
 
-  --login-dropdown-bg: #171717;
-  --login-dropdown-hover: rgba(255, 255, 255, 0.07);
+  --login-dropdown-bg: #141519;
+  --login-dropdown-hover: rgba(255, 255, 255, 0.06);
   --login-dropdown-active: rgba(255, 255, 255, 0.1);
   --login-dropdown-border: rgba(255, 255, 255, 0.1);
-  --login-dropdown-shadow: 0 18px 40px rgba(0, 0, 0, 0.6);
+  --login-dropdown-shadow: 0 20px 48px rgba(0, 0, 0, 0.65);
 
   --login-loader-track: rgba(255, 255, 255, 0.1);
-  --login-loader-bar: #ededed;
+  --login-loader-bar: #f7f8f8;
 
   --bg-secondary: var(--login-bg);
-  --bg-primary: #101010;
+  --bg-primary: #111214;
   --text-primary: var(--login-text);
   --text-secondary: var(--login-text-muted);
   --text-tertiary: var(--login-text-faint);
   --border-color: var(--login-border);
   --border-hover: var(--login-border-hover);
-  --primary-color: #ededed;
+  --primary-color: #f7f8f8;
   --primary-hover: #ffffff;
-  --primary-active: #d6d6d6;
-  --primary-contrast: #101010;
+  --primary-active: #e2e4e8;
+  --primary-contrast: #08090a;
   --shadow: none;
   --shadow-lg: var(--login-dropdown-shadow);
 }
 
-// 在 CSS Module 中使用：按 html[data-theme] 选择配色
 @mixin login-palette {
   @include login-tokens-light;
 

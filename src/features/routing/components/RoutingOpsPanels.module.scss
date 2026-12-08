@@ -3,9 +3,10 @@
   flex-direction: column;
   gap: 12px;
   padding: 14px;
-  border: 1px solid var(--border-primary);
+  border: 1px solid var(--border-color);
   border-radius: 8px;
   background: var(--bg-primary);
+  box-shadow: var(--surface-sheen);
 }
 
 .toolbar {
@@ -43,13 +44,19 @@
 .inputSm,
 .inputMed,
 .select {
-  height: 32px;
-  padding: 0 10px;
+  height: 30px;
+  padding: 0 9px;
   border: 1px solid var(--border-primary);
   border-radius: 6px;
   background: var(--bg-secondary);
   color: var(--text-primary);
   font-size: 12.5px;
+
+  &:focus {
+    outline: none;
+    border-color: var(--border-hover);
+    box-shadow: 0 0 0 3px var(--primary-8);
+  }
 }
 
 .input {
@@ -193,23 +200,27 @@
 }
 
 .badgeOk {
-  background: rgba(22, 163, 74, 0.12);
-  color: var(--success-color, #16a34a);
+  background: var(--success-badge-bg);
+  color: var(--success-badge-text);
+  border: 1px solid var(--success-badge-border);
 }
 
 .badgeWarn {
-  background: rgba(217, 119, 6, 0.14);
-  color: var(--warning-color, #d97706);
+  background: var(--warning-bg);
+  color: var(--warning-text);
+  border: 1px solid var(--warning-border);
 }
 
 .badgeDanger {
-  background: rgba(220, 38, 38, 0.12);
-  color: var(--danger-color, #dc2626);
+  background: var(--failure-badge-bg);
+  color: var(--failure-badge-text);
+  border: 1px solid var(--failure-badge-border);
 }
 
 .badgeNeutral {
   background: var(--bg-tertiary);
   color: var(--text-secondary);
+  border: 1px solid var(--border-color);
 }
 
 .hintRow {

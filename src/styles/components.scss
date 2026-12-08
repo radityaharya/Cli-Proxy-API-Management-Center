@@ -8,10 +8,11 @@
   gap: 6px;
   border: 1px solid transparent;
   border-radius: 6px;
-  min-height: 32px;
-  padding: 6px 12px;
+  min-height: 30px;
+  padding: 5px 11px;
   font-size: 12.5px;
   font-weight: 500;
+  letter-spacing: -0.01em;
   line-height: 1.2;
   cursor: pointer;
   transition:
@@ -19,7 +20,7 @@
     border-color $transition-fast,
     color $transition-fast,
     opacity $transition-fast;
-  background-color: var(--bg-secondary);
+  background-color: var(--bg-primary);
   color: var(--text-primary);
 
   &.btn-primary {
@@ -34,12 +35,13 @@
   }
 
   &.btn-secondary {
-    background-color: var(--bg-tertiary);
-    border-color: var(--border-color);
+    background-color: var(--bg-primary);
+    border-color: var(--border-primary);
     color: var(--text-primary);
+    box-shadow: var(--surface-sheen);
 
     &:hover:not(:disabled) {
-      background-color: var(--bg-hover, var(--bg-tertiary));
+      background-color: var(--bg-tertiary);
       border-color: var(--border-hover);
     }
   }
@@ -56,12 +58,12 @@
   }
 
   &.btn-danger {
-    background-color: $error-color;
-    border-color: $error-color;
+    background-color: var(--error-color);
+    border-color: var(--error-color);
     color: #fff;
 
     &:hover:not(:disabled) {
-      background-color: color.adjust($error-color, $lightness: -5%);
+      opacity: 0.9;
     }
   }
 
@@ -70,13 +72,13 @@
   }
 
   &.btn-sm {
-    min-height: 28px;
-    padding: 4px 10px;
+    min-height: 26px;
+    padding: 3px 9px;
     font-size: 12px;
   }
 
   &:disabled {
-    opacity: 0.5;
+    opacity: 0.45;
     cursor: not-allowed;
   }
 }
@@ -84,11 +86,11 @@
 .input,
 textarea {
   width: 100%;
-  border: 1px solid var(--border-color);
+  border: 1px solid var(--border-primary);
   border-radius: 6px;
-  padding: 7px 10px;
+  padding: 6px 10px;
   font-size: 13px;
-  background-color: var(--bg-secondary);
+  background-color: var(--bg-primary);
   color: var(--text-primary);
   transition:
     border-color $transition-fast,
@@ -97,7 +99,7 @@ textarea {
   &:focus {
     outline: none;
     border-color: var(--border-hover);
-    box-shadow: 0 0 0 2px var(--primary-10);
+    box-shadow: 0 0 0 3px var(--primary-8);
   }
 }
 
@@ -142,8 +144,9 @@ textarea {
 .card {
   background-color: var(--bg-primary);
   border: 1px solid var(--border-color);
-  border-radius: $radius-lg;
-  padding: $spacing-md;
+  border-radius: 8px;
+  padding: 14px 16px;
+  box-shadow: var(--surface-sheen);
 }
 
 .card-header {
@@ -152,7 +155,7 @@ textarea {
   justify-content: space-between;
   gap: $spacing-sm;
   flex-wrap: wrap;
-  margin-bottom: $spacing-md;
+  margin-bottom: 12px;
 
   > * {
     min-width: 0;
@@ -161,8 +164,9 @@ textarea {
   .title {
     flex: 1 1 auto;
     min-width: 0;
-    font-size: 18px;
-    font-weight: 700;
+    font-size: 14.5px;
+    font-weight: 600;
+    letter-spacing: -0.015em;
     color: var(--text-primary);
   }
 }
@@ -170,48 +174,50 @@ textarea {
 .status-badge {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  padding: 4px 10px;
-  border-radius: $radius-full;
-  font-size: 13px;
+  gap: 5px;
+  padding: 2px 7px;
+  border-radius: 4px;
+  font-size: 11.5px;
+  font-weight: 500;
   border: 1px solid var(--border-color);
   margin-bottom: $spacing-md;
 
-  // 确保后续内容换行显示
   + * {
     display: block;
   }
 
   &.success {
-    color: $success-color;
-    border-color: rgba($success-color, 0.35);
-    background: rgba($success-color, 0.08);
+    color: var(--success-badge-text);
+    border-color: var(--success-badge-border);
+    background: var(--success-badge-bg);
   }
 
   &.warning {
-    color: $warning-color;
-    border-color: rgba($warning-color, 0.35);
-    background: rgba($warning-color, 0.08);
+    color: var(--warning-text);
+    border-color: var(--warning-border);
+    background: var(--warning-bg);
   }
 
   &.error {
-    color: $error-color;
-    border-color: rgba($error-color, 0.35);
-    background: rgba($error-color, 0.08);
+    color: var(--failure-badge-text);
+    border-color: var(--failure-badge-border);
+    background: var(--failure-badge-bg);
   }
 
   &.muted {
     color: var(--text-secondary);
+    background: var(--bg-tertiary);
   }
 }
 
 .pill {
-  padding: 4px 10px;
-  border-radius: $radius-full;
-  background: var(--bg-secondary);
+  padding: 2px 7px;
+  border-radius: 4px;
+  background: var(--bg-tertiary);
   color: var(--text-secondary);
   border: 1px solid var(--border-color);
-  font-size: 12px;
+  font-size: 11.5px;
+  font-weight: 500;
 }
 
 .loading-spinner {

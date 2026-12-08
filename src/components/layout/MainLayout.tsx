@@ -37,7 +37,6 @@ import {
   IconSidebarSystem,
   IconChevronDown,
 } from '@/components/ui/icons';
-import { INLINE_LOGO_JPEG } from '@/assets/logoInline';
 import {
   useAuthStore,
   useLoginTransitionStore,
@@ -1059,17 +1058,20 @@ export function MainLayout() {
         </div>
 
         <div className="header-actions floating-actions">
-          <Button
-            variant="ghost"
-            size="sm"
+          <button
+            type="button"
+            className="cmd-trigger"
             onClick={() => setCommandPaletteOpen(true)}
             title="Command Palette (Cmd/Ctrl+K)"
             aria-label="Open command palette"
           >
-            <span style={{ fontFamily: 'var(--font-mono, monospace)', fontSize: 11.5, opacity: 0.85 }}>
-              ⌘K
-            </span>
-          </Button>
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="8" />
+              <path d="m21 21-4.3-4.3" />
+            </svg>
+            <span className="cmd-trigger-text">Search or jump to...</span>
+            <kbd className="cmd-trigger-kbd">⌘K</kbd>
+          </button>
           <Button
             variant="ghost"
             size="sm"
@@ -1206,7 +1208,11 @@ export function MainLayout() {
         >
           <div className="sidebar-header">
             <div className="sidebar-brand" title={fullBrandName}>
-              <img src={INLINE_LOGO_JPEG} alt="CPAMC logo" className="sidebar-brand-logo" />
+              <span className="sidebar-brand-mark" aria-hidden="true">
+                <svg width="12" height="12" viewBox="0 0 16 16" fill="currentColor">
+                  <path d="M8 2L14.5 13.5H1.5L8 2Z" />
+                </svg>
+              </span>
               {showSidebarLabels && (
                 <span className="sidebar-brand-text">
                   <span className="sidebar-brand-title">{abbrBrandName}</span>

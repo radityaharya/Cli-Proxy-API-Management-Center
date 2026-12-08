@@ -10,9 +10,10 @@
   flex-direction: column;
   gap: 8px;
   padding: 10px 12px;
-  border: 1px solid var(--border-primary);
-  border-radius: 6px;
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
   background: var(--bg-primary);
+  box-shadow: var(--surface-sheen);
 }
 
 .head {
@@ -69,7 +70,7 @@
 }
 
 .track {
-  height: 4px;
+  height: 3px;
   border-radius: 2px;
   background: var(--bg-tertiary);
   overflow: hidden;

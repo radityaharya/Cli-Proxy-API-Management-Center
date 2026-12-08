@@ -38,10 +38,10 @@ $label-x: $tier-pad + 1px + $index-size + 10px; // where tier names begin
 
 .title {
   margin: 0;
-  font-size: 20px;
+  font-size: 18px;
   line-height: 1.15;
-  font-weight: 700;
-  letter-spacing: -0.02em;
+  font-weight: 600;
+  letter-spacing: -0.025em;
   color: var(--text-primary);
 }
 
@@ -653,20 +653,21 @@ $label-x: $tier-pad + 1px + $index-size + 10px; // where tier names begin
 .opsTabs {
   display: inline-flex;
   align-items: center;
-  gap: 4px;
-  padding: 3px;
-  border: 1px solid var(--border-primary);
+  gap: 2px;
+  padding: 2px;
+  border: 1px solid var(--border-color);
   border-radius: 6px;
-  background: var(--bg-secondary);
+  background: var(--bg-primary);
 }
 
 .opsTab {
-  border: none;
+  border: 1px solid transparent;
   background: transparent;
   color: var(--text-secondary);
-  font-size: 12.5px;
+  font-size: 12px;
   font-weight: 500;
-  padding: 5px 10px;
+  letter-spacing: -0.01em;
+  padding: 4px 10px;
   border-radius: 4px;
   cursor: pointer;
 
@@ -676,7 +677,7 @@ $label-x: $tier-pad + 1px + $index-size + 10px; // where tier names begin
 }
 
 .opsTabActive {
-  background: var(--bg-primary);
+  background: var(--bg-tertiary);
+  border-color: var(--border-color);
   color: var(--text-primary);
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
 }

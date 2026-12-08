@@ -38,6 +38,8 @@
   border: 1px solid var(--border-color);
   border-radius: 8px;
   background: var(--bg-primary);
+  box-shadow: var(--surface-sheen);
+  overflow: hidden;
 
   @media (max-width: 900px) {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -111,10 +113,11 @@
   flex-direction: column;
   gap: 12px;
   min-width: 0;
-  padding: clamp(12px, 1.5vw, 18px);
+  padding: 14px 16px;
   border-radius: 8px;
   border: 1px solid var(--border-color);
   background: var(--bg-primary);
+  box-shadow: var(--surface-sheen);
 }
 
 .panelHead {
@@ -139,14 +142,14 @@
 .panelLink {
   align-self: flex-start;
   margin-top: auto;
-  font-size: 13px;
-  font-weight: 600;
-  color: var(--primary-active);
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--text-secondary);
   text-decoration: none;
 
   @media (hover: hover) and (pointer: fine) {
     &:hover {
-      text-decoration: underline;
+      color: var(--text-primary);
     }
   }
 }

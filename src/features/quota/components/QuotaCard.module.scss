@@ -10,15 +10,13 @@
   position: relative;
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 11px;
   padding: 12px 14px;
-  border-radius: $radius-md;
+  border-radius: 8px;
   border: 1px solid var(--border-color);
   background: var(--bg-primary);
-  transition:
-    transform var(--dur-hover, 200ms) var(--ease-out-strong, ease-out),
-    border-color var(--dur-hover, 200ms) var(--ease-out-strong, ease-out),
-    box-shadow var(--dur-hover, 200ms) var(--ease-out-strong, ease-out);
+  box-shadow: var(--surface-sheen);
+  transition: border-color $transition-fast;
 }
 
 @media (hover: hover) and (pointer: fine) {
@@ -53,10 +51,11 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 26px;
-  height: 26px;
-  border-radius: 8px;
-  background: color-mix(in srgb, var(--bg-tertiary) 60%, transparent);
+  width: 24px;
+  height: 24px;
+  border-radius: 6px;
+  border: 1px solid var(--border-color);
+  background: var(--bg-tertiary);
 }
 
 .icon {
