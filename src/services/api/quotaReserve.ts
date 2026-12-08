@@ -6,10 +6,22 @@ import { apiClient } from './client';
 import { isRecord } from '@/utils/helpers';
 import type { AuthFileItem } from '@/types/authFile';
 
+export interface QuotaReserveSchedule {
+  name?: string;
+  days?: string[];
+  'start-hour': number;
+  'end-hour': number;
+  timezone?: string;
+  'session-min-remaining-percent': number;
+  'weekly-min-remaining-percent': number;
+}
+
 export interface QuotaReserveConfig {
   enabled: boolean;
   sessionMinRemainingPercent: number;
   weeklyMinRemainingPercent: number;
+  autoRelaxBeforeResetMinutes?: number;
+  schedules?: QuotaReserveSchedule[];
 }
 
 export const DEFAULT_QUOTA_RESERVE_CONFIG: QuotaReserveConfig = {
@@ -41,7 +53,9 @@ export function readQuotaReserveConfig(raw: unknown): QuotaReserveConfig {
     source['session-min-remaining-percent'] ?? source['session_min_remaining_percent'];
   const weeklyRaw =
     source['weekly-min-remaining-percent'] ?? source['weekly_min_remaining_percent'];
-  return {
+  const relaxRaw =
+    source['auto-relax-before-reset-minutes'] ?? source['auto_relax_before_reset_minutes'];
+  const result: QuotaReserveConfig = {
     enabled: hasEnabled ? (source.enabled as boolean) : false,
     sessionMinRemainingPercent:
       sessionRaw !== undefined && sessionRaw !== null
@@ -52,6 +66,15 @@ export function readQuotaReserveConfig(raw: unknown): QuotaReserveConfig {
         ? clampReservePercent(weeklyRaw)
         : DEFAULT_QUOTA_RESERVE_CONFIG.weeklyMinRemainingPercent,
   };
+  if (relaxRaw !== undefined && relaxRaw !== null) {
+    const parsedRelax = Number(relaxRaw);
+    result.autoRelaxBeforeResetMinutes =
+      Number.isFinite(parsedRelax) && parsedRelax > 0 ? Math.min(360, Math.round(parsedRelax)) : 0;
+  }
+  if (Array.isArray(source.schedules)) {
+    result.schedules = source.schedules as QuotaReserveSchedule[];
+  }
+  return result;
 }
 
 export const quotaReserveApi = {
@@ -74,11 +97,21 @@ export const quotaReserveApi = {
   },
 
   async update(config: QuotaReserveConfig): Promise<void> {
-    await apiClient.put('/config/routing/quota-reserve', {
+    const payload: Record<string, unknown> = {
       enabled: Boolean(config.enabled),
       'session-min-remaining-percent': clampReservePercent(config.sessionMinRemainingPercent),
       'weekly-min-remaining-percent': clampReservePercent(config.weeklyMinRemainingPercent),
-    });
+    };
+    if (typeof config.autoRelaxBeforeResetMinutes === 'number') {
+      payload['auto-relax-before-reset-minutes'] = Math.max(
+        0,
+        Math.min(360, Math.round(config.autoRelaxBeforeResetMinutes))
+      );
+    }
+    if (Array.isArray(config.schedules)) {
+      payload.schedules = config.schedules;
+    }
+    await apiClient.put('/config/routing/quota-reserve', payload);
   },
 };
 

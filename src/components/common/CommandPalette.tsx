@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { alertsApi, authFilesApi, supportsQuotaReserve } from '@/services/api';
+import { alertsApi, authFilesApi, burnRateApi, supportsQuotaReserve } from '@/services/api';
 import { apiClient } from '@/services/api/client';
 import { triggerHeaderRefresh } from '@/hooks/useHeaderRefresh';
 import { useAuthStore, useNotificationStore } from '@/stores';
@@ -72,9 +72,12 @@ export function CommandPalette({ open, onClose }: CommandPaletteProps) {
       { id: 'nav-quota', group: 'Navigate', label: 'Quota & Pool Headroom', hint: '/quota', run: go('/quota') },
       { id: 'nav-auth', group: 'Navigate', label: 'Credentials', hint: '/auth-files', run: go('/auth-files') },
       { id: 'nav-routing', group: 'Navigate', label: 'Routing Priority Board', hint: '/routing', run: go('/routing') },
-      { id: 'nav-trace', group: 'Navigate', label: 'Live Routing Trace', hint: '/routing?tab=trace', keywords: 'inspector debug skip reason', run: go('/routing?tab=trace') },
-      { id: 'nav-fallbacks', group: 'Navigate', label: 'Model Fallback Chains', hint: '/routing?tab=fallbacks', keywords: 'reserve failover', run: go('/routing?tab=fallbacks') },
-      { id: 'nav-alerts', group: 'Navigate', label: 'Webhook Alerts', hint: '/routing?tab=alerts', keywords: 'ntfy gotify discord telegram', run: go('/routing?tab=alerts') },
+      { id: 'nav-trace', group: 'Navigate', label: 'Live Routing Trace & Simulator', hint: '/routing?tab=trace', keywords: 'inspector debug skip reason simulate smoke test', run: go('/routing?tab=trace') },
+      { id: 'nav-sessions', group: 'Navigate', label: 'Active Sticky Sessions', hint: '/routing?tab=sessions', keywords: 'prompt cache affinity unpin evict', run: go('/routing?tab=sessions') },
+      { id: 'nav-fallbacks', group: 'Navigate', label: 'Fallbacks & Virtual Models', hint: '/routing?tab=fallbacks', keywords: 'reserve failover virtual alias auto', run: go('/routing?tab=fallbacks') },
+      { id: 'nav-analytics', group: 'Navigate', label: 'Telemetry Analytics & USD ROI', hint: '/routing?tab=analytics', keywords: 'metrics tokens cache ttft bbolt postgres', run: go('/routing?tab=analytics') },
+      { id: 'nav-keys', group: 'Navigate', label: 'Scoped Client API Keys', hint: '/routing?tab=keys', keywords: 'budget rpm tpm key token', run: go('/routing?tab=keys') },
+      { id: 'nav-alerts', group: 'Navigate', label: 'Alerts, Proxies & Rollback', hint: '/routing?tab=alerts', keywords: 'ntfy gotify discord telegram prometheus metrics config rollback', run: go('/routing?tab=alerts') },
       { id: 'nav-models', group: 'Navigate', label: 'Models Catalog', hint: '/models', run: go('/models') },
       { id: 'nav-providers', group: 'Navigate', label: 'Providers', hint: '/ai-providers', run: go('/ai-providers') },
       { id: 'nav-plugins', group: 'Navigate', label: 'Plugins', hint: '/plugins', run: go('/plugins') },
@@ -131,6 +134,26 @@ export function CommandPalette({ open, onClose }: CommandPaletteProps) {
         },
       },
       {
+        id: 'act-poll-quotas',
+        group: 'Actions',
+        label: 'Poll all server quotas now',
+        hint: 'Background quota poller',
+        keywords: 'refresh burn rate forecast reset',
+        run: async () => {
+          try {
+            const res = await burnRateApi.pollAllNow();
+            showNotification(
+              `Server polled ${res.polled_ok} account(s)${res.polled_error > 0 ? ` (${res.polled_error} err)` : ''}`,
+              res.polled_error > 0 ? 'warning' : 'success'
+            );
+            triggerHeaderRefresh();
+          } catch (err) {
+            showNotification(getErrorMessage(err), 'error');
+          }
+          onClose();
+        },
+      },
+      {
         id: 'act-test-alert',
         group: 'Actions',
         label: 'Send test webhook alert',
@@ -165,6 +188,27 @@ export function CommandPalette({ open, onClose }: CommandPaletteProps) {
           try {
             await authFilesApi.setStatus(name, !isDisabled);
             showNotification(`${isDisabled ? 'Enabled' : 'Disabled'} ${name}`, 'success');
+            triggerHeaderRefresh();
+          } catch (err) {
+            showNotification(getErrorMessage(err), 'error');
+          }
+          onClose();
+        },
+      });
+      const isDraining = f.draining === true;
+      credItems.push({
+        id: `cred-drain-${name}`,
+        group: 'Credentials',
+        label: `${isDraining ? 'Stop draining' : 'Drain'} ${name}`,
+        hint: `${provider}${isDraining ? ' · draining' : ' · graceful off'}`,
+        keywords: `${provider} drain credential graceful disable`,
+        run: async () => {
+          try {
+            await authFilesApi.patchFields(name, { draining: !isDraining });
+            showNotification(
+              `${!isDraining ? 'Draining' : 'Cancelled drain for'} ${name}`,
+              'success'
+            );
             triggerHeaderRefresh();
           } catch (err) {
             showNotification(getErrorMessage(err), 'error');

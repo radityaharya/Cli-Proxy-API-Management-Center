@@ -15,5 +15,6 @@ export * from './metaQuota';
 export * from './plugins';
 export * from './quotaReserve';
 export * from './routingFeatures';
+export * from './platformFeatures';
 export * from './transformers';
 export * from './vertex';

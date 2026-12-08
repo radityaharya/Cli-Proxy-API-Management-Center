@@ -53,15 +53,24 @@ import { usePageTransitionLayer } from '@/components/common/PageTransitionLayer'
 import { TierLadder } from './components/TierLadder';
 import { WeightDialog } from './components/WeightDialog';
 import { AlertsPanel, FallbackChainsPanel, RoutingTracePanel } from './components/RoutingOpsPanels';
+import {
+  ActiveSessionsPanel,
+  AnalyticsPanel,
+  ClientKeysPanel,
+  VirtualModelsPanel,
+} from './components/PlatformOpsPanels';
 import styles from './RoutingPage.module.scss';
 
-type RoutingTabId = 'board' | 'trace' | 'fallbacks' | 'alerts';
+type RoutingTabId = 'board' | 'trace' | 'sessions' | 'fallbacks' | 'analytics' | 'keys' | 'alerts';
 
 const ROUTING_TABS: Array<{ id: RoutingTabId; label: string }> = [
   { id: 'board', label: 'Priority Board' },
   { id: 'trace', label: 'Live Trace' },
-  { id: 'fallbacks', label: 'Fallback Chains' },
-  { id: 'alerts', label: 'Alerts' },
+  { id: 'sessions', label: 'Sessions' },
+  { id: 'fallbacks', label: 'Fallbacks & Virtual' },
+  { id: 'analytics', label: 'Analytics' },
+  { id: 'keys', label: 'Client Keys' },
+  { id: 'alerts', label: 'Alerts & Ops' },
 ];
 
 // Cooldown chips count down coarsely; one shared timer for the whole board.
@@ -79,7 +88,14 @@ export function RoutingPage() {
   const [searchParams, setSearchParams] = useSearchParams();
   const rawTab = searchParams.get('tab');
   const activeTab: RoutingTabId =
-    rawTab === 'trace' || rawTab === 'fallbacks' || rawTab === 'alerts' ? rawTab : 'board';
+    rawTab === 'trace' ||
+    rawTab === 'sessions' ||
+    rawTab === 'fallbacks' ||
+    rawTab === 'analytics' ||
+    rawTab === 'keys' ||
+    rawTab === 'alerts'
+      ? rawTab
+      : 'board';
   const selectTab = (nextTab: RoutingTabId) => {
     const next = new URLSearchParams(searchParams);
     if (nextTab === 'board') {
@@ -426,7 +442,15 @@ export function RoutingPage() {
 
       {activeTab === 'board' && renderBody()}
       {activeTab === 'trace' && <RoutingTracePanel />}
-      {activeTab === 'fallbacks' && <FallbackChainsPanel />}
+      {activeTab === 'sessions' && <ActiveSessionsPanel />}
+      {activeTab === 'fallbacks' && (
+        <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
+          <FallbackChainsPanel />
+          <VirtualModelsPanel />
+        </div>
+      )}
+      {activeTab === 'analytics' && <AnalyticsPanel />}
+      {activeTab === 'keys' && <ClientKeysPanel />}
       {activeTab === 'alerts' && <AlertsPanel />}
 
       <RoutingSaveBar

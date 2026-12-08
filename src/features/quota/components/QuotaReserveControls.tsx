@@ -8,6 +8,7 @@ import {
   quotaReserveApi,
   resolveAccountReserve,
   type QuotaReserveConfig,
+  type QuotaReserveSchedule,
 } from '@/services/api/quotaReserve';
 import { useNotificationStore } from '@/stores';
 import type { AuthFileItem } from '@/types/authFile';
@@ -31,20 +32,35 @@ export function GlobalQuotaReserveBar({
   const [enabled, setEnabled] = useState(config.enabled);
   const [sessionInput, setSessionInput] = useState(String(config.sessionMinRemainingPercent));
   const [weeklyInput, setWeeklyInput] = useState(String(config.weeklyMinRemainingPercent));
+  const [relaxInput, setRelaxInput] = useState(String(config.autoRelaxBeforeResetMinutes ?? 0));
+  const [schedules, setSchedules] = useState<QuotaReserveSchedule[]>(config.schedules ?? []);
+  const [schedulesOpen, setSchedulesOpen] = useState(false);
   const [saving, setSaving] = useState(false);
 
   useEffect(() => {
     setEnabled(config.enabled);
     setSessionInput(String(config.sessionMinRemainingPercent));
     setWeeklyInput(String(config.weeklyMinRemainingPercent));
-  }, [config.enabled, config.sessionMinRemainingPercent, config.weeklyMinRemainingPercent]);
+    setRelaxInput(String(config.autoRelaxBeforeResetMinutes ?? 0));
+    setSchedules(config.schedules ?? []);
+  }, [
+    config.enabled,
+    config.sessionMinRemainingPercent,
+    config.weeklyMinRemainingPercent,
+    config.autoRelaxBeforeResetMinutes,
+    config.schedules,
+  ]);
 
   const parsedSession = clampReservePercent(sessionInput === '' ? 0 : Number(sessionInput));
   const parsedWeekly = clampReservePercent(weeklyInput === '' ? 0 : Number(weeklyInput));
+  const parsedRelax = Math.max(0, Math.min(360, Math.round(Number(relaxInput || 0) || 0)));
+  const schedulesDirty = JSON.stringify(schedules) !== JSON.stringify(config.schedules ?? []);
   const dirty =
     enabled !== config.enabled ||
     parsedSession !== config.sessionMinRemainingPercent ||
-    parsedWeekly !== config.weeklyMinRemainingPercent;
+    parsedWeekly !== config.weeklyMinRemainingPercent ||
+    parsedRelax !== (config.autoRelaxBeforeResetMinutes ?? 0) ||
+    schedulesDirty;
 
   const persist = async (next: QuotaReserveConfig) => {
     setSaving(true);
@@ -65,6 +81,8 @@ export function GlobalQuotaReserveBar({
       enabled: nextEnabled,
       sessionMinRemainingPercent: parsedSession,
       weeklyMinRemainingPercent: parsedWeekly,
+      autoRelaxBeforeResetMinutes: parsedRelax,
+      schedules,
     });
   };
 
@@ -73,7 +91,25 @@ export function GlobalQuotaReserveBar({
       enabled,
       sessionMinRemainingPercent: parsedSession,
       weeklyMinRemainingPercent: parsedWeekly,
+      autoRelaxBeforeResetMinutes: parsedRelax,
+      schedules,
     });
+  };
+
+  const addSchedule = () => {
+    setSchedules((prev) => [
+      ...prev,
+      {
+        name: `schedule-${prev.length + 1}`,
+        days: ['mon', 'tue', 'wed', 'thu', 'fri'],
+        'start-hour': 9,
+        'end-hour': 18,
+        timezone: Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC',
+        'session-min-remaining-percent': 15,
+        'weekly-min-remaining-percent': 10,
+      },
+    ]);
+    setSchedulesOpen(true);
   };
 
   return (
@@ -134,6 +170,34 @@ export function GlobalQuotaReserveBar({
           </span>
         </label>
 
+        <label className={styles.field} htmlFor={`${id}-relax`} title="Auto-relax reserve floor to 0% within N minutes before window reset">
+          <span>Pre-reset relax</span>
+          <span className={styles.inputWrap}>
+            <input
+              id={`${id}-relax`}
+              className={styles.numberInput}
+              type="number"
+              inputMode="numeric"
+              min={0}
+              max={360}
+              step={5}
+              value={relaxInput}
+              disabled={disabled || saving}
+              onChange={(event) => setRelaxInput(event.target.value)}
+            />
+            <span className={styles.unit}>m</span>
+          </span>
+        </label>
+
+        <Button
+          size="sm"
+          variant="ghost"
+          disabled={disabled || saving}
+          onClick={() => setSchedulesOpen((prev) => !prev)}
+        >
+          Schedules{schedules.length > 0 ? ` (${schedules.length})` : ''}
+        </Button>
+
         <Button
           size="sm"
           variant={dirty ? 'primary' : 'secondary'}
@@ -144,6 +208,148 @@ export function GlobalQuotaReserveBar({
           {t('common.save')}
         </Button>
       </div>
+
+      {schedulesOpen && (
+        <div className={styles.schedulesBox}>
+          <div className={styles.schedulesHead}>
+            <span className={styles.globalHint}>
+              Time-of-day reserve overrides (active schedule overrides default floors)
+            </span>
+            <Button size="sm" variant="secondary" disabled={disabled || saving} onClick={addSchedule}>
+              + Add schedule
+            </Button>
+          </div>
+          {schedules.length === 0 ? (
+            <div className={styles.globalHint}>No time-of-day schedules configured.</div>
+          ) : (
+            <div className={styles.schedulesList}>
+              {schedules.map((sched, idx) => (
+                <div key={idx} className={styles.scheduleRow}>
+                  <input
+                    type="text"
+                    className={styles.scheduleText}
+                    placeholder="Name"
+                    value={sched.name ?? ''}
+                    onChange={(e) =>
+                      setSchedules((prev) =>
+                        prev.map((s, i) => (i === idx ? { ...s, name: e.target.value } : s))
+                      )
+                    }
+                  />
+                  <input
+                    type="text"
+                    className={styles.scheduleText}
+                    placeholder="mon,tue,wed,thu,fri"
+                    value={(sched.days ?? []).join(',')}
+                    onChange={(e) =>
+                      setSchedules((prev) =>
+                        prev.map((s, i) =>
+                          i === idx
+                            ? {
+                                ...s,
+                                days: e.target.value
+                                  .split(',')
+                                  .map((d) => d.trim().toLowerCase())
+                                  .filter(Boolean),
+                              }
+                            : s
+                        )
+                      )
+                    }
+                  />
+                  <span className={styles.field}>
+                    <span>Hours</span>
+                    <input
+                      type="number"
+                      min={0}
+                      max={23}
+                      className={styles.scheduleNum}
+                      value={sched['start-hour']}
+                      onChange={(e) =>
+                        setSchedules((prev) =>
+                          prev.map((s, i) =>
+                            i === idx
+                              ? { ...s, 'start-hour': Math.max(0, Math.min(23, Number(e.target.value) || 0)) }
+                              : s
+                          )
+                        )
+                      }
+                    />
+                    <span>–</span>
+                    <input
+                      type="number"
+                      min={0}
+                      max={24}
+                      className={styles.scheduleNum}
+                      value={sched['end-hour']}
+                      onChange={(e) =>
+                        setSchedules((prev) =>
+                          prev.map((s, i) =>
+                            i === idx
+                              ? { ...s, 'end-hour': Math.max(0, Math.min(24, Number(e.target.value) || 0)) }
+                              : s
+                          )
+                        )
+                      }
+                    />
+                  </span>
+                  <span className={styles.field}>
+                    <span>5h%</span>
+                    <input
+                      type="number"
+                      min={0}
+                      max={99}
+                      className={styles.scheduleNum}
+                      value={sched['session-min-remaining-percent']}
+                      onChange={(e) =>
+                        setSchedules((prev) =>
+                          prev.map((s, i) =>
+                            i === idx
+                              ? {
+                                  ...s,
+                                  'session-min-remaining-percent': clampReservePercent(e.target.value),
+                                }
+                              : s
+                          )
+                        )
+                      }
+                    />
+                  </span>
+                  <span className={styles.field}>
+                    <span>Wk%</span>
+                    <input
+                      type="number"
+                      min={0}
+                      max={99}
+                      className={styles.scheduleNum}
+                      value={sched['weekly-min-remaining-percent']}
+                      onChange={(e) =>
+                        setSchedules((prev) =>
+                          prev.map((s, i) =>
+                            i === idx
+                              ? {
+                                  ...s,
+                                  'weekly-min-remaining-percent': clampReservePercent(e.target.value),
+                                }
+                              : s
+                          )
+                        )
+                      }
+                    />
+                  </span>
+                  <Button
+                    size="sm"
+                    variant="ghost"
+                    onClick={() => setSchedules((prev) => prev.filter((_, i) => i !== idx))}
+                  >
+                    Remove
+                  </Button>
+                </div>
+              ))}
+            </div>
+          )}
+        </div>
+      )}
     </section>
   );
 }

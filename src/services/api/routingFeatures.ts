@@ -73,9 +73,12 @@ export interface AlertsConfigState {
 
 export const ALERT_EVENT_OPTIONS = [
   { id: 'quota_reserve', label: 'Quota reserve hit', desc: 'Account stops routing at reserve floor' },
+  { id: 'pool_recovered', label: 'Pool recovered', desc: 'Account cleared reserve after reset' },
+  { id: 'projected_exhaustion', label: 'Projected exhaustion', desc: 'Burn-rate runway shorter than reset window' },
   { id: 'auth_error', label: 'Auth / 401 error', desc: 'Credential requires re-authentication' },
   { id: 'pool_exhausted', label: 'Pool exhausted', desc: '0 routable credentials left for a model' },
   { id: 'fallback_triggered', label: 'Model fallback', desc: 'Request fell back to a secondary model' },
+  { id: 'proxy_down', label: 'Proxy unreachable', desc: 'Upstream proxy failed TCP health probe' },
 ] as const;
 
 export const routingDecisionsApi = {

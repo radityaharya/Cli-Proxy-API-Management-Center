@@ -45,6 +45,7 @@ export type AuthFileFieldsPatch = {
   quota_reserve_5h_percent?: number | null;
   quota_reserve_weekly_percent?: number | null;
   quota_reserve_override?: boolean | null;
+  draining?: boolean | null;
   websockets?: boolean;
   using_api?: boolean;
   use_siwc?: boolean;

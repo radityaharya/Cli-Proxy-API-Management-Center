@@ -15,6 +15,7 @@ import {
 } from '@/services/api';
 import { useNotificationStore } from '@/stores';
 import { getErrorMessage } from '@/utils/helpers';
+import { OpsExtrasSection, SimulatorSmokeBar } from './PlatformOpsPanels';
 import styles from './RoutingOpsPanels.module.scss';
 
 function formatShortTime(iso: string): string {
@@ -92,6 +93,8 @@ export function RoutingTracePanel() {
 
   return (
     <section className={styles.panel}>
+      <SimulatorSmokeBar />
+
       <div className={styles.toolbar}>
         <div className={styles.toolbarLeft}>
           <input
@@ -521,17 +524,18 @@ export function AlertsPanel() {
   };
 
   return (
-    <section className={styles.panel}>
-      <div className={styles.toolbar}>
-        <div className={styles.toolbarLeft}>
-          <label className={styles.inlineToggle}>
-            <ToggleSwitch
-              checked={state.enabled}
-              onChange={(enabled) => setState((prev) => ({ ...prev, enabled }))}
-              disabled={loading || saving}
-            />
-            <strong>Enable operational alerts</strong>
-          </label>
+    <div className={styles.stackGap}>
+      <section className={styles.panel}>
+        <div className={styles.toolbar}>
+          <div className={styles.toolbarLeft}>
+            <label className={styles.inlineToggle}>
+              <ToggleSwitch
+                checked={state.enabled}
+                onChange={(enabled) => setState((prev) => ({ ...prev, enabled }))}
+                disabled={loading || saving}
+              />
+              <strong>Enable operational alerts</strong>
+            </label>
           <label className={styles.inlineField}>
             <span>Debounce (s)</span>
             <input
@@ -687,6 +691,8 @@ export function AlertsPanel() {
           </div>
         </>
       )}
-    </section>
+      </section>
+      <OpsExtrasSection />
+    </div>
   );
 }

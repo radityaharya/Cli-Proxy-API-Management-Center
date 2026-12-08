@@ -105,6 +105,7 @@ export interface AuthFileItem {
   quotaReserve5hPercent?: number;
   quotaReserveWeeklyPercent?: number;
   quotaReserveOverride?: boolean;
+  draining?: boolean;
   [key: string]: unknown;
 }
 

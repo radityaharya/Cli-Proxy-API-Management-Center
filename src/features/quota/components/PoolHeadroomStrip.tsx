@@ -1,7 +1,14 @@
-import { useMemo } from 'react';
-import { useQuotaStore } from '@/stores';
-import { resolveAccountReserve, type QuotaReserveConfig } from '@/services/api';
+import { useCallback, useEffect, useMemo, useState } from 'react';
+import { Button } from '@/components/ui/Button';
+import { useNotificationStore, useQuotaStore } from '@/stores';
+import {
+  burnRateApi,
+  resolveAccountReserve,
+  type BurnRateForecast,
+  type QuotaReserveConfig,
+} from '@/services/api';
 import type { AuthFileItem } from '@/types';
+import { getErrorMessage } from '@/utils/helpers';
 import { getQuotaCacheKey } from '@/utils/quota/identity';
 import styles from './PoolHeadroomStrip.module.scss';
 
@@ -36,11 +43,80 @@ function barTone(pct: number | null): string {
   return styles.fillHigh;
 }
 
+function formatEta(seconds?: number): string {
+  if (!seconds || !Number.isFinite(seconds) || seconds <= 0) return '—';
+  const mins = Math.round(seconds / 60);
+  if (mins < 60) return `${mins}m`;
+  const hrs = Math.floor(mins / 60);
+  const remMins = mins % 60;
+  return remMins > 0 ? `${hrs}h ${remMins}m` : `${hrs}h`;
+}
+
 export function PoolHeadroomStrip({ files, reserveConfig }: PoolHeadroomStripProps) {
+  const showNotification = useNotificationStore((s) => s.showNotification);
   const claudeQuota = useQuotaStore((s) => s.claudeQuota);
   const antigravityQuota = useQuotaStore((s) => s.antigravityQuota);
   const codexQuota = useQuotaStore((s) => s.codexQuota);
   const devinQuota = useQuotaStore((s) => s.devinQuota);
+  const [forecasts, setForecasts] = useState<BurnRateForecast[]>([]);
+  const [lastPollAt, setLastPollAt] = useState<string | undefined>(undefined);
+  const [polling, setPolling] = useState(false);
+
+  const loadBurnRates = useCallback(async () => {
+    try {
+      const res = await burnRateApi.get();
+      setForecasts(res.forecasts);
+      setLastPollAt(res.last_poll_at);
+    } catch {
+      // non-fatal on older backends
+    }
+  }, []);
+
+  useEffect(() => {
+    void loadBurnRates();
+  }, [loadBurnRates]);
+
+  const handlePollNow = async () => {
+    setPolling(true);
+    try {
+      const res = await burnRateApi.pollAllNow();
+      setLastPollAt(res.polled_at);
+      showNotification(
+        `Server polled ${res.polled_ok} account(s)${res.polled_error > 0 ? ` (${res.polled_error} errors)` : ''}`,
+        res.polled_error > 0 ? 'warning' : 'success'
+      );
+      await loadBurnRates();
+    } catch (err) {
+      showNotification(getErrorMessage(err), 'error');
+    } finally {
+      setPolling(false);
+    }
+  };
+
+  const authProviderById = useMemo(() => {
+    const map = new Map<string, string>();
+    for (const f of files) {
+      const provider = String(f.provider || f.type || '').trim().toLowerCase();
+      if (!provider) continue;
+      if (f.id) map.set(String(f.id), provider);
+      if (f.name) map.set(f.name, provider);
+    }
+    return map;
+  }, [files]);
+
+  const burnByProvider = useMemo(() => {
+    const out = new Map<string, BurnRateForecast>();
+    for (const fc of forecasts) {
+      if (fc.velocity_pct_per_hour <= 0.05) continue;
+      const provider = authProviderById.get(fc.auth_id);
+      if (!provider) continue;
+      const existing = out.get(provider);
+      if (!existing || fc.velocity_pct_per_hour > existing.velocity_pct_per_hour) {
+        out.set(provider, fc);
+      }
+    }
+    return out;
+  }, [authProviderById, forecasts]);
 
   const pools = useMemo<PoolSummary[]>(() => {
     const groups = new Map<string, AuthFileItem[]>();
@@ -151,53 +227,79 @@ export function PoolHeadroomStrip({ files, reserveConfig }: PoolHeadroomStripPro
   if (pools.length === 0) return null;
 
   return (
-    <section className={styles.strip} aria-label="Aggregate pool headroom">
-      {pools.map((pool) => (
-        <div key={pool.id} className={styles.card}>
-          <div className={styles.head}>
-            <span className={styles.name}>{pool.label}</span>
-            <span className={styles.counts}>
-              <span className={styles.countReady}>{pool.ready} ready</span>
-              {pool.reserved > 0 && (
-                <span className={styles.countReserved}> · {pool.reserved} reserved</span>
-              )}
-              {pool.disabled > 0 && (
-                <span className={styles.countMuted}> · {pool.disabled} off</span>
-              )}
-            </span>
-          </div>
-
-          <div className={styles.bars}>
-            <div className={styles.barRow}>
-              <span className={styles.barLabel}>{pool.primaryLabel}</span>
-              <div className={styles.track}>
-                <div
-                  className={`${styles.fill} ${barTone(pool.primaryPct)}`}
-                  style={{ width: `${pool.primaryPct ?? 0}%` }}
-                />
-              </div>
-              <span className={styles.barValue}>
-                {pool.primaryPct !== null ? `${pool.primaryPct}%` : '—'}
-              </span>
-            </div>
-
-            {pool.secondaryLabel && (
-              <div className={styles.barRow}>
-                <span className={styles.barLabel}>{pool.secondaryLabel}</span>
-                <div className={styles.track}>
-                  <div
-                    className={`${styles.fill} ${barTone(pool.secondaryPct)}`}
-                    style={{ width: `${pool.secondaryPct ?? 0}%` }}
-                  />
-                </div>
-                <span className={styles.barValue}>
-                  {pool.secondaryPct !== null ? `${pool.secondaryPct}%` : '—'}
+    <section className={styles.wrapper} aria-label="Aggregate pool headroom">
+      <div className={styles.metaBar}>
+        <span className={styles.metaText}>
+          Server quota poller{lastPollAt ? ` · last poll ${new Date(lastPollAt).toLocaleTimeString([], { hour12: false })}` : ''}
+        </span>
+        <Button variant="secondary" size="sm" onClick={() => void handlePollNow()} disabled={polling}>
+          {polling ? 'Polling server...' : 'Poll Server Quotas'}
+        </Button>
+      </div>
+      <div className={styles.strip}>
+        {pools.map((pool) => {
+          const burn = burnByProvider.get(pool.id);
+          return (
+            <div key={pool.id} className={styles.card}>
+              <div className={styles.head}>
+                <span className={styles.name}>{pool.label}</span>
+                <span className={styles.counts}>
+                  <span className={styles.countReady}>{pool.ready} ready</span>
+                  {pool.reserved > 0 && (
+                    <span className={styles.countReserved}> · {pool.reserved} reserved</span>
+                  )}
+                  {pool.disabled > 0 && (
+                    <span className={styles.countMuted}> · {pool.disabled} off</span>
+                  )}
                 </span>
               </div>
-            )}
-          </div>
-        </div>
-      ))}
+
+              <div className={styles.bars}>
+                <div className={styles.barRow}>
+                  <span className={styles.barLabel}>{pool.primaryLabel}</span>
+                  <div className={styles.track}>
+                    <div
+                      className={`${styles.fill} ${barTone(pool.primaryPct)}`}
+                      style={{ width: `${pool.primaryPct ?? 0}%` }}
+                    />
+                  </div>
+                  <span className={styles.barValue}>
+                    {pool.primaryPct !== null ? `${pool.primaryPct}%` : '—'}
+                  </span>
+                </div>
+
+                {pool.secondaryLabel && (
+                  <div className={styles.barRow}>
+                    <span className={styles.barLabel}>{pool.secondaryLabel}</span>
+                    <div className={styles.track}>
+                      <div
+                        className={`${styles.fill} ${barTone(pool.secondaryPct)}`}
+                        style={{ width: `${pool.secondaryPct ?? 0}%` }}
+                      />
+                    </div>
+                    <span className={styles.barValue}>
+                      {pool.secondaryPct !== null ? `${pool.secondaryPct}%` : '—'}
+                    </span>
+                  </div>
+                )}
+              </div>
+
+              {burn && (
+                <div className={styles.burnRow}>
+                  <span>
+                    Peak burn {burn.velocity_pct_per_hour.toFixed(1)}%/h
+                  </span>
+                  <span className={burn.survives_to_reset ? styles.countReady : styles.countReserved}>
+                    {burn.survives_to_reset
+                      ? 'Survives to reset'
+                      : `ETA ${formatEta(burn.eta_to_reserve_seconds ?? burn.eta_to_zero_seconds)}`}
+                  </span>
+                </div>
+              )}
+            </div>
+          );
+        })}
+      </div>
     </section>
   );
 }
