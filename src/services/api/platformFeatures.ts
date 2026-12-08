@@ -299,7 +299,7 @@ export const proxyWatchdogApi = {
 
 export const configHistoryApi = {
   async list(includeYaml = false): Promise<ConfigRevisionRecord[]> {
-    const raw = await apiClient.get(`/config/history?include_yaml=${includeYaml ? 'true' : 'false'}`);
+    const raw = await apiClient.get(`/config-history?include_yaml=${includeYaml ? 'true' : 'false'}`);
     if (isRecord(raw) && Array.isArray(raw.revisions)) {
       return raw.revisions as ConfigRevisionRecord[];
     }
@@ -307,6 +307,6 @@ export const configHistoryApi = {
   },
 
   async rollback(revisionId: string): Promise<void> {
-    await apiClient.post('/config/rollback', { revision_id: revisionId });
+    await apiClient.post('/config-rollback', { revision_id: revisionId });
   },
 };
