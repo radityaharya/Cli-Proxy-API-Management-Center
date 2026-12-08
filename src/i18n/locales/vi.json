@@ -196,7 +196,8 @@
     "ws_auth_enable": "Yêu cầu xác thực cho /ws/*",
     "routing_strategy_round_robin": "round-robin (luân phiên)",
     "routing_strategy_weighted_round_robin": "weighted-round-robin (luân phiên có trọng số)",
-    "routing_strategy_fill_first": "fill-first (ưu tiên lấp đầy)"
+    "routing_strategy_fill_first": "fill-first (ưu tiên lấp đầy)",
+    "routing_strategy_pace_aware": "pace-aware (cân bằng tốc độ)"
   },
   "auth_files": {
     "sync_catalog_button": "Đồng bộ danh mục mô hình",
@@ -1238,7 +1239,8 @@
           "ws_auth": "Xác thực WebSocket",
           "ws_auth_desc": "Bật xác thực WebSocket (/v1/ws)",
           "proxy_url_sponsor_hint": "Chưa có proxy phù hợp?",
-          "max_retry_interval_hint": "Đặt thành 0 hoặc số nguyên âm để bỏ qua thời gian chờ cooldown giữa các lượt thử lại."
+          "max_retry_interval_hint": "Đặt thành 0 hoặc số nguyên âm để bỏ qua thời gian chờ cooldown giữa các lượt thử lại.",
+          "strategy_pace_aware": "Theo nhịp hạn mức (Pace-Aware)"
         },
         "streaming": {
           "title": "Cấu hình Streaming",
@@ -1723,7 +1725,9 @@
     "unsaved_cancel": "Ở lại",
     "duration_seconds": "{{count}} giây",
     "duration_minutes": "{{count}} phút",
-    "duration_hours": "{{count}} giờ"
+    "duration_hours": "{{count}} giờ",
+    "strategy_pace_aware": "Theo nhịp hạn mức",
+    "strategy_pace_aware_desc": "Ưu tiên tài khoản còn dư hạn mức so với thời gian đặt lại trong khi giữ gắn kết phiên."
   },
   "plugin_management": {
     "title": "Plugin",

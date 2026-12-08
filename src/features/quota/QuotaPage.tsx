@@ -29,6 +29,7 @@ import { ProviderTabs } from '@/features/authFiles/components/ProviderTabs';
 import { QuotaHeader } from './components/QuotaHeader';
 import { QuotaCard } from './components/QuotaCard';
 import { GlobalQuotaReserveBar } from './components/QuotaReserveControls';
+import { PoolHeadroomStrip } from './components/PoolHeadroomStrip';
 import { QuotaTimeline } from './components/QuotaTimeline';
 import {
   CARD_ENTRANCE_BUDGET_MS,
@@ -415,6 +416,8 @@ export function QuotaPage() {
           void loadFiles();
         }}
       />
+
+      <PoolHeadroomStrip files={files} reserveConfig={reserveConfig} />
 
       <section className={styles.workbench}>
         {/* 提供商导航与搜索工具栏分层，避免不同控件争夺视觉焦点。 */}

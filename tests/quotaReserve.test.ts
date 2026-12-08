@@ -89,6 +89,7 @@ describe('quota reserve helpers', () => {
     expect(supportsQuotaReserve('claude')).toBe(true);
     expect(supportsQuotaReserve('codex')).toBe(true);
     expect(supportsQuotaReserve('devin')).toBe(true);
-    expect(supportsQuotaReserve('antigravity')).toBe(false);
+    expect(supportsQuotaReserve('antigravity')).toBe(true);
+    expect(supportsQuotaReserve('kimi')).toBe(false);
   });
 });

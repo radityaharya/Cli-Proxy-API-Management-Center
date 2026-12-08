@@ -563,6 +563,7 @@ export function parseRoutingStrategy(raw: unknown): RoutingStrategy {
     return 'weighted-round-robin';
   }
   if (['fill-first', 'fillfirst', 'ff'].includes(normalized)) return 'fill-first';
+  if (['pace-aware', 'paceaware', 'pace'].includes(normalized)) return 'pace-aware';
   return 'round-robin';
 }
 

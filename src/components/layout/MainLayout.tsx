@@ -15,6 +15,7 @@ import { NavLink, useLocation } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { Button } from '@/components/ui/Button';
 import { PageTransition } from '@/components/common/PageTransition';
+import { CommandPalette } from '@/components/common/CommandPalette';
 import {
   collectPluginProviderLogos,
   EMPTY_PROVIDER_LOGOS,
@@ -340,6 +341,18 @@ export function MainLayout() {
     top: number;
   } | null>(null);
   const [languageMenuOpen, setLanguageMenuOpen] = useState(false);
+  const [commandPaletteOpen, setCommandPaletteOpen] = useState(false);
+
+  useEffect(() => {
+    const handleGlobalKey = (event: KeyboardEvent) => {
+      if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k') {
+        event.preventDefault();
+        setCommandPaletteOpen((prev) => !prev);
+      }
+    };
+    window.addEventListener('keydown', handleGlobalKey);
+    return () => window.removeEventListener('keydown', handleGlobalKey);
+  }, []);
   const [themeMenuOpen, setThemeMenuOpen] = useState(false);
   const [pluginData, setPluginData] = useState<{
     apiBase: string;
@@ -1049,6 +1062,17 @@ export function MainLayout() {
           <Button
             variant="ghost"
             size="sm"
+            onClick={() => setCommandPaletteOpen(true)}
+            title="Command Palette (Cmd/Ctrl+K)"
+            aria-label="Open command palette"
+          >
+            <span style={{ fontFamily: 'var(--font-mono, monospace)', fontSize: 11.5, opacity: 0.85 }}>
+              ⌘K
+            </span>
+          </Button>
+          <Button
+            variant="ghost"
+            size="sm"
             onClick={handleRefreshAll}
             title={t('header.refresh_all')}
           >
@@ -1242,6 +1266,7 @@ export function MainLayout() {
           </main>
         </div>
       </div>
+      <CommandPalette open={commandPaletteOpen} onClose={() => setCommandPaletteOpen(false)} />
     </div>
   );
 }

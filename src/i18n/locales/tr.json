@@ -196,7 +196,8 @@
     "ws_auth_enable": "/ws/* için Kimlik Doğrulama İste",
     "routing_strategy_round_robin": "Round-Robin (Döngü)",
     "routing_strategy_weighted_round_robin": "Weighted-Round-Robin (Ağırlıklı Döngü)",
-    "routing_strategy_fill_first": "Fill-First (Önceliklendir)"
+    "routing_strategy_fill_first": "Fill-First (Önceliklendir)",
+    "routing_strategy_pace_aware": "pace-aware (hız dengeleme)"
   },
   "auth_files": {
     "sync_catalog_button": "Model kataloğunu eşitle",
@@ -1466,7 +1467,8 @@
           "disable_cooling_desc": "Hatalardan Sonra Kimlik/Model Soğuma Pencerelerini Genel Olarak Devre Dışı Bırak",
           "session_affinity": "Oturum Yakınlığı Yönlendirmesi",
           "ws_auth": "WebSocket Kimlik Doğrulaması",
-          "ws_auth_desc": "AI Studio WebSocket Bağlantıları için Kimlik Doğrulama İste (oauth.providers.aistudio.ws-auth)"
+          "ws_auth_desc": "AI Studio WebSocket Bağlantıları için Kimlik Doğrulama İste (oauth.providers.aistudio.ws-auth)",
+          "strategy_pace_aware": "Hız Duyarlı (Pace-Aware)"
         },
         "streaming": {
           "title": "Akış Yapılandırması",
@@ -1778,7 +1780,9 @@
     "unsaved_cancel": "Kal",
     "duration_seconds": "{{count}} sn",
     "duration_minutes": "{{count}} dk",
-    "duration_hours": "{{count}} sa"
+    "duration_hours": "{{count}} sa",
+    "strategy_pace_aware": "Hız duyarlı",
+    "strategy_pace_aware_desc": "Oturum bağlılığını korurken sıfırlama süresine göre daha fazla kota fazlası olan kimlik bilgilerini tercih eder."
   },
   "plugin_management": {
     "title": "Eklentiler",

@@ -93,7 +93,7 @@ export interface ResolvedAccountReserve {
   blockMessage?: string;
 }
 
-const RESERVE_SUPPORTED_PROVIDERS = new Set(['claude', 'codex', 'devin']);
+const RESERVE_SUPPORTED_PROVIDERS = new Set(['claude', 'codex', 'devin', 'antigravity']);
 
 export function supportsQuotaReserve(provider?: string | null): boolean {
   if (!provider) return false;

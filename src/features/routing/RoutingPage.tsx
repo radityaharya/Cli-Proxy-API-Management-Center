@@ -7,6 +7,7 @@
  */
 
 import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { AutocompleteInput } from '@/components/ui/AutocompleteInput';
 import { Button } from '@/components/ui/Button';
@@ -51,7 +52,17 @@ import { RoutingSaveBar } from './components/RoutingSaveBar';
 import { usePageTransitionLayer } from '@/components/common/PageTransitionLayer';
 import { TierLadder } from './components/TierLadder';
 import { WeightDialog } from './components/WeightDialog';
+import { AlertsPanel, FallbackChainsPanel, RoutingTracePanel } from './components/RoutingOpsPanels';
 import styles from './RoutingPage.module.scss';
+
+type RoutingTabId = 'board' | 'trace' | 'fallbacks' | 'alerts';
+
+const ROUTING_TABS: Array<{ id: RoutingTabId; label: string }> = [
+  { id: 'board', label: 'Priority Board' },
+  { id: 'trace', label: 'Live Trace' },
+  { id: 'fallbacks', label: 'Fallback Chains' },
+  { id: 'alerts', label: 'Alerts' },
+];
 
 // Cooldown chips count down coarsely; one shared timer for the whole board.
 const cooldownClock = createSharedClock({ intervalMs: 5_000 });
@@ -65,6 +76,19 @@ interface ModelProgress {
 
 export function RoutingPage() {
   const { t } = useTranslation();
+  const [searchParams, setSearchParams] = useSearchParams();
+  const rawTab = searchParams.get('tab');
+  const activeTab: RoutingTabId =
+    rawTab === 'trace' || rawTab === 'fallbacks' || rawTab === 'alerts' ? rawTab : 'board';
+  const selectTab = (nextTab: RoutingTabId) => {
+    const next = new URLSearchParams(searchParams);
+    if (nextTab === 'board') {
+      next.delete('tab');
+    } else {
+      next.set('tab', nextTab);
+    }
+    setSearchParams(next, { replace: true });
+  };
   const connectionStatus = useAuthStore((state) => state.connectionStatus);
   const fetchConfig = useConfigStore((state) => state.fetchConfig);
   const showNotification = useNotificationStore((state) => state.showNotification);
@@ -384,12 +408,29 @@ export function RoutingPage() {
         <h1 className={styles.title} data-reveal>
           {t('routing.title')}
         </h1>
+        <div className={styles.opsTabs} role="tablist" aria-label="Routing views">
+          {ROUTING_TABS.map((tab) => (
+            <button
+              key={tab.id}
+              type="button"
+              role="tab"
+              aria-selected={activeTab === tab.id}
+              className={`${styles.opsTab} ${activeTab === tab.id ? styles.opsTabActive : ''}`}
+              onClick={() => selectTab(tab.id)}
+            >
+              {tab.label}
+            </button>
+          ))}
+        </div>
       </header>
 
-      {renderBody()}
+      {activeTab === 'board' && renderBody()}
+      {activeTab === 'trace' && <RoutingTracePanel />}
+      {activeTab === 'fallbacks' && <FallbackChainsPanel />}
+      {activeTab === 'alerts' && <AlertsPanel />}
 
       <RoutingSaveBar
-        visible={isCurrentLayer && dirty}
+        visible={isCurrentLayer && activeTab === 'board' && dirty}
         count={plan?.changes.length ?? 0}
         saving={saving}
         saveDisabled={!connected}
