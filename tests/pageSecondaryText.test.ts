@@ -79,7 +79,7 @@ describe('dashboard', () => {
     await i18n.changeLanguage('en');
     const html = stripSvg(renderPage(DashboardPage));
     expect(html).toContain(`<h1>${i18n.t('nav.dashboard')}</h1>`);
-    const sectionTitles = ['traffic_title', 'health_title', 'fleet_title', 'runtime_title'];
+    const sectionTitles = ['traffic_title', 'health_title', 'fleet_title'];
     const headings = [...html.matchAll(/<h2>([^<]+)<\/h2>/g)].map((match) => match[1]);
     expect(headings).toEqual(sectionTitles.map((key) => i18n.t(`dashboard.${key}`)));
     expect(html).toMatch(/href="\/quota"[^>]*>Quota<\/a>/);

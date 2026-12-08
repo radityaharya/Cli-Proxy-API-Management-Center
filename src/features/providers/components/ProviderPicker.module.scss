@@ -22,17 +22,11 @@
 
 /* 精选分区：极淡的暖色纸面把合作方从目录里托起来，不靠高饱和色抢眼 */
 .sectionFeatured {
-  padding: 16px;
-  margin: -4px -4px 0;
-  border-radius: 16px;
-  border: 1px solid color-mix(in srgb, var(--amber-color) 22%, var(--border-color));
-  background:
-    radial-gradient(
-      120% 90% at 0% 0%,
-      color-mix(in srgb, var(--amber-color) 9%, transparent),
-      transparent 60%
-    ),
-    color-mix(in srgb, var(--bg-secondary) 70%, transparent);
+  padding: 12px;
+  margin: 0;
+  border-radius: 6px;
+  border: 1px solid var(--border-color);
+  background: var(--bg-primary);
 }
 
 .heading {
@@ -79,7 +73,7 @@
   gap: 14px;
   min-width: 0;
   padding: 14px 14px 14px 16px;
-  border-radius: 14px;
+  border-radius: 8px;
   border: 1px solid var(--border-color);
   background: var(--bg-primary);
   transition:

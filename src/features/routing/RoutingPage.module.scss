@@ -38,7 +38,7 @@ $label-x: $tier-pad + 1px + $index-size + 10px; // where tier names begin
 
 .title {
   margin: 0;
-  font-size: 24px;
+  font-size: 20px;
   line-height: 1.15;
   font-weight: 700;
   letter-spacing: -0.02em;
@@ -239,7 +239,7 @@ $label-x: $tier-pad + 1px + $index-size + 10px; // where tier names begin
   gap: 12px;
   padding: 14px $tier-pad $tier-pad;
   border: 1px solid var(--border-color);
-  border-radius: 14px;
+  border-radius: 8px;
   background: var(--bg-primary);
   transition:
     border-color var(--dur-hover) var(--ease-out-strong),
@@ -392,7 +392,7 @@ $label-x: $tier-pad + 1px + $index-size + 10px; // where tier names begin
   flex-direction: column;
   padding: 20px;
   border: 1px solid var(--border-color);
-  border-radius: 14px;
+  border-radius: 8px;
   background: var(--bg-primary);
 
   @media (max-width: $layout-stack) {

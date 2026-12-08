@@ -133,10 +133,10 @@
   max-width: 100%;
 
   button[aria-haspopup='listbox'] {
-    height: 36px;
-    border-color: transparent;
-    border-radius: 10px;
-    background: transparent;
+    height: 32px;
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    background: var(--bg-primary);
     box-shadow: none;
     color: var(--text-secondary);
 
@@ -186,14 +186,16 @@
   color: var(--danger-color);
   background: var(--bg-error-light);
   border: 1px solid var(--warning-border);
-  border-radius: 10px;
-  padding: 9px 12px;
+  border-radius: 6px;
+  padding: 8px 12px;
   overflow-wrap: anywhere;
 }
 
 .list {
   border: 1px solid var(--border-color);
   border-radius: 8px;
+  background: var(--bg-primary);
+  overflow: hidden;
 
   > * + * {
     border-top: 1px solid var(--border-color);

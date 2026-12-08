@@ -9,7 +9,7 @@
 /* ---------- 壳层：局部改写全局 modal 的头/体/脚与动效 ---------- */
 
 :global(.modal).dialog {
-  border-radius: 18px;
+  border-radius: 8px;
   transform-origin: 50% 45%;
 
   /* 全局 modal 是回弹放大 + 收缩到 0；这里换成 Premium 档：无回弹、退出更快 */
@@ -657,8 +657,7 @@
 /* ---------- 赞助商对话框（Kimi）：延续卡片的品牌蓝 ---------- */
 
 :global(.modal).sponsorDialog {
-  background:
-    radial-gradient(90% 60% at 100% 0%, sponsor-tint(12%), transparent 60%), var(--bg-primary);
+  background: var(--bg-primary);
 
   /* 与赞助卡一致：图标自带圆角方块，直接铺满，不再套一层描边容器 */
   .headingGlyph {

@@ -28,11 +28,11 @@
 .filters {
   display: grid;
   min-width: 0;
-  gap: 10px;
-  padding: 2px 10px 10px;
+  gap: 8px;
+  padding: 8px 12px;
   border: 1px solid var(--border-color);
   border-radius: 8px;
-  background: var(--bg-quinary);
+  background: var(--bg-primary);
 }
 
 .errorBanner {
@@ -41,8 +41,8 @@
   color: var(--danger-color);
   background: var(--bg-error-light);
   border: 1px solid var(--warning-border);
-  border-radius: 10px;
-  padding: 9px 12px;
+  border-radius: 6px;
+  padding: 8px 12px;
   overflow-wrap: anywhere;
 }
 
@@ -51,6 +51,8 @@
   grid-template-columns: minmax(0, 1fr);
   border: 1px solid var(--border-color);
   border-radius: 8px;
+  background: var(--bg-primary);
+  overflow: hidden;
 
   > * + * {
     border-top: 1px solid var(--border-color);

@@ -2,9 +2,8 @@ import { useMemo } from 'react';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { InfoTip } from '@/components/ui/Tooltip';
-import { useAuthStore } from '@/stores';
 import { useHeaderRefresh } from '@/hooks/useHeaderRefresh';
-import { formatCompactNumber, formatDateValue, formatPercent } from '@/utils/format';
+import { formatCompactNumber, formatPercent } from '@/utils/format';
 import { useDashboardOverview } from './hooks/useDashboardOverview';
 import { DashboardQuota } from './components/DashboardQuota';
 import { Meter } from './components/Meter';
@@ -16,11 +15,9 @@ import styles from './dashboard.module.scss';
 const DASH = '—';
 
 export function DashboardPage() {
-  const { t, i18n } = useTranslation();
-  const serverVersion = useAuthStore((state) => state.serverVersion);
-  const serverBuildDate = useAuthStore((state) => state.serverBuildDate);
+  const { t } = useTranslation();
 
-  const { connected, config, counts, traffic, providers, credentials, authFiles, refresh } =
+  const { connected, counts, traffic, providers, credentials, authFiles, refresh } =
     useDashboardOverview();
 
   useHeaderRefresh(refresh, connected);
@@ -32,17 +29,6 @@ export function DashboardPage() {
     if (minutes === 0) return t('dashboard.window_h', { hours });
     return t('dashboard.window_hm', { hours, minutes });
   }, [traffic.windowMinutes, t]);
-
-  const routingStrategy = useMemo(() => {
-    const raw = config?.routingStrategy?.trim() ?? '';
-    if (!raw) return DASH;
-    if (raw === 'round-robin') return t('basic_settings.routing_strategy_round_robin');
-    if (raw === 'weighted-round-robin') {
-      return t('basic_settings.routing_strategy_weighted_round_robin');
-    }
-    if (raw === 'fill-first') return t('basic_settings.routing_strategy_fill_first');
-    return raw;
-  }, [config?.routingStrategy, t]);
 
   const unknownProviderLabel = t('dashboard.provider_unknown');
   const stats = [
@@ -69,34 +55,6 @@ export function DashboardPage() {
       info: t('dashboard.stat_models_hint'),
     },
   ];
-
-  const runtimeRows: Array<{ label: string; value: string; mono?: boolean }> = [
-    { label: t('dashboard.runtime_routing'), value: routingStrategy },
-    {
-      label: t('dashboard.runtime_retry'),
-      value: config ? String(config.requestRetry ?? 0) : DASH,
-    },
-    {
-      label: t('dashboard.runtime_management_keys'),
-      value: counts.managementKeys === null ? DASH : String(counts.managementKeys),
-    },
-    { label: t('dashboard.runtime_version'), value: serverVersion?.trim() || DASH },
-    {
-      label: t('dashboard.runtime_build'),
-      value: formatDateValue(serverBuildDate, i18n.language) || DASH,
-    },
-    { label: t('dashboard.runtime_proxy'), value: config?.proxyUrl?.trim() || DASH, mono: true },
-  ];
-
-  const runtimeToggles = config
-    ? [
-        { label: t('dashboard.runtime_debug'), on: Boolean(config.debug) },
-        { label: t('dashboard.runtime_file_logging'), on: Boolean(config.loggingToFile) },
-        { label: t('dashboard.runtime_request_log'), on: Boolean(config.requestLog) },
-        { label: t('dashboard.runtime_ws_auth'), on: Boolean(config.wsAuth) },
-        { label: t('dashboard.runtime_model_prefix'), on: Boolean(config.forceModelPrefix) },
-      ]
-    : [];
 
   return (
     <div className={styles.page}>
@@ -211,87 +169,50 @@ export function DashboardPage() {
         </section>
       </div>
 
-      <div className={styles.overview}>
-        <section className={styles.panel}>
-          <header className={styles.panelHead}>
-            <h2 className={styles.panelTitle}>{t('dashboard.fleet_title')}</h2>
-          </header>
-          {providers.length === 0 ? (
-            <p className={styles.emptyNote}>{t('dashboard.fleet_empty')}</p>
-          ) : (
-            <ul className={styles.fleetList}>
-              {providers.map((provider) => (
-                <li key={provider.id} className={styles.fleetRow}>
-                  <div className={styles.fleetIdentity}>
-                    <span className={styles.fleetName}>
-                      {providerLabel(provider.id, unknownProviderLabel)}
-                    </span>
-                    <span className={styles.fleetMeta}>
-                      {t('dashboard.fleet_credentials', { value: provider.credentials })}
-                    </span>
-                  </div>
-                  <Sparkline
-                    points={provider.buckets.map((bucket) => bucket.success + bucket.failed)}
-                    ariaLabel={t('dashboard.fleet_spark_label', {
-                      provider: providerLabel(provider.id, unknownProviderLabel),
-                    })}
-                    className={styles.fleetSpark}
+      <section className={styles.panel}>
+        <header className={styles.panelHead}>
+          <h2 className={styles.panelTitle}>{t('dashboard.fleet_title')}</h2>
+        </header>
+        {providers.length === 0 ? (
+          <p className={styles.emptyNote}>{t('dashboard.fleet_empty')}</p>
+        ) : (
+          <ul className={styles.fleetList}>
+            {providers.map((provider) => (
+              <li key={provider.id} className={styles.fleetRow}>
+                <div className={styles.fleetIdentity}>
+                  <span className={styles.fleetName}>
+                    {providerLabel(provider.id, unknownProviderLabel)}
+                  </span>
+                  <span className={styles.fleetMeta}>
+                    {t('dashboard.fleet_credentials', { value: provider.credentials })}
+                  </span>
+                </div>
+                <Sparkline
+                  points={provider.buckets.map((bucket) => bucket.success + bucket.failed)}
+                  ariaLabel={t('dashboard.fleet_spark_label', {
+                    provider: providerLabel(provider.id, unknownProviderLabel),
+                  })}
+                  className={styles.fleetSpark}
+                />
+                <div className={styles.fleetNumbers}>
+                  <span className={styles.fleetTotal}>{provider.total.toLocaleString()}</span>
+                  <span className={styles.fleetTotalLabel}>{t('dashboard.fleet_requests')}</span>
+                </div>
+                <div className={styles.fleetRate}>
+                  <span className={styles.fleetRateValue}>
+                    {provider.successRate === null ? DASH : formatPercent(provider.successRate)}
+                  </span>
+                  <Meter
+                    value={provider.successRate}
+                    ariaLabel={t('dashboard.success_rate')}
+                    className={styles.fleetMeter}
                   />
-                  <div className={styles.fleetNumbers}>
-                    <span className={styles.fleetTotal}>{provider.total.toLocaleString()}</span>
-                    <span className={styles.fleetTotalLabel}>{t('dashboard.fleet_requests')}</span>
-                  </div>
-                  <div className={styles.fleetRate}>
-                    <span className={styles.fleetRateValue}>
-                      {provider.successRate === null ? DASH : formatPercent(provider.successRate)}
-                    </span>
-                    <Meter
-                      value={provider.successRate}
-                      ariaLabel={t('dashboard.success_rate')}
-                      className={styles.fleetMeter}
-                    />
-                  </div>
-                </li>
-              ))}
-            </ul>
-          )}
-        </section>
-
-        <section className={styles.panel}>
-          <header className={styles.panelHead}>
-            <h2 className={styles.panelTitle}>{t('dashboard.runtime_title')}</h2>
-          </header>
-          <dl className={styles.specList}>
-            {runtimeRows.map((row) => (
-              <div key={row.label} className={styles.specRow}>
-                <dt className={styles.specLabel}>{row.label}</dt>
-                <dd className={`${styles.specValue} ${row.mono ? styles.specMono : ''}`}>
-                  {row.value}
-                </dd>
-              </div>
+                </div>
+              </li>
             ))}
-          </dl>
-          {runtimeToggles.length > 0 && (
-            <ul className={styles.toggleList}>
-              {runtimeToggles.map((toggle) => (
-                <li
-                  key={toggle.label}
-                  className={`${styles.togglePill} ${toggle.on ? styles.toggleOn : styles.toggleOff}`}
-                >
-                  {toggle.label}
-                  <b>{toggle.on ? t('common.yes') : t('common.no')}</b>
-                </li>
-              ))}
-            </ul>
-          )}
-          <Link to="/config" className={styles.panelLink}>
-            {t('dashboard.runtime_link')}{' '}
-            <span className={styles.linkArrow} aria-hidden="true">
-              →
-            </span>
-          </Link>
-        </section>
-      </div>
+          </ul>
+        )}
+      </section>
     </div>
   );
 }
